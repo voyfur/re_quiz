@@ -34,3 +34,7 @@ logs/
 .vercel/
 .vercel
 .env*
+
+# Local LLM Wiki & raw session history
+wiki/
+raw/
