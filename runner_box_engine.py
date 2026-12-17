@@ -5,6 +5,7 @@ based on physiological rules, weather, distance, and user preferences.
 """
 
 from typing import Dict, List, Any
+import re
 
 _CAFFEINE_NAME_MARKERS = (
     "кофеїн", "кофеин", "caffeine", "кава", "coffee",
@@ -17,8 +18,66 @@ _NON_VEGAN_NAME_MARKERS = (
     "joint complex", "omega 3", "омега-3", "омега 3",
     "sponser recovery", "sponser pro recovery", "gh powder",
     "ялович", "індич", "куряч", "курк", "м'яс", "свинин",
-    "джерк", "бануш", "вершк", "сметан", "сир", "яйц", "мед ", "медов",
+    "джерк", "бануш", "вершк", "сметан", " сир", "сир ", "творог", "яйц", "мед ", "медов",
+    "йогурт", "yogurt", "softgel", "софтгел", "креветк", "shrimp",
 )
+
+
+def _sock_family_key(name: str) -> str:
+    return re.sub(r"\s*\(\s*\d+\s*[-–]\s*\d+\s*\)\s*$", "", name or "").strip().lower()
+
+
+def _extract_sock_size(name: str) -> str:
+    m = re.search(r"\((\s*\d+\s*[-–]\s*\d+\s*)\)", name or "")
+    if not m:
+        return "Стандарт"
+    return re.sub(r"\s+", "", m.group(1)).replace("–", "-")
+
+
+def _sock_sort_key(size_str: str) -> int:
+    m = re.match(r"(\d+)", size_str or "")
+    return int(m.group(1)) if m else 999
+
+
+def _build_sock_variants(primary_sock: dict, pool: List[dict], weather: str = "moderate") -> tuple[List[dict], List[dict]]:
+    """Return (available_sizes_for_primary, cross_model_alternatives_with_sizes)."""
+    sock_pool = [p for p in pool if p.get("slot") == "gear" and p.get("sub_type") == "running_socks"]
+    families: Dict[str, List[dict]] = {}
+    for p in sock_pool:
+        fam = _sock_family_key(p.get("name", ""))
+        families.setdefault(fam, []).append(p)
+
+    def sizes_for(fam_items: List[dict]) -> List[dict]:
+        seen_sizes = set()
+        opts = []
+        for item in sorted(fam_items, key=lambda x: _sock_sort_key(_extract_sock_size(x.get("name", "")))):
+            sz = _extract_sock_size(item.get("name", ""))
+            if sz in seen_sizes:
+                continue
+            seen_sizes.add(sz)
+            opts.append({
+                "size": sz,
+                "product_id": item["product_id"],
+                "name": item["name"],
+                "price": item["price"],
+            })
+        return opts
+
+    prim_fam = _sock_family_key(primary_sock.get("name", ""))
+    prim_sizes = sizes_for(families.get(prim_fam, [primary_sock]))
+
+    alts = []
+    for fam, items in families.items():
+        if fam == prim_fam:
+            continue
+        if weather == "hot" and "термошкарпет" in fam and "термошкарпет" not in prim_fam:
+            continue
+        rep = sorted(items, key=lambda x: (-x.get("quantity", 0), x.get("price", 0)))[0]
+        rep_copy = dict(rep)
+        rep_copy["available_sizes"] = sizes_for(items)
+        alts.append(rep_copy)
+
+    return prim_sizes, alts[:5]
 
 
 def _has_caffeine(p: dict) -> bool:
@@ -149,6 +208,16 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
         if weather == "hot":
             if any(k in name_lower for k in ["electrolyte", "електроліт", "salt", "лимон", "лайм", "апельсин"]):
                 score += 12.0
+            if "термошкарпет" in name_lower:
+                score -= 30.0
+        elif weather == "cold":
+            if p.get("slot") == "energy" and p.get("sub_type") == "gel" and any(k in name_lower for k in ["isotonic", "ізотоніч", "liquid", "рідк", "hydrogel"]):
+                score += 15.0
+            if "термошкарпет" in name_lower:
+                score += 40.0
+        else:
+            if "термошкарпет" in name_lower:
+                score -= 20.0
 
         # Stock availability bonus (prefer items with high stock to avoid checkout collisions)
         qty = p.get("quantity", 0)
@@ -212,10 +281,19 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
         candidates.sort(key=lambda p: (-score_item(p), p.get("price", 0)))
         primary = candidates[0]
         
-        # Alternatives: prioritize same brand when brand is specified
+        # Alternatives: prioritize same brand while strictly preserving sub_type and caffeine rule
         if brand:
-            same_brand_alts = [p for p in available if p.get("slot") == slot and p.get("brand") == brand and p.get("product_id") != primary.get("product_id")]
-            other_alts = [p for p in available if p.get("slot") == slot and p.get("brand") != brand]
+            def _alt_ok(p):
+                if p.get("slot") != slot or p.get("product_id") == primary.get("product_id"):
+                    return False
+                if sub_type and p.get("sub_type") != sub_type:
+                    return False
+                if need_caffeine is not None and _has_caffeine(p) != need_caffeine:
+                    return False
+                return True
+
+            same_brand_alts = [p for p in available if p.get("brand") == brand and _alt_ok(p)]
+            other_alts = [p for p in available if p.get("brand") != brand and _alt_ok(p)]
             other_alts.sort(key=lambda p: (-score_item(p), p.get("price", 0)))
             alternatives = (same_brand_alts + other_alts)[:5]
         else:
@@ -321,7 +399,9 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                     "alternatives": fin_alts
                 })
 
-        chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, brand=primary_gel_brand, exclude_ids=used_product_ids)
+        chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, brand=primary_gel_brand, exclude_ids=used_product_ids, strict_sub_type=True)
+        if not chew:
+            chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, exclude_ids=used_product_ids, strict_sub_type=True)
         if chew:
             used_product_ids.add(chew["product_id"])
             slots["energy"].append({
@@ -335,13 +415,18 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
 
     else:
         # 42k or Trail
+        is_trail = (distance == "trail")
         target_gel_count = 5 if distance == "42k" else 4
         if base_gel:
             used_product_ids.add(base_gel["product_id"])
             slots["energy"].append({
                 "product": base_gel,
                 "quantity_recommended": 1,
-                "timing_instruction": "На 7 км дистанції для запуску енергообміну",
+                "timing_instruction": (
+                    "Через 35-40 хв після старту трейлу для стабільного рівня енергії"
+                    if is_trail
+                    else "На 7 км дистанції для запуску енергообміну"
+                ),
                 "checked_by_default": True,
                 "reason_badge": "Вуглеводний блок #1",
                 "alternatives": base_alts
@@ -351,7 +436,11 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             g, alts = pick_item_with_alts("energy", sub_type="gel", need_caffeine=False, stomach_gentle=gentle, brand=primary_gel_brand, exclude_ids=used_product_ids)
             if g:
                 used_product_ids.add(g["product_id"])
-                km_hint = f"На {7 * (i + 1)} км дистанції"
+                km_hint = (
+                    f"Кожні 40-45 хв на трейлі (прийом #{i+1})"
+                    if is_trail
+                    else f"На {7 * (i + 1)} км дистанції"
+                )
                 slots["energy"].append({
                     "product": g,
                     "quantity_recommended": 1,
@@ -366,10 +455,15 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 caff_gel, caff_alts = pick_item_with_alts("energy", sub_type="gel", need_caffeine=True, brand=primary_gel_brand, exclude_ids=used_product_ids)
                 if caff_gel:
                     used_product_ids.add(caff_gel["product_id"])
+                    caff_hint = (
+                        "На фінальній третині трейлу перед затяжним підйомом або технічним спуском"
+                        if is_trail
+                        else f"На {km} км для подолання марафонської стіни та фінішного ривка"
+                    )
                     slots["energy"].append({
                         "product": caff_gel,
                         "quantity_recommended": 1,
-                        "timing_instruction": f"На {km} км для подолання марафонської стіни та фінішного ривка",
+                        "timing_instruction": caff_hint,
                         "checked_by_default": True,
                         "reason_badge": f"Кофеїновий буст #{ci+1}",
                         "alternatives": caff_alts
@@ -379,26 +473,49 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 extra_gel, extra_alts = pick_item_with_alts("energy", sub_type="gel", need_caffeine=False, stomach_gentle=gentle, brand=primary_gel_brand, exclude_ids=used_product_ids)
                 if extra_gel:
                     used_product_ids.add(extra_gel["product_id"])
+                    fin_hint = (
+                        "На фінальній третині трейлу для стабільного глікогену до фінішу"
+                        if is_trail
+                        else f"На {km} км для підтримки глікогену на фінішних кілометрах"
+                    )
                     slots["energy"].append({
                         "product": extra_gel,
                         "quantity_recommended": 1,
-                        "timing_instruction": f"На {km} км для підтримки глікогену на фінішних кілометрах",
+                        "timing_instruction": fin_hint,
                         "checked_by_default": True,
                         "reason_badge": f"Фінішний вуглеводний блок #{ci+1}",
                         "alternatives": extra_alts
                     })
 
-        chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, brand=primary_gel_brand, exclude_ids=used_product_ids)
-        if chew:
-            used_product_ids.add(chew["product_id"])
-            slots["energy"].append({
-                "product": chew,
-                "quantity_recommended": 1,
-                "timing_instruction": "На 25 км (екватор дистанції) для переходу на тверду текстуру",
-                "checked_by_default": True,
-                "reason_badge": "Енергетичний мармелад",
-                "alternatives": chew_alts
-            })
+        if is_trail:
+            solid, solid_alts = pick_item_with_alts("energy", sub_type="waffle", need_caffeine=False, exclude_ids=used_product_ids, strict_sub_type=True)
+            if not solid:
+                solid, solid_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, exclude_ids=used_product_ids, strict_sub_type=True)
+            if solid:
+                used_product_ids.add(solid["product_id"])
+                is_waffle = solid.get("sub_type") == "waffle"
+                slots["energy"].append({
+                    "product": solid,
+                    "quantity_recommended": 1,
+                    "timing_instruction": "На другій половині трейлу (після 2-ї години) для переходу на тверду текстуру та довгу енергію",
+                    "checked_by_default": True,
+                    "reason_badge": "Тверде паливо для трейлу (вафля)" if is_waffle else "Енергетичний мармелад",
+                    "alternatives": solid_alts
+                })
+        else:
+            chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, brand=primary_gel_brand, exclude_ids=used_product_ids, strict_sub_type=True)
+            if not chew:
+                chew, chew_alts = pick_item_with_alts("energy", sub_type="chew", need_caffeine=False, exclude_ids=used_product_ids, strict_sub_type=True)
+            if chew:
+                used_product_ids.add(chew["product_id"])
+                slots["energy"].append({
+                    "product": chew,
+                    "quantity_recommended": 1,
+                    "timing_instruction": "На 25 км (екватор дистанції) для переходу на тверду текстуру",
+                    "checked_by_default": True,
+                    "reason_badge": "Енергетичний мармелад",
+                    "alternatives": chew_alts
+                })
 
     # 2. SLOT: HYDRATION
     if weather == "hot" or "cramps" in body_concerns or distance in ["42k", "trail"]:
@@ -478,26 +595,29 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 "alternatives": flask_alts
             })
     if "socks" in gear_candidates:
-        socks, socks_alts = pick_item_with_alts("gear", sub_type="running_socks", exclude_ids=used_product_ids, strict_sub_type=True)
+        socks, _ = pick_item_with_alts("gear", sub_type="running_socks", exclude_ids=used_product_ids, strict_sub_type=True)
         if socks:
             used_product_ids.add(socks["product_id"])
+            sock_sizes, sock_alts = _build_sock_variants(socks, available, weather=weather)
+            is_thermo = "термошкарпет" in (socks.get("name") or "").lower()
             slots["gear"].append({
                 "product": socks,
                 "quantity_recommended": 1,
-                "timing_instruction": "Спеціальні бігові шкарпетки проти натертостей та мозолів",
+                "timing_instruction": (
+                    "Спеціальні термошкарпетки для збереження тепла та захисту від мозолів у прохолодну погоду"
+                    if is_thermo
+                    else "Спеціальні бігові шкарпетки проти натертостей та мозолів"
+                ),
                 "checked_by_default": True,
                 "reason_badge": "Комфорт та захист стопи",
-                "available_sizes": [
-                    {"size": "35-37", "product_id": 7451},
-                    {"size": "38-40", "product_id": 7452},
-                    {"size": "40-42", "product_id": 7453},
-                    {"size": "43-45", "product_id": 7454}
-                ],
-                "alternatives": socks_alts
+                "available_sizes": sock_sizes,
+                "alternatives": sock_alts
             })
 
     # 4. SLOT: CARE & RECOVERY
     care_candidates = set(body_concerns)
+    if weather == "rainy" and distance != "10k":
+        care_candidates.add("chafing")
     if distance in ["42k", "trail"]:
         care_candidates.add("chafing")
         care_candidates.add("recovery_shake")
@@ -570,6 +690,17 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 all_entries.append((slot_name, it))
         all_entries.sort(key=lambda x: x[1]["product"]["price"] * x[1]["quantity_recommended"], reverse=True)
 
+        def _apply_budget_swap(it: dict, new_prod: dict) -> None:
+            it["product"] = new_prod
+            new_id = new_prod.get("product_id")
+            it["alternatives"] = [a for a in it.get("alternatives", []) if a.get("product_id") != new_id]
+            if new_prod.get("sub_type") == "running_socks":
+                prim_sizes, cross_alts = _build_sock_variants(new_prod, available, weather=weather)
+                it["available_sizes"] = prim_sizes
+                it["alternatives"] = cross_alts
+                if "термо" not in (new_prod.get("name") or "").lower() and "термошкарпет" in (it.get("timing_instruction") or "").lower():
+                    it["timing_instruction"] = "Спеціальні бігові шкарпетки проти натертостей та мозолів"
+
         # Pass 1: Attached alternatives (respecting gel brand consistency)
         for slot_name, it in all_entries:
             if total_price <= custom_budget:
@@ -597,7 +728,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             if cheaper_alts:
                 best_alt = cheaper_alts[0]
                 diff = (curr_price - best_alt["price"]) * qty
-                it["product"] = best_alt
+                _apply_budget_swap(it, best_alt)
                 total_price -= diff
 
         # Pass 2: Catalog alternatives in that slot
@@ -625,7 +756,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 if candidates:
                     best_cand = candidates[0]
                     diff = (curr_price - best_cand["price"]) * qty
-                    it["product"] = best_cand
+                    _apply_budget_swap(it, best_cand)
                     total_price -= diff
 
         # Pass 3: Multi-unit consumables reduction (down to min 1)

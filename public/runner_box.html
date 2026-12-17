@@ -367,7 +367,7 @@
         Конструктор стартового боксу спортсмена
       </h1>
       <p class="text-[14px] sm:text-[15px] text-[#4b5563] mt-1.5">
-        Індивідуальний підбір харчування та екіпірування під вашу дистанцію та цілі за 1 хвилину
+        Індивідуальний підбір харчування, вітамінів та екіпірування під ваші цілі за 1 хвилину
       </p>
     </div>
 
@@ -375,10 +375,10 @@
     <div class="bg-white border border-[#b6b9c1] rounded-[12px] p-4 sm:p-5 mb-5">
       <div class="text-[13px] font-medium text-[#4b5563] mb-3 flex flex-wrap items-center justify-between gap-2">
         <span>Оберіть напрямок або вид спорту:</span>
-        <span id="active-sport-badge" class="text-[#3960ff] font-semibold bg-[#edf5ff] px-3 py-1 rounded-full text-xs">🏃 Біг (478 товарів)</span>
+        <span id="active-sport-badge" class="text-[#3960ff] font-semibold bg-[#edf5ff] px-3 py-1 rounded-full text-xs">🏃 Біг (456 товарів)</span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="sport-selector">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="sport-selector">
         <button type="button" data-sport="running" class="sport-btn p-3 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] font-semibold text-xs flex flex-col items-center gap-1 transition-colors">
           <span class="text-2xl" aria-hidden="true">🏃</span>
           <span>Біг</span>
@@ -395,9 +395,13 @@
           <span class="text-2xl" aria-hidden="true">🏋️</span>
           <span>Фітнес / Зал</span>
         </button>
-        <button type="button" data-sport="outdoor" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors col-span-2 sm:col-span-1">
+        <button type="button" data-sport="outdoor" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors">
           <span class="text-2xl" aria-hidden="true">🏕️</span>
           <span>Походи (ЇDLO)</span>
+        </button>
+        <button type="button" data-sport="sleep" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors">
+          <span class="text-2xl" aria-hidden="true">🌙</span>
+          <span>Сон та відновлення</span>
         </button>
       </div>
     </div>
@@ -451,7 +455,7 @@
                   </div>
                   <p class="text-[13px] text-[#4b5563]">Швидкий темповий забіг або перший офіційний старт.</p>
                 </div>
-                <div class="mt-3 text-xs text-[#3960ff] font-medium">2 гелі + ізотонік + пояс + магній</div>
+                <div class="mt-3 text-xs text-[#3960ff] font-medium">2 гелі + ізотонік + магній</div>
               </button>
 
               <button type="button" data-q="distance" data-val="21k" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group flex flex-col justify-between">
@@ -670,8 +674,8 @@
                 </div>
               </label>
 
-              <label class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
-                <input type="checkbox" name="body_concern" value="joints" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
+              <label id="body-concern-joints-card" class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
+                <input id="body-concern-joints-checkbox" type="checkbox" name="body_concern" value="joints" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
                 <div>
                   <span class="text-sm font-semibold text-[#1a1a1a] block">Коліна та зв'язки</span>
                   <span class="text-xs text-[#4b5563] block mt-0.5">Шоковий захист суглобів та хондропротекторний догляд</span>
@@ -879,7 +883,7 @@
                 <p id="luna-strategy" class="text-[#4b5563] text-[13px]"></p>
               </div>
               <div id="luna-timeline" class="space-y-1.5 pt-1">
-                <span class="text-xs font-semibold text-[#4b5563] block">Графік прийому на дистанції:</span>
+                <span id="luna-timeline-heading" class="text-xs font-semibold text-[#4b5563] block">Графік прийому на дистанції:</span>
                 <div id="luna-timeline-list" class="space-y-1.5"></div>
               </div>
               <div class="p-3 rounded-lg bg-[#eaf0ff] border border-[#c7d7fe] text-[#16327a] text-xs">

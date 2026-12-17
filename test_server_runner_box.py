@@ -10,12 +10,13 @@ _server_path = Path(__file__).resolve().parent / "server.py"
 _spec = importlib.util.spec_from_file_location("quiz_server", str(_server_path))
 _server_mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_server_mod)
+QuizHTTPServer = getattr(_server_mod, "QuizHTTPServer", ThreadingHTTPServer)
 QuizHTTPHandler = _server_mod.QuizHTTPHandler
 RUNNING_CATALOG = _server_mod.RUNNING_CATALOG
 
 @pytest.fixture(scope="module")
 def live_server():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), QuizHTTPHandler)
+    server = QuizHTTPServer(("127.0.0.1", 0), QuizHTTPHandler)
     host, port = server.server_address
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

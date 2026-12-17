@@ -80,19 +80,25 @@
     "sport": "triathlon"
   },
   {
-    "product_id": 2024,
-    "sku": "",
-    "model": "GIFTRE1694",
-    "name": "Гель вуглеводний з кофеїном PF 30 Caffeine Gel, 51 г (подарунок)",
+    "product_id": 5138,
+    "sku": "5060905440443",
+    "name": "Гель вуглеводний з кофеїном PF 30 Caffeine Gel, 51 г",
     "brand": "Precision Fuel & Hydration",
-    "price": 195.0,
-    "quantity": 168,
+    "price": 140.0,
+    "quantity": 483,
     "image": "https://raceexpert.com.ua/image/catalog/363a048a-bb95-11ee-bb0b-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=2024",
+    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=5138",
     "slot": "energy",
     "sub_type": "hydrogel",
     "price_tier": "standard",
     "caffeine": true,
+    "stomach_gentle": true,
+    "distances": [
+      "10k",
+      "21k",
+      "42k",
+      "trail"
+    ],
     "sport": "triathlon"
   },
   {
@@ -112,19 +118,25 @@
     "sport": "triathlon"
   },
   {
-    "product_id": 3569,
-    "sku": "",
-    "model": "GIFTRE1696",
-    "name": "Мармелад енергетичний PF 30 Chew (оригінальний смак) 34 г (подарунок)",
+    "product_id": 2026,
+    "sku": "5060905440092",
+    "name": "Мармелад енергетичний PF 30 Chew (оригінальний смак) 34 г ",
     "brand": "Precision Fuel & Hydration",
     "price": 152.0,
-    "quantity": 250,
+    "quantity": 634,
     "image": "https://raceexpert.com.ua/image/catalog/7687cf75-c1c1-11ee-bb0c-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3569",
+    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=2026",
     "slot": "energy",
     "sub_type": "transition_chew",
     "price_tier": "standard",
     "caffeine": false,
+    "stomach_gentle": true,
+    "distances": [
+      "10k",
+      "21k",
+      "42k",
+      "trail"
+    ],
     "sport": "triathlon"
   },
   {
@@ -368,22 +380,6 @@
     "sport": "triathlon"
   },
   {
-    "product_id": 1761,
-    "sku": "7611174035250",
-    "model": "RE1381",
-    "name": "Відновлювальний напій Sponser Recovery Shake (банан) 900 г - термін придатності до 31/12/26",
-    "brand": "Sponser",
-    "price": 2455.0,
-    "quantity": 5,
-    "image": "https://raceexpert.com.ua/image/catalog/bd8b91ec-bae4-11ee-bb0b-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=1761",
-    "slot": "care_recovery",
-    "sub_type": "recovery_shake",
-    "price_tier": "premium",
-    "caffeine": false,
-    "sport": "triathlon"
-  },
-  {
     "product_id": 2049,
     "sku": "7611174181575",
     "model": "RE1646",
@@ -487,7 +483,7 @@
     "brand": "Nutrend",
     "price": 69.0,
     "quantity": 450,
-    "image": "https://raceexpert.com.ua/image/catalog/products/carbosnack_lemon.png",
+    "image": "https://raceexpert.com.ua/image/catalog/2f7c1790-bec2-11ee-bb0b-00155d9a5307.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=476",
     "slot": "energy",
     "sub_type": "gel",
@@ -503,7 +499,7 @@
     "brand": "Nutrend",
     "price": 69.0,
     "quantity": 650,
-    "image": "https://raceexpert.com.ua/image/catalog/products/carbosnack_caff.png",
+    "image": "https://raceexpert.com.ua/image/catalog/7072382d-becc-11ee-bb0b-00155d9a5307.png",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=480",
     "slot": "energy",
     "sub_type": "gel",
@@ -519,7 +515,7 @@
     "brand": "Nutrend",
     "price": 119.0,
     "quantity": 95,
-    "image": "https://raceexpert.com.ua/image/catalog/products/regener_75g.png",
+    "image": "https://raceexpert.com.ua/image/catalog/e5a5f0a9-e2c7-11ee-82d2-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=515",
     "slot": "care_recovery",
     "sub_type": "recovery_drink",
@@ -535,12 +531,34 @@
     "brand": "Nutrend",
     "price": 50.0,
     "quantity": 155,
-    "image": "https://raceexpert.com.ua/image/catalog/products/magneslife_25ml.png",
+    "image": "https://raceexpert.com.ua/image/catalog/f8517fe4-e233-11ee-82d1-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=1759",
     "slot": "care_recovery",
     "sub_type": "magnesium",
     "price_tier": "economy",
     "caffeine": false,
+    "sport": "triathlon"
+  },
+  {
+    "product_id": 1939,
+    "sku": "657399000014",
+    "name": "Крем від натирань Chamois Butt'r (original) 235 мл",
+    "brand": "Chamois Butt'r",
+    "price": 829.0,
+    "quantity": 6,
+    "image": "https://raceexpert.com.ua/image/catalog/10647c47-c125-11ee-bb0c-00155d9a5307.png",
+    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=1939",
+    "slot": "care_recovery",
+    "sub_type": "anti_chafe",
+    "price_tier": "standard",
+    "caffeine": false,
+    "stomach_gentle": false,
+    "distances": [
+      "10k",
+      "21k",
+      "42k",
+      "trail"
+    ],
     "sport": "triathlon"
   }
 ]

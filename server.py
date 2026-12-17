@@ -314,10 +314,14 @@ class QuizHTTPHandler(BaseHTTPRequestHandler):
 
 
 
+class QuizHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
 def main():
     host = os.environ.get("BIND_HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer((host, port), QuizHTTPHandler)
+    server = QuizHTTPServer((host, port), QuizHTTPHandler)
     print(f"Race Expert Quiz Server running on http://{host}:{port}")
     try:
         server.serve_forever()

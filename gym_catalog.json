@@ -397,7 +397,8 @@
     "price_tier": "economy",
     "caffeine": false,
     "stomach_gentle": false,
-    "sport": "gym"
+    "sport": "gym",
+    "is_vegan": false
   },
   {
     "product_id": 4152,
@@ -461,7 +462,8 @@
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
-    "sport": "gym"
+    "sport": "gym",
+    "is_vegan": false
   },
   {
     "product_id": 7221,
@@ -605,7 +607,8 @@
     "price_tier": "economy",
     "caffeine": false,
     "stomach_gentle": true,
-    "sport": "gym"
+    "sport": "gym",
+    "is_vegan": false
   },
   {
     "product_id": 6986,
@@ -668,6 +671,23 @@
     "sub_type": "beta_alanine",
     "price_tier": "premium",
     "caffeine": false,
+    "stomach_gentle": true,
+    "sport": "gym"
+  },
+  {
+    "product_id": 7258,
+    "sku": "5999105922537",
+    "name": "Вітаміни PureGold K2 D3, 60 капсул",
+    "brand": "PureGold",
+    "price": 429.0,
+    "quantity": 35,
+    "image": "https://raceexpert.com.ua/image/catalog/2efd1625-b52c-11f1-8335-00155d645e06.jpg",
+    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7258",
+    "slot": "care_recovery",
+    "sub_type": "vitamins",
+    "price_tier": "standard",
+    "caffeine": false,
+    "is_vegan": true,
     "stomach_gentle": true,
     "sport": "gym"
   }

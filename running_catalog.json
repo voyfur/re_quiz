@@ -105,27 +105,6 @@
     ]
   },
   {
-    "product_id": 326,
-    "sku": "7611174174003",
-    "name": "Гель з амінокислотами Sponser Liquid Energy Gels BCAA (полуниця & банан) 70 г  - термін до 02/12/26",
-    "brand": "Sponser",
-    "price": 226.0,
-    "quantity": 2,
-    "image": "https://raceexpert.com.ua/image/catalog/946625eb-d40c-11ef-82f3-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=326",
-    "slot": "energy",
-    "sub_type": "gel",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 327,
     "sku": "7611174046164",
     "name": "Сольові таблетки Sponser Salt Caps, 120 капсул",
@@ -385,27 +364,6 @@
     "quantity": 26,
     "image": "https://raceexpert.com.ua/image/catalog/d951ed7a-13b9-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=385",
-    "slot": "hydration",
-    "sub_type": "isotonic",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 386,
-    "sku": "5025324007424",
-    "name": "Напій електролітичний SIS Go Hydro Tablet (рожевий грейпфрут) 20 таблеток - термін до 30/11/26",
-    "brand": "SiS",
-    "price": 575.0,
-    "quantity": 11,
-    "image": "https://raceexpert.com.ua/image/catalog/af68fb49-13b9-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=386",
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "premium",
@@ -847,8 +805,8 @@
     "quantity": 35,
     "image": "https://raceexpert.com.ua/image/catalog/bd3a6b26-d351-11ef-82f3-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=524",
-    "slot": "energy",
-    "sub_type": "gel",
+    "slot": "care_recovery",
+    "sub_type": "joint_care",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -868,8 +826,8 @@
     "quantity": 17,
     "image": "https://raceexpert.com.ua/image/catalog/af74274e-d351-11ef-82f3-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=525",
-    "slot": "energy",
-    "sub_type": "gel",
+    "slot": "care_recovery",
+    "sub_type": "joint_care",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -1510,27 +1468,6 @@
     ]
   },
   {
-    "product_id": 1712,
-    "sku": "8007640965098",
-    "name": "Гель енергетичний Enervit Sport Gel (цитрус + кофеїн) 25 мл - термін придатності до 09/12/26",
-    "brand": "Інший бренд",
-    "price": 111.0,
-    "quantity": 14,
-    "image": "https://raceexpert.com.ua/image/catalog/1e7cc306-bc59-11ee-bb0b-00155d9a5307.jpeg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=1712",
-    "slot": "energy",
-    "sub_type": "gel",
-    "price_tier": "standard",
-    "caffeine": true,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 1718,
     "sku": "80483922",
     "name": "Гель вуглеводний Enervit Liquid Gel Competition (цитрус + кофеїн) 60 мл",
@@ -1647,27 +1584,6 @@
     "slot": "care_recovery",
     "sub_type": "magnesium",
     "price_tier": "economy",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 1761,
-    "sku": "7611174035250",
-    "name": "Відновлювальний напій Sponser Recovery Shake (банан) 900 г - термін придатності до 31/12/26",
-    "brand": "Sponser",
-    "price": 2455.0,
-    "quantity": 5,
-    "image": "https://raceexpert.com.ua/image/catalog/bd8b91ec-bae4-11ee-bb0b-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=1761",
-    "slot": "care_recovery",
-    "sub_type": "recovery_drink",
-    "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
     "distances": [
@@ -1840,7 +1756,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 1814,
@@ -2473,27 +2390,6 @@
     ]
   },
   {
-    "product_id": 2024,
-    "sku": "",
-    "name": "Гель вуглеводний з кофеїном PF 30 Caffeine Gel, 51 г (подарунок)",
-    "brand": "Precision Fuel & Hydration",
-    "price": 195.0,
-    "quantity": 168,
-    "image": "https://raceexpert.com.ua/image/catalog/363a048a-bb95-11ee-bb0b-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=2024",
-    "slot": "energy",
-    "sub_type": "gel",
-    "price_tier": "premium",
-    "caffeine": true,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 2025,
     "sku": "5060905440078",
     "name": "Гель вуглеводний PF 90 Gel, 153 г",
@@ -2524,7 +2420,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/7687cf75-c1c1-11ee-bb0c-00155d9a5307.png",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=2026",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "chew",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": true,
@@ -2722,7 +2618,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 3254,
@@ -2738,27 +2635,6 @@
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 3259,
-    "sku": "733739029706",
-    "name": "Фермент папайї Now Foods Papaya Enzyme Chewable, 180 таблеток",
-    "brand": "NOW Foods",
-    "price": 499.0,
-    "quantity": 26,
-    "image": "https://raceexpert.com.ua/image/catalog/bf43e5b4-1147-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3259",
-    "slot": "energy",
-    "sub_type": "chew",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
     "distances": [
       "10k",
       "21k",
@@ -2901,7 +2777,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/8ffff2bd-21c3-11ef-82ea-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3321",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "economy",
     "caffeine": false,
     "stomach_gentle": false,
@@ -3036,7 +2912,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 3400,
@@ -3078,7 +2955,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 3410,
@@ -3111,7 +2989,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/4a2bfd25-c1c1-11ee-bb0c-00155d9a5307.png",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3467",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "chew",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": true,
@@ -3291,27 +3169,6 @@
     ]
   },
   {
-    "product_id": 3555,
-    "sku": "733739029720",
-    "name": "Фермент папайї Now Foods Papaya Enzyme Chewable, 360 таблеток",
-    "brand": "NOW Foods",
-    "price": 825.0,
-    "quantity": 5,
-    "image": "https://raceexpert.com.ua/image/catalog/2ac99e96-0bdf-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3555",
-    "slot": "energy",
-    "sub_type": "chew",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 3568,
     "sku": "73204053",
     "name": "Вуглеводний батончик Maurten Solid C 160, 55 г",
@@ -3322,27 +3179,6 @@
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3568",
     "slot": "energy",
     "sub_type": "chew",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 3569,
-    "sku": "",
-    "name": "Мармелад енергетичний PF 30 Chew (оригінальний смак) 34 г (подарунок)",
-    "brand": "Precision Fuel & Hydration",
-    "price": 152.0,
-    "quantity": 250,
-    "image": "https://raceexpert.com.ua/image/catalog/7687cf75-c1c1-11ee-bb0c-00155d9a5307.png",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3569",
-    "slot": "energy",
-    "sub_type": "gel",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": true,
@@ -3857,48 +3693,6 @@
     ]
   },
   {
-    "product_id": 3821,
-    "sku": "021245134626",
-    "name": "Мультивітаміни для дітей KAL MultiSaurus, Chewable, 90 жувальних вітамінів",
-    "brand": "Інший бренд",
-    "price": 749.0,
-    "quantity": 26,
-    "image": "https://raceexpert.com.ua/image/catalog/16aac1aa-107c-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3821",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 3822,
-    "sku": "021245602064",
-    "name": "Мультивітаміни для дітей KAL MultiSaurus, Chewable (ягідне асорті) 60 жувальних вітамінів",
-    "brand": "Інший бренд",
-    "price": 425.0,
-    "quantity": 69,
-    "image": "https://raceexpert.com.ua/image/catalog/2e3d9fab-13aa-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3822",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 3846,
     "sku": "737870203292",
     "name": "L-треонат магнію Life Extension Neuro-Mag Magnesium L-Threonate (тропічний пунш) 93,35 г",
@@ -3931,27 +3725,6 @@
     "slot": "care_recovery",
     "sub_type": "magnesium",
     "price_tier": "standard",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 3877,
-    "sku": "097467299436",
-    "name": "Магній для дітей Nature's Plus AP MagKidz Powder (вишня) 171 г",
-    "brand": "Інший бренд",
-    "price": 775.0,
-    "quantity": 13,
-    "image": "https://raceexpert.com.ua/image/catalog/2f054893-0ed4-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=3877",
-    "slot": "care_recovery",
-    "sub_type": "magnesium",
-    "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
     "distances": [
@@ -4064,7 +3837,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 4086,
@@ -4122,27 +3896,6 @@
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 4167,
-    "sku": "733739012333",
-    "name": "Кальцій для дітей Now Foods Kid-Cal Chewable Calcium, 100 жувальних вітамінів",
-    "brand": "NOW Foods",
-    "price": 809.0,
-    "quantity": 43,
-    "image": "https://raceexpert.com.ua/image/catalog/be1b58d1-0a4a-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4167",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
     "distances": [
       "10k",
       "21k",
@@ -5052,27 +4805,6 @@
     ]
   },
   {
-    "product_id": 4856,
-    "sku": "68958016481",
-    "name": "Цитрат магнію для дітей Natural Factors Big Friends Magnesium Citrate 60 жувальних таблеток",
-    "brand": "Інший бренд",
-    "price": 395.0,
-    "quantity": 13,
-    "image": "https://raceexpert.com.ua/image/catalog/ef392665-f6f0-11ef-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4856",
-    "slot": "care_recovery",
-    "sub_type": "magnesium",
-    "price_tier": "standard",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 4872,
     "sku": "5025324012480",
     "name": "Відновлювальний напій SiS REGO Rapid Recovery (полуниця) 1,5 кг",
@@ -5166,7 +4898,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/41dbc2dd-004e-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4878",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5250,7 +4982,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/bb8d69f3-011d-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4884",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5271,7 +5003,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/3e2284a5-011e-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4885",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5334,7 +5066,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/ecef1873-0053-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4899",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5355,7 +5087,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/65d03172-0054-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4900",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5376,7 +5108,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/2ae9ae43-0055-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4901",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -5469,7 +5201,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 4913,
@@ -5586,7 +5319,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/a38d8508-011a-11f0-82f4-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=4918",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -6036,7 +5769,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 5204,
@@ -6069,7 +5803,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/f2ec5bd3-21c0-11ef-82ea-00155d9a5309.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=5229",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "economy",
     "caffeine": false,
     "stomach_gentle": false,
@@ -6541,27 +6275,6 @@
     ]
   },
   {
-    "product_id": 5502,
-    "sku": "Nabir_1015",
-    "name": "Набір «Електролітний запас Race Expert Club» — абонемент на 3 місяці",
-    "brand": "Race Expert",
-    "price": 1659.0,
-    "quantity": 48,
-    "image": "https://raceexpert.com.ua/image/catalog/617d860a-b3e6-11f1-8335-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=5502",
-    "slot": "hydration",
-    "sub_type": "isotonic",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 5512,
     "sku": "1849275063148",
     "name": "Шкарпетки темні «Race Expert» (35 - 37) ",
@@ -7003,27 +6716,6 @@
     ]
   },
   {
-    "product_id": 5711,
-    "sku": "733739080912",
-    "name": "Зубна паста - гель Now Foods Xyli White Platinum Mint (м'ята з харчовою содою) 181 г",
-    "brand": "NOW Foods",
-    "price": 270.0,
-    "quantity": 41,
-    "image": "https://raceexpert.com.ua/image/catalog/e084d089-ae63-11f0-8314-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=5711",
-    "slot": "care_recovery",
-    "sub_type": "hygiene",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 5774,
     "sku": "5060255359587",
     "name": "Цитрат магнію VPLab Magnesium Citrate, 90 софтгелів ",
@@ -7042,7 +6734,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 5787,
@@ -7420,7 +7113,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 6246,
@@ -7441,7 +7135,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 6255,
@@ -7570,27 +7265,6 @@
     ]
   },
   {
-    "product_id": 6362,
-    "sku": "733739016072",
-    "name": "Омега-3 для дітей Now Foods DHA Chewables, 100 мг, 60 жувальних вітамінів",
-    "brand": "NOW Foods",
-    "price": 615.0,
-    "quantity": 58,
-    "image": "https://raceexpert.com.ua/image/catalog/b884e8f1-0b0c-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6362",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 6366,
     "sku": "8594014867374",
     "name": "Гель енергетичний саше Nutrend Carbosnack (чорниця) 50 г",
@@ -7642,7 +7316,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/dcd5e296-3846-11f1-8332-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6371",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -7663,7 +7337,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/afca8cc2-3847-11f1-8332-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6372",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "drink_mix",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -8011,69 +7685,6 @@
     ]
   },
   {
-    "product_id": 6611,
-    "sku": "20001810",
-    "name": "Скляна пляшка для води з чохлом Race Expert, 530 мл",
-    "brand": "Race Expert",
-    "price": 405.0,
-    "quantity": 220,
-    "image": "https://raceexpert.com.ua/image/catalog/02b6c433-5464-11f1-8334-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6611",
-    "slot": "gear",
-    "sub_type": "soft_flask",
-    "price_tier": "standard",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 6644,
-    "sku": "810102731074",
-    "name": "Магній для дітей Lifeable Magnesium Citrate Kids, 60 жуйок ",
-    "brand": "Інший бренд",
-    "price": 969.0,
-    "quantity": 97,
-    "image": "https://raceexpert.com.ua/image/catalog/5b534a79-5f92-11f1-8334-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6644",
-    "slot": "care_recovery",
-    "sub_type": "magnesium",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 6649,
-    "sku": "033674157886",
-    "name": "Мультивітамін для дітей Nature's Way Alive! Kids Gummy Multi-Vitamin, 60 жуйок",
-    "brand": "Інший бренд",
-    "price": 489.0,
-    "quantity": 12,
-    "image": "https://raceexpert.com.ua/image/catalog/9e7b1d3f-5f92-11f1-8334-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6649",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
     "product_id": 6658,
     "sku": "4820274801051",
     "name": "Електролітний комплекс Hydria Perform (лимон) 1 стік",
@@ -8085,27 +7696,6 @@
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "economy",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
-  },
-  {
-    "product_id": 6679,
-    "sku": "097467299429",
-    "name": "Магній для дітей Nature's Plus AP MagKidz (вишня) 90 жувальних таблеток",
-    "brand": "Інший бренд",
-    "price": 699.0,
-    "quantity": 287,
-    "image": "https://raceexpert.com.ua/image/catalog/c1c032dd-0ae8-11f0-82f4-00155d9a5309.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6679",
-    "slot": "care_recovery",
-    "sub_type": "magnesium",
-    "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
     "distances": [
@@ -8134,28 +7724,8 @@
       "21k",
       "42k",
       "trail"
-    ]
-  },
-  {
-    "product_id": 6725,
-    "sku": "097467299504",
-    "name": "Вітамін D3 для дітей Nature's Plus Kids Vit D3 Chewable, 500 МО, 90 жувальних таблеток",
-    "brand": "Інший бренд",
-    "price": 625.0,
-    "quantity": 34,
-    "image": "https://raceexpert.com.ua/image/catalog/a4c66bf9-6256-11f1-8334-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6725",
-    "slot": "care_recovery",
-    "sub_type": "daily_health",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": true,
-    "distances": [
-      "10k",
-      "21k",
-      "42k",
-      "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 6732,
@@ -8280,24 +7850,6 @@
       "10k",
       "21k",
       "42k"
-    ]
-  },
-  {
-    "product_id": 6887,
-    "sku": "RE11721",
-    "name": "Набір «Сублімований мікс Race Expert Club» — абонемент на 3 місяці",
-    "brand": "Race Expert",
-    "price": 1389.0,
-    "quantity": 7,
-    "image": "https://raceexpert.com.ua/image/catalog/e968a672-b7fa-11f1-8335-00155d645e06.jpg",
-    "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=6887",
-    "slot": "energy",
-    "sub_type": "trail_food",
-    "price_tier": "premium",
-    "caffeine": false,
-    "stomach_gentle": false,
-    "distances": [
-      "trail"
     ]
   },
   {
@@ -8676,7 +8228,8 @@
       "21k",
       "42k",
       "trail"
-    ]
+    ],
+    "is_vegan": false
   },
   {
     "product_id": 7130,
@@ -8709,7 +8262,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/54853a94-b1b7-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7131",
     "slot": "energy",
-    "sub_type": "gel",
+    "sub_type": "chew",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": true,
@@ -9064,7 +8617,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/2efd1625-b52c-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7258",
     "slot": "care_recovery",
-    "sub_type": "recovery_drink",
+    "sub_type": "daily_health",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9085,7 +8638,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/4aaa9d77-b52d-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7259",
     "slot": "care_recovery",
-    "sub_type": "recovery_drink",
+    "sub_type": "daily_health",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9127,7 +8680,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/402838fd-b533-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7261",
     "slot": "care_recovery",
-    "sub_type": "recovery_drink",
+    "sub_type": "daily_health",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9148,7 +8701,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/a1768ec1-b534-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7262",
     "slot": "care_recovery",
-    "sub_type": "recovery_drink",
+    "sub_type": "joint_care",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9169,7 +8722,7 @@
     "image": "https://raceexpert.com.ua/image/catalog/694bfba7-b535-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7263",
     "slot": "care_recovery",
-    "sub_type": "recovery_drink",
+    "sub_type": "glutamine",
     "price_tier": "standard",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9189,8 +8742,8 @@
     "quantity": 5,
     "image": "https://raceexpert.com.ua/image/catalog/e73c66cf-bf64-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7274",
-    "slot": "hydration",
-    "sub_type": "isotonic",
+    "slot": "care_recovery",
+    "sub_type": "joint_care",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,
@@ -9210,8 +8763,8 @@
     "quantity": 5,
     "image": "https://raceexpert.com.ua/image/catalog/d8e5b639-bf65-11f1-8335-00155d645e06.jpg",
     "url": "https://raceexpert.com.ua/index.php?route=product/product&product_id=7275",
-    "slot": "hydration",
-    "sub_type": "isotonic",
+    "slot": "care_recovery",
+    "sub_type": "joint_care",
     "price_tier": "premium",
     "caffeine": false,
     "stomach_gentle": false,

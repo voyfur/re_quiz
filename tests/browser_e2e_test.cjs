@@ -71,6 +71,28 @@ async function runBrowserE2E(serverUrl) {
     console.log(`[Browser E2E] Page title: "${title}"`);
     if (!title.includes('Race Expert')) throw new Error('Page title missing Race Expert');
 
+    // 2B. Test 6th Sport Tab ("Сон та відновлення") — no weather, no socks/gear
+    console.log('[Browser E2E] Switching to Sleep & Recovery...');
+    const sleepTab = await page.$('button[data-sport="sleep"]');
+    if (!sleepTab) throw new Error('Sleep sport tab not found');
+    await sleepTab.click();
+    await page.waitForSelector('#other-sport-submit', { visible: true, timeout: 5000 });
+    const sleepFormText = await page.$eval('#other-sports-container', el => el.textContent);
+    if (sleepFormText.includes('Погода') || sleepFormText.includes('Шкарпетки')) {
+      throw new Error('Sleep form should never show weather or socks');
+    }
+    await page.click('#other-sport-submit');
+    await page.waitForFunction(() => {
+      const el = document.getElementById('result-container');
+      return el && !el.classList.contains('hidden');
+    }, { timeout: 10000 });
+    const sleepResultTitle = await page.$eval('#box-distance-title', el => el.textContent);
+    const sleepTimelineHeading = await page.$eval('#luna-timeline-heading', el => el.textContent);
+    console.log(`[Browser E2E] Sleep box generated: "${sleepResultTitle}", heading: "${sleepTimelineHeading}"`);
+    if (!sleepTimelineHeading.includes('Режим прийому')) {
+      throw new Error(`Unexpected sleep timeline heading: ${sleepTimelineHeading}`);
+    }
+
     // 3. Test Sport Switching (Click Cycling)
     console.log('[Browser E2E] Switching to Cycling...');
     const cyclingTab = await page.$('button[data-sport="cycling"]');
