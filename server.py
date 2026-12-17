@@ -7,6 +7,7 @@ recommendation API, AI Consultant via GPT Luna, and Telegram submissions.
 
 from __future__ import annotations
 
+import gzip
 import json
 import mimetypes
 import os
@@ -20,33 +21,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-SANDBOX_ROOT = ROOT / "test-quiz-sandbox"
-if SANDBOX_ROOT.exists():
-    sys.path.insert(0, str(SANDBOX_ROOT))
-
-CATALOG_PATH = SANDBOX_ROOT / "catalog.json" if (SANDBOX_ROOT / "catalog.json").exists() else ROOT / "catalog.json"
-AUDIT_PATH = SANDBOX_ROOT / "quiz-set-audit.json" if (SANDBOX_ROOT / "quiz-set-audit.json").exists() else ROOT / "quiz-set-audit.json"
-INDEX_PATH = ROOT / "public" / "runner_box.html" if (ROOT / "public" / "runner_box.html").exists() else (ROOT / "public" / "index.html" if (ROOT / "public" / "index.html").exists() else ROOT / "index.html")
+INDEX_PATH = ROOT / "public" / "runner_box.html"
 
 MAX_BODY = 200_000
-
-# Try importing matching and stock modules
-try:
-    from draft_matcher import attach_audit_evidence, draft_options, draft_recommend, DraftMatchError
-except ImportError:
-    draft_options = draft_recommend = DraftMatchError = None
-    attach_audit_evidence = lambda cat, audit: cat
 
 try:
     from stock_checker import check_stock
 except ImportError:
     def check_stock(skus):
         return {}
-
-try:
-    from ai_consultant import consult_ai
-except ImportError:
-    consult_ai = None
 
 try:
     from runner_box_engine import generate_runner_box
@@ -88,7 +71,6 @@ def load_config() -> dict[str, str]:
     config = {}
     for env_file in [
         ROOT / ".env",
-        SANDBOX_ROOT / ".env",
         Path("/etc/race-expert-quiz/telegram.env"),
         Path("/etc/race-expert-quiz/mysql.env"),
         Path("/etc/race-expert-quiz/openai.env"),
@@ -101,26 +83,21 @@ def load_config() -> dict[str, str]:
 
 CONFIG = load_config()
 
-# Pre-load catalog
-CATALOG = []
-if CATALOG_PATH.exists() and AUDIT_PATH.exists():
-    try:
-        raw_catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-        raw_audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
-        CATALOG = attach_audit_evidence(raw_catalog, raw_audit)
-        print(f"Loaded {len(CATALOG)} catalog items with audit evidence.")
-    except Exception as e:
-        print(f"Warning: Failed to load catalog with audit evidence: {e}")
-        try:
-            CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            CATALOG = []
+def _load_json_or_gz(path: Path):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    gz_path = path.with_name(path.name + ".gz")
+    if gz_path.exists():
+        with gzip.open(gz_path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
 
 RUNNING_CATALOG_PATH = ROOT / "running_catalog.json"
 RUNNING_CATALOG = []
-if RUNNING_CATALOG_PATH.exists():
+if RUNNING_CATALOG_PATH.exists() or RUNNING_CATALOG_PATH.with_name(RUNNING_CATALOG_PATH.name + ".gz").exists():
     try:
-        RUNNING_CATALOG = json.loads(RUNNING_CATALOG_PATH.read_text(encoding="utf-8"))
+        RUNNING_CATALOG = _load_json_or_gz(RUNNING_CATALOG_PATH) or []
         print(f"Loaded {len(RUNNING_CATALOG)} running catalog items.")
     except Exception as e:
         print(f"Warning: Failed to load running_catalog.json: {e}")
@@ -196,25 +173,15 @@ class QuizHTTPHandler(BaseHTTPRequestHandler):
             self.send_json(200, {
                 "status": "ok",
                 "app": "Race Expert Quiz",
-                "catalog_count": len(CATALOG),
                 "running_catalog_count": len(RUNNING_CATALOG),
-                "ai_enabled": bool(consult_ai),
+                "ai_enabled": bool(consult_luna_for_box),
                 "timestamp": datetime.now(ZoneInfo("Europe/Kyiv")).isoformat(),
             }, is_head=is_head)
-            return
-
-        if path == "/api/options":
-            if draft_options and CATALOG:
-                self.send_json(200, draft_options(CATALOG), is_head=is_head)
-            else:
-                self.send_json(200, {"catalog_count": len(CATALOG)}, is_head=is_head)
             return
 
         # Fallback to local static files in public directory
         # Strictly prevent path traversal and disallow access outside public directory
         public_dirs = [ROOT / "public"]
-        if SANDBOX_ROOT.exists() and (SANDBOX_ROOT / "web").exists():
-            public_dirs.append(SANDBOX_ROOT / "web")
 
         clean_path = path.lstrip("/")
         # Disallow hidden files or sensitive file patterns
@@ -246,7 +213,7 @@ class QuizHTTPHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?")[0]
-        if path not in {"/api/check-stock", "/api/draft/recommend", "/api/submit", "/api/ai-consult", "/api/generate-runner-box", "/api/generate-sport-box", "/api/luna-consult-box"}:
+        if path not in {"/api/check-stock", "/api/submit", "/api/generate-runner-box", "/api/generate-sport-box", "/api/luna-consult-box"}:
             self.send_error(404)
             return
 
@@ -286,42 +253,6 @@ class QuizHTTPHandler(BaseHTTPRequestHandler):
             self.send_json(200, {"ok": True, "stocks": stock_data})
             return
 
-        if path == "/api/ai-consult":
-            user_req = payload.get("user_request", {})
-            raw_candidates = payload.get("candidates", [])
-            locale = payload.get("locale", "uk")
-            catalog_by_row = {item.get("catalog_row"): item for item in CATALOG} if CATALOG else {}
-            candidates = []
-            for c in raw_candidates:
-                if isinstance(c, dict):
-                    full_item = catalog_by_row.get(c.get("catalog_row"))
-                    if full_item:
-                        enriched = dict(full_item)
-                        enriched.update(c)
-                        if not enriched.get("composition"):
-                            enriched["composition"] = full_item.get("composition")
-                        if not enriched.get("matching_evidence"):
-                            enriched["matching_evidence"] = full_item.get("matching_evidence")
-                        candidates.append(enriched)
-                        continue
-                candidates.append(c)
-            ai_result = consult_ai(user_req, candidates, locale) if consult_ai else None
-            self.send_json(200, {"ok": bool(ai_result), "data": ai_result})
-            return
-
-        if path == "/api/draft/recommend":
-            if not draft_recommend:
-                self.send_json(500, {"error": "Matcher module not available"})
-                return
-            try:
-                res = draft_recommend(CATALOG, payload)
-                self.send_json(200, res)
-            except DraftMatchError as e:
-                self.send_json(400, {"error": str(e)})
-            except Exception as e:
-                self.send_json(500, {"error": f"Matching error: {e}"})
-            return
-
         if path == "/api/submit":
             token = CONFIG.get("TELEGRAM_BOT_TOKEN") or CONFIG.get("TELEGRA_BOT_TOKEN")
             user_id = CONFIG.get("TELEGRAM_USER_ID")
@@ -344,7 +275,8 @@ class QuizHTTPHandler(BaseHTTPRequestHandler):
                     res = json.loads(r.read().decode("utf-8"))
                     self.send_json(200, {"ok": res.get("ok", False)})
             except Exception as e:
-                self.send_json(500, {"ok": False, "message": str(e)})
+                sys.stderr.write(f"[Submit] Telegram notification failed: {type(e).__name__}\n")
+                self.send_json(500, {"ok": False, "message": "Failed to send Telegram notification."})
             return
 
         if path in {"/api/generate-runner-box", "/api/generate-sport-box"}:

@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Стартовий бокс бігуна та спортсмена (Індивідуальний підбір) — Race Expert</title>
   <meta name="description" content="Конструктор персонального стартового боксу спортивного харчування та екіпірування для бігу, велоспорту, триатлону, залу та походів від інтернет-магазину Race Expert">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233960ff'/%3E%3Cpath d='M9 22l6-6-6-6h4.2l6 6-6 6H9z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,12 +16,39 @@
         extend: {
           colors: {
             brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#0066ff',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af'
+              50: '#edf5ff',
+              100: '#dbe8ff',
+              200: '#bfd3ff',
+              400: '#5e7eff',
+              500: '#3960ff',
+              600: '#3960ff',
+              700: '#2f54e0',
+              800: '#152566'
+            },
+            blue: {
+              50: '#edf5ff',
+              100: '#dbe8ff',
+              200: '#bfd3ff',
+              300: '#93b4ff',
+              400: '#5e7eff',
+              500: '#3960ff',
+              600: '#3960ff',
+              700: '#2f54e0',
+              800: '#2441b8',
+              900: '#152566',
+              950: '#0e1842'
+            },
+            re: {
+              bg: '#feffff',
+              surface: '#eef0f5',
+              soft: '#edf5ff',
+              ink: '#1a1a1a',
+              muted: '#4b5563',
+              border: '#b6b9c1',
+              line: '#e5e7eb',
+              primary: '#3960ff',
+              primaryHover: '#2f54e0',
+              primaryActive: '#152566'
             },
             accent: {
               500: '#f59e0b',
@@ -28,199 +56,372 @@
             }
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif']
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      color-scheme: light;
+      --re-bg: #feffff;
+      --re-surface: #eef0f5;
+      --re-soft: #edf5ff;
+      --re-ink: #1a1a1a;
+      --re-muted: #4b5563;
+      --re-border: #b6b9c1;
+      --re-line: #e5e7eb;
+      --re-primary: #3960ff;
+      --re-primary-hover: #2f54e0;
+      --re-primary-active: #152566;
+    }
     body {
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-tap-highlight-color: transparent;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: var(--re-bg);
+      color: var(--re-ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
-    .re-shadow-sm {
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    ::selection {
+      background-color: #3960ff;
+      color: #ffffff;
     }
+    :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+      outline: 2px solid #3960ff;
+      outline-offset: 2px;
+    }
+    .re-header-sticky {
+      box-shadow: none;
+    }
+    @media (min-width: 768px) {
+      .re-header-sticky {
+        box-shadow: 0 4px 4px -1px rgba(12, 12, 13, 0.1), 0 4px 4px -1px rgba(12, 12, 13, 0.05);
+      }
+    }
+    .re-shadow-sm,
     .re-shadow-md {
-      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      box-shadow: none;
+    }
+    .re-card-flat {
+      background-color: #fefeff;
+      border: 1px solid #b6b9c1;
+      border-radius: 12px;
+    }
+    .re-ai-panel {
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .re-ai-panel__head {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+    }
+    .re-product-card:active {
+      background-color: #eef0f5;
+      border-color: #4b5563;
+      box-shadow: 0 4px 4px -1px rgba(12, 12, 13, 0.05), 0 4px 4px -1px rgba(12, 12, 13, 0.1);
+    }
+    @media (max-width: 767px) {
+      body.re-has-mobile-dock footer.re-footer {
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+      }
+      #sticky-bar {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 45;
+        margin: 0;
+        border-radius: 0;
+        border: 0;
+        border-top: 1px solid #e8ebf2;
+        background-color: #ffffff;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 16px rgba(23, 36, 58, 0.12);
+      }
+    }
+    details.re-footer-acc summary::-webkit-details-marker {
+      display: none;
+    }
+    details.re-footer-acc[open] summary svg {
+      transform: rotate(180deg);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white">
+<body class="bg-[#feffff] text-[#1a1a1a] min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- TOP PROMO BAR (authentic from Race Expert live store) -->
-  <aside aria-label="Спеціальні пропозиції" class="bg-sky-50 border-b border-sky-100 py-1.5 px-4 text-center text-xs font-semibold text-blue-700">
-    <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
-      <svg class="w-4 h-4 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
-      <span>Безкоштовна доставка від 2 500 грн по всій Україні</span>
+  <a href="#quiz-main-heading" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#3960ff] focus:text-white focus:text-sm focus:font-semibold">
+    Перейти до підбору боксу
+  </a>
+
+  <!-- TOP PROMO BAR (Desktop only — matches product-overview-demo .free-shipping-bar--promo) -->
+  <aside aria-label="Спеціальні пропозиції" class="hidden md:block bg-[#feffff] py-2 px-4">
+    <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-4 min-h-[41px]">
+      <div class="flex items-center gap-3 text-[15px] font-normal text-[#1a1a1a]">
+        <svg aria-hidden="true" class="w-8 h-8 text-[#3960ff] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v8H3V7zm11 2h3.5l2.5 2.5V15h-6V9z"/>
+          <circle cx="7" cy="17" r="1.75"/>
+          <circle cx="17" cy="17" r="1.75"/>
+        </svg>
+        <span>Безкоштовна доставка від <strong>2 500 грн</strong></span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-2 text-[17px] font-medium text-[#1a1a1a]">
+        <span>Купуй товари зі знижкою до -30%</span>
+      </div>
+
+      <a href="https://raceexpert.com.ua/specials/" class="inline-flex items-center justify-center min-w-[177px] h-[42px] px-5 rounded-[8px] border-2 border-[#3960ff] bg-white text-[#3960ff] hover:bg-[#3960ff]/[0.06] text-[15px] font-medium transition-colors">
+        Дивитись товари
+      </a>
     </div>
   </aside>
 
-  <!-- STORE HEADER (exact Race Expert visual replica from mobile screenshot) -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 re-shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3">
-      
-      <!-- Top Row: Logo, Messengers, Phone, Icons -->
-      <div class="flex items-center justify-between gap-3">
-        
-        <!-- Left: Menu & Logo -->
-        <div class="flex items-center gap-3">
-          <button type="button" aria-label="Відкрити головне меню" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors md:hidden">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-          </button>
-          
-          <a href="https://raceexpert.com.ua" class="flex items-center gap-2.5 group">
-            <!-- Race Expert Icon -->
-            <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-display font-black text-lg tracking-tighter shadow-sm group-hover:bg-blue-700 transition-colors">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                <path d="M4 18l6-6-6-6h4l6 6-6 6H4zm8 0l6-6-6-6h4l6 6-6 6h-4z"/>
+  <!-- UTILITY NAV TOP BAR (Desktop only — matches product-overview-demo #top) -->
+  <nav aria-label="Додаткова навігація" class="hidden md:block bg-[#eef0f5] text-[#4b5563] text-[13px] font-medium">
+    <div class="max-w-[1280px] mx-auto px-4 h-[46px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-7">
+        <a href="https://raceexpert.com.ua/sportivnij-klub-race-expert" class="hover:text-[#3960ff] transition-colors">Біговий клуб</a>
+        <a href="https://raceexpert.com.ua/about_us" class="hover:text-[#3960ff] transition-colors">Про нас</a>
+        <a href="https://raceexpert.com.ua/dostavka-i-oplata" class="hover:text-[#3960ff] transition-colors">Доставка і оплата</a>
+        <a href="https://raceexpert.com.ua/contact/" class="hover:text-[#3960ff] transition-colors">Контакти</a>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-3.5">
+          <a href="https://www.facebook.com/raceexpert.com.ua/" target="_blank" rel="noopener" aria-label="Facebook Race Expert" class="text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/raceexpert.com.ua/" target="_blank" rel="noopener" aria-label="Instagram Race Expert" class="text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+        </div>
+        <a href="tel:+380688234690" class="text-[#4b5563] hover:text-[#3960ff] transition-colors flex items-center gap-1.5">
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          <span>Зв’язатись з нами</span>
+          <span class="text-[#1a1a1a] font-semibold hidden xl:inline">+380 (68) 823 46 90</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN HEADER (Desktop sticky 80px bar; Mobile unpinned 2-row shell per product-overview-demo) -->
+  <header class="bg-[#feffff] md:border-b md:border-[#e5e7eb] md:sticky md:top-0 z-40 re-header-sticky">
+    <div class="max-w-[1280px] mx-auto px-4 pt-2.5 pb-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-[22px]">
+
+      <!-- Row 1 (Mobile): Hamburger | Centered Logo+Rating | Action Icons; (Desktop): Logo+Rating -->
+      <div class="flex items-center justify-between md:justify-start md:contents">
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Відкрити меню навігації"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          class="md:hidden w-10 h-10 -ml-2 flex items-center justify-center text-[#1a1a1a] hover:text-[#3960ff] rounded-lg transition-colors"
+        >
+          <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Logo + Revizion Rating Stack -->
+        <div class="flex flex-col items-center md:items-start flex-shrink-0 md:order-1">
+          <a href="https://raceexpert.com.ua" class="flex items-center gap-2 group" aria-label="Race Expert — на головну">
+            <img
+              src="https://dev.raceexpert.com.ua/image/catalog/logo/re-logo.jpg"
+              alt="RACE EXPERT"
+              class="h-[26px] md:h-[30px] w-auto object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            >
+            <span class="hidden items-center gap-2">
+              <svg aria-hidden="true" class="w-7 h-7 text-[#1a1a1a]" viewBox="0 0 28 28" fill="none">
+                <path d="M5 20l6-6-6-6h4.2l6 6-6 6H5z" fill="#1a1a1a"/>
+                <path d="M13.5 9.5L18 14l-4.5 4.5" stroke="#3960ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </div>
-            <div>
-              <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors block leading-none">
-                RACE EXPERT
-              </span>
-              <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block mt-0.5">
-                Здоров’я | Рух | Енергія
-              </span>
-            </div>
+              <span class="font-bold text-lg tracking-tight text-[#1a1a1a] group-hover:text-[#3960ff] transition-colors">RACE EXPERT</span>
+            </span>
+          </a>
+          <a href="https://revizion.ua/Race_Expert-info" target="_blank" rel="noopener" class="flex items-center gap-1 mt-1 text-[11px] text-[#4b5563] hover:text-[#3960ff] transition-colors">
+            <span class="flex items-center text-[#F5B400]" aria-hidden="true">
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/></svg>
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/></svg>
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/></svg>
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/></svg>
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"/></svg>
+            </span>
+            <span class="font-semibold text-[#1a1a1a]">4.9</span>
+            <span>(2 518)</span>
           </a>
         </div>
 
-        <!-- Center: Messengers & Store Phone -->
-        <div class="flex items-center gap-2 sm:gap-3 text-xs">
-          <!-- Viber -->
-          <a href="viber://chat?number=%2B380688234690" target="_blank" rel="noopener" aria-label="Viber чат" class="w-7 h-7 rounded-full bg-[#7360F2] text-white flex items-center justify-center hover:opacity-90 transition-opacity" title="Viber">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.08L2 22l5.08-1.38C8.54 21.5 10.23 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
-          </a>
-          <!-- Telegram -->
-          <a href="https://t.me/raceexpert" target="_blank" rel="noopener" aria-label="Telegram чат" class="w-7 h-7 rounded-full bg-[#229ED9] text-white flex items-center justify-center hover:opacity-90 transition-opacity" title="Telegram">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
-          </a>
-          <!-- WhatsApp -->
-          <a href="https://wa.me/380688234690" target="_blank" rel="noopener" aria-label="WhatsApp чат" class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:opacity-90 transition-opacity" title="WhatsApp">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.01 4.54-3.69 8.23-8.22 8.23z"/></svg>
-          </a>
-          
-          <a href="tel:+380688234690" class="font-bold text-slate-900 hover:text-blue-600 transition-colors text-xs sm:text-sm ml-1 tracking-tight hidden sm:inline">
-            +380 (68) 823 46 90
-          </a>
-        </div>
-
-        <!-- Right: Profile, Wishlist, Cart -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <a href="https://raceexpert.com.ua/index.php?route=account/login" aria-label="Особистий кабінет" class="p-2 text-slate-700 hover:text-blue-600 transition-colors hidden sm:inline-flex" title="Особистий кабінет">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-          </a>
-          
-          <a href="https://raceexpert.com.ua/index.php?route=account/wishlist" aria-label="Список бажань" class="p-2 text-slate-700 hover:text-rose-600 transition-colors relative" title="Список бажань">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-            <span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        <!-- Mobile + Desktop Utility Icons: Account, Wishlist, Cart -->
+        <div class="flex items-center gap-3.5 md:gap-4 flex-shrink-0 md:order-4">
+          <a href="https://raceexpert.com.ua/index.php?route=account/login" aria-label="Вхід" class="flex flex-col items-center gap-0.5 text-[#1a1a1a] md:text-[#4b5563] hover:text-[#3960ff] transition-colors">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span class="text-[11px] font-medium hidden md:inline">Вхід</span>
           </a>
 
-          <a href="https://raceexpert.com.ua/index.php?route=checkout/cart" aria-label="Кошик покупок" class="p-2 text-slate-700 hover:text-blue-600 transition-colors relative" title="Кошик">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-            <span id="nav-cart-count" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          <a href="https://raceexpert.com.ua/index.php?route=account/wishlist" aria-label="Улюблене" class="flex flex-col items-center gap-0.5 text-[#1a1a1a] md:text-[#4b5563] hover:text-[#3960ff] transition-colors relative">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span class="text-[11px] font-medium hidden md:inline">Улюблене</span>
+          </a>
+
+          <a href="https://raceexpert.com.ua/index.php?route=checkout/cart" aria-label="Кошик" class="flex flex-col items-center gap-0.5 text-[#1a1a1a] md:text-[#4b5563] hover:text-[#3960ff] transition-colors relative">
+            <div class="relative">
+              <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+              <span id="nav-cart-count" class="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#3960ff] text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+            </div>
+            <span class="text-[11px] font-medium hidden md:inline">Кошик</span>
           </a>
         </div>
       </div>
 
-      <!-- Rating & Store Reviews Row -->
-      <div class="flex items-center gap-2 mt-2 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-600">
-        <div class="flex text-amber-400">★★★★★</div>
-        <span class="font-bold text-slate-800">4.9</span>
-        <span class="text-slate-400">•</span>
-        <a href="https://raceexpert.com.ua" class="hover:underline text-slate-500">2 492 відгуки про магазин</a>
-      </div>
+      <!-- Desktop Catalog Button -->
+      <a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="hidden md:inline-flex items-center justify-center gap-2 bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-[#fbfcff] font-semibold text-[15px] min-w-[140px] h-[44px] px-4 rounded-[4px] transition-colors flex-shrink-0 md:order-2">
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Каталог</span>
+      </a>
 
-      <!-- Search Bar (rounded pill with blue button) -->
-      <search class="mt-2.5">
-        <form action="https://raceexpert.com.ua/index.php" method="GET" class="relative flex items-center">
+      <!-- Search Bar (Full width Row 2 on Mobile; flex-1 Row 1 on Desktop) -->
+      <search class="w-full md:flex-1 md:order-3">
+        <form action="https://raceexpert.com.ua/index.php" method="GET" class="flex items-stretch h-[44px] bg-white border border-[#b6b9c1] rounded-[4px] overflow-hidden focus-within:border-[#3960ff] focus-within:ring-2 focus-within:ring-[#3960ff]/20 transition-colors">
           <input type="hidden" name="route" value="product/search">
           <label for="store-search-input" class="sr-only">Пошук товарів</label>
-          <input 
-            type="search" 
+          <input
+            type="search"
             id="store-search-input"
-            name="search" 
-            placeholder="Пошук серед 10 000 товарів" 
-            class="w-full bg-slate-50 hover:bg-white focus:bg-white text-slate-800 placeholder:text-slate-400 text-xs sm:text-sm pl-4 pr-12 py-2.5 rounded-full border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all re-shadow-sm"
+            name="search"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Пошук серед 10 000 товарів"
+            class="flex-1 min-w-0 px-3.5 text-base md:text-[14px] text-[#1a1a1a] placeholder:text-[#4b5563] bg-transparent outline-none"
           >
-          <button type="submit" aria-label="Шукати на сайті" class="absolute right-1 w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
+          <button type="submit" aria-label="Шукати на сайті" class="w-[46px] sm:w-[74px] bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white flex items-center justify-center transition-colors flex-shrink-0">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
           </button>
         </form>
       </search>
+
     </div>
   </header>
 
-  <!-- MAIN PAGE CONTENT (DIRECTLY THE QUIZ / CUSTOM BOX BUILDER) -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-4 pb-12">
-    
-    <!-- COMPACT TITLE & SPORT SELECTOR -->
-    <div class="mb-4">
-      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
+  <!-- MOBILE FREE-DELIVERY PROGRESS BAR BELOW HEADER (matches product-overview-demo/mobile/) -->
+  <div class="md:hidden bg-[#feffff] relative border-t border-[#e8ebf2]">
+    <div class="px-4 py-2 text-center text-[12.5px] font-normal text-[#1a1a1a]">
+      Для безкоштовної доставки замовте на <strong class="font-semibold">2 500 грн</strong>
+    </div>
+    <div id="mobile-delivery-track" class="h-[3px] w-full bg-[#e8ebf2]">
+      <div id="mobile-delivery-fill" class="h-full bg-[#3960ff] transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE SLIDE-OVER NAVIGATION DRAWER -->
+  <div id="mobile-nav-drawer" class="hidden fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Мобільне меню">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-[#0f172a]/30 backdrop-blur-[1px]"></div>
+    <nav class="relative w-[300px] max-w-[85vw] h-full bg-white shadow-xl flex flex-col p-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-[#e5e7eb]">
+        <span class="font-bold text-base text-[#1a1a1a]">RACE EXPERT</span>
+        <button id="mobile-menu-close" type="button" aria-label="Закрити меню" class="w-9 h-9 rounded-lg hover:bg-[#eef0f5] flex items-center justify-center text-[#1a1a1a]">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="py-4 space-y-1 text-[15px] font-medium text-[#1a1a1a]">
+        <a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="block py-2.5 px-3 rounded-lg bg-[#edf5ff] text-[#3960ff] font-semibold">Каталог товарів</a>
+        <a href="https://raceexpert.com.ua/nabori/" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Спортивні набори</a>
+        <a href="https://raceexpert.com.ua/specials/" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Акції до -30%</a>
+        <a href="https://raceexpert.com.ua/sportivnij-klub-race-expert" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Біговий клуб</a>
+        <a href="https://raceexpert.com.ua/dostavka-i-oplata" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Доставка і оплата</a>
+        <a href="https://raceexpert.com.ua/about_us" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Про нас</a>
+        <a href="https://raceexpert.com.ua/contact/" class="block py-2.5 px-3 rounded-lg hover:bg-[#eef0f5]">Контакти</a>
+      </div>
+      <div class="mt-auto pt-4 border-t border-[#e5e7eb] text-[13px] text-[#4b5563] space-y-1.5">
+        <div>Інтернет-магазин: <a href="tel:+380688234690" class="text-[#1a1a1a] font-semibold">+380 68 823 46 90</a></div>
+        <div>ТРЦ «Монблан»: <a href="tel:+380676848100" class="text-[#1a1a1a] font-semibold">+380 67 684 81 00</a></div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN PAGE CONTENT (QUIZ / CUSTOM BOX BUILDER) -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 pt-4 md:pt-5 pb-12">
+
+    <!-- BREADCRUMBS (matches product-overview-demo desktop & mobile) -->
+    <nav aria-label="Навігаційний ланцюжок" class="flex items-center gap-2 text-[13px] text-[#4b5563] mb-4 md:mb-5 overflow-x-auto whitespace-nowrap">
+      <a href="https://raceexpert.com.ua" class="hover:text-[#3960ff] transition-colors">Головна</a>
+      <svg aria-hidden="true" class="w-3.5 h-3.5 text-[#1a1a1a] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      <a href="https://raceexpert.com.ua/nabori/" class="hover:text-[#3960ff] transition-colors">Спортивні набори</a>
+      <svg aria-hidden="true" class="w-3.5 h-3.5 text-[#1a1a1a] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      <span class="text-[#1a1a1a] font-medium">Конструктор стартового боксу</span>
+    </nav>
+
+    <!-- PAGE HEADING -->
+    <div class="mb-5">
+      <h1 id="quiz-main-heading" tabindex="-1" class="text-[22px] sm:text-[26px] font-semibold text-[#1a1a1a] tracking-tight leading-[1.25]">
         Конструктор стартового боксу спортсмена
       </h1>
-      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-        Індивідуальний підбір харчування та екіпірування під вашу дистанцію та цілі (1 хвилина)
+      <p class="text-[14px] sm:text-[15px] text-[#4b5563] mt-1.5">
+        Індивідуальний підбір харчування та екіпірування під вашу дистанцію та цілі за 1 хвилину
       </p>
     </div>
 
     <!-- SPORT SELECTOR TABS -->
-    <div class="bg-white border border-slate-200 rounded-2xl p-4 re-shadow-sm mb-5">
-      <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 px-1 flex items-center justify-between">
+    <div class="bg-white border border-[#b6b9c1] rounded-[12px] p-4 sm:p-5 mb-5">
+      <div class="text-[13px] font-medium text-[#4b5563] mb-3 flex flex-wrap items-center justify-between gap-2">
         <span>Оберіть напрямок або вид спорту:</span>
-        <span id="active-sport-badge" class="text-blue-700 font-semibold bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">🏃 Біг (478 товарів)</span>
+        <span id="active-sport-badge" class="text-[#3960ff] font-semibold bg-[#edf5ff] px-3 py-1 rounded-full text-xs">🏃 Біг (478 товарів)</span>
       </div>
-      
+
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="sport-selector">
-        <button type="button" data-sport="running" class="sport-btn p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 font-bold text-xs flex flex-col items-center gap-1 transition-all re-shadow-sm">
-          <span class="text-2xl">🏃</span>
+        <button type="button" data-sport="running" class="sport-btn p-3 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] font-semibold text-xs flex flex-col items-center gap-1 transition-colors">
+          <span class="text-2xl" aria-hidden="true">🏃</span>
           <span>Біг</span>
         </button>
-        <button type="button" data-sport="cycling" class="sport-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex flex-col items-center gap-1 transition-all">
-          <span class="text-2xl">🚴</span>
+        <button type="button" data-sport="cycling" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors">
+          <span class="text-2xl" aria-hidden="true">🚴</span>
           <span>Велоспорт</span>
         </button>
-        <button type="button" data-sport="triathlon" class="sport-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex flex-col items-center gap-1 transition-all">
-          <span class="text-2xl">🏊🚴</span>
+        <button type="button" data-sport="triathlon" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors">
+          <span class="text-2xl" aria-hidden="true">🏊🚴</span>
           <span>Триатлон</span>
         </button>
-        <button type="button" data-sport="gym" class="sport-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex flex-col items-center gap-1 transition-all">
-          <span class="text-2xl">🏋️</span>
+        <button type="button" data-sport="gym" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors">
+          <span class="text-2xl" aria-hidden="true">🏋️</span>
           <span>Фітнес / Зал</span>
         </button>
-        <button type="button" data-sport="outdoor" class="sport-btn p-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex flex-col items-center gap-1 transition-all col-span-2 sm:col-span-1">
-          <span class="text-2xl">🏕️</span>
+        <button type="button" data-sport="outdoor" class="sport-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#4b5563] font-medium text-xs flex flex-col items-center gap-1 transition-colors col-span-2 sm:col-span-1">
+          <span class="text-2xl" aria-hidden="true">🏕️</span>
           <span>Походи (ЇDLO)</span>
         </button>
       </div>
     </div>
 
     <!-- STEPPER SECTION (QUESTIONS / CONFIGURATOR) -->
-    <div id="stepper-container" class="space-y-6">
-      
+    <div id="stepper-container" class="space-y-5">
+
       <!-- Stepper Progress Header -->
-      <div id="running-stepper-header" class="space-y-2 bg-white border border-slate-200 p-4 rounded-xl re-shadow-sm">
-        <div class="flex items-center justify-between text-xs font-semibold">
-          <button id="quiz-back-btn" type="button" class="invisible opacity-0 transition-all duration-200 text-slate-600 hover:text-blue-600 flex items-center gap-1 py-1 px-2 rounded-md hover:bg-slate-100">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      <div id="running-stepper-header" class="space-y-2.5 bg-[#edf5ff] p-4 rounded-[14px]">
+        <div class="flex items-center justify-between text-[13px] font-medium">
+          <button id="quiz-back-btn" type="button" class="invisible opacity-0 transition-opacity duration-200 text-[#4b5563] hover:text-[#3960ff] flex items-center gap-1 py-1.5 px-2.5 rounded-lg hover:bg-white/80 min-h-[36px]">
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
             <span>Назад</span>
           </button>
-          <span id="stepper-counter" class="text-blue-700 font-bold tracking-wider">Крок 1 з 7</span>
+          <span id="stepper-counter" class="text-[#3960ff] font-semibold">Крок 1 з 7</span>
         </div>
-        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
-          <div id="stepper-progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 14%;"></div>
+        <div class="w-full bg-white rounded-full h-2 overflow-hidden border border-[#d9dde6]">
+          <div id="stepper-progress-bar" class="bg-[#3960ff] h-full rounded-full transition-all duration-300" style="width: 14%;"></div>
         </div>
       </div>
 
       <!-- QUESTIONS CONTAINER -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-8 re-shadow-md">
-        
+      <div class="bg-white border border-[#b6b9c1] rounded-[12px] p-5 md:p-8">
+
         <!-- OTHER SPORTS DYNAMIC CONTAINER -->
         <div id="other-sports-container" class="hidden space-y-6"></div>
 
@@ -230,60 +431,60 @@
           <!-- STEP 1: DISTANCE -->
           <div id="step-1" class="flex flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>🏃‍♂️</span> <span>Забіг</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">🏃‍♂️</span> <span>Забіг</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Яку дистанцію ви плануєте бігти?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 Двигун розрахує необхідну кількість вуглеводів, енергетичних гелів та об’єм гідратації.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <button type="button" data-q="distance" data-val="10k" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group flex flex-col justify-between re-shadow-sm">
+              <button type="button" data-q="distance" data-val="10k" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">10 км</span>
-                    <span class="text-xs font-semibold text-slate-600 px-2 py-0.5 bg-slate-100 rounded">~40-60 хв</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] transition-colors">10 км</span>
+                    <span class="text-xs font-medium text-[#4b5563] px-2.5 py-0.5 bg-[#eef0f5] rounded-full">~40–60 хв</span>
                   </div>
-                  <p class="text-xs text-slate-500">Швидкий темповий забіг або перший офіційний старт.</p>
+                  <p class="text-[13px] text-[#4b5563]">Швидкий темповий забіг або перший офіційний старт.</p>
                 </div>
-                <div class="mt-3 text-[11px] text-blue-600 font-semibold">2 гелі + ізотонік + пояс + магній</div>
+                <div class="mt-3 text-xs text-[#3960ff] font-medium">2 гелі + ізотонік + пояс + магній</div>
               </button>
 
-              <button type="button" data-q="distance" data-val="21k" class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all group flex flex-col justify-between re-shadow-sm">
+              <button type="button" data-q="distance" data-val="21k" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-base font-bold text-blue-900 group-hover:text-blue-600 transition-colors">Півмарафон (21.1 км)</span>
-                    <span class="text-xs font-semibold text-blue-800 px-2 py-0.5 bg-blue-100 rounded">~1:30-2:15</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-base font-semibold text-[#1a1a1a]">Півмарафон (21.1 км)</span>
+                    <span class="text-xs font-semibold text-[#3960ff] px-2.5 py-0.5 bg-white rounded-full border border-[#bfd3ff]">~1:30–2:15</span>
                   </div>
-                  <p class="text-xs text-slate-600">Класична перевірка витривалості та швидкісної витримки.</p>
+                  <p class="text-[13px] text-[#4b5563]">Класична перевірка витривалості та швидкісної витримки.</p>
                 </div>
-                <div class="mt-3 text-[11px] text-blue-700 font-bold">4 гелі + мармелад + солі + рекавері</div>
+                <div class="mt-3 text-xs text-[#3960ff] font-semibold">4 гелі + мармелад + солі + рекавері</div>
               </button>
 
-              <button type="button" data-q="distance" data-val="42k" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group flex flex-col justify-between re-shadow-sm">
+              <button type="button" data-q="distance" data-val="42k" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Марафон (42.2 км)</span>
-                    <span class="text-xs font-semibold text-slate-600 px-2 py-0.5 bg-slate-100 rounded">~3:00-4:30</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] transition-colors">Марафон (42.2 км)</span>
+                    <span class="text-xs font-medium text-[#4b5563] px-2.5 py-0.5 bg-[#eef0f5] rounded-full">~3:00–4:30</span>
                   </div>
-                  <p class="text-xs text-slate-500">Королівська дистанція. Потребує суворого графіка харчування.</p>
+                  <p class="text-[13px] text-[#4b5563]">Королівська дистанція. Потребує суворого графіка харчування.</p>
                 </div>
-                <div class="mt-3 text-[11px] text-blue-600 font-semibold">7 гелів + солі + Chamois + шкарпетки</div>
+                <div class="mt-3 text-xs text-[#3960ff] font-medium">7 гелів + солі + Chamois + шкарпетки</div>
               </button>
 
-              <button type="button" data-q="distance" data-val="trail" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group flex flex-col justify-between re-shadow-sm">
+              <button type="button" data-q="distance" data-val="trail" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Трейл / Ультра</span>
-                    <span class="text-xs font-semibold text-slate-600 px-2 py-0.5 bg-slate-100 rounded">3+ години</span>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] transition-colors">Трейл / Ультра</span>
+                    <span class="text-xs font-medium text-[#4b5563] px-2.5 py-0.5 bg-[#eef0f5] rounded-full">3+ години</span>
                   </div>
-                  <p class="text-xs text-slate-500">Гори, пересічна місцевість, набір висоти та повна автономність.</p>
+                  <p class="text-[13px] text-[#4b5563]">Гори, пересічна місцевість, набір висоти та повна автономність.</p>
                 </div>
-                <div class="mt-3 text-[11px] text-blue-600 font-semibold">Гелі + тверде паливо + фляги + захист</div>
+                <div class="mt-3 text-xs text-[#3960ff] font-medium">Гелі + тверде паливо + фляги + захист</div>
               </button>
             </div>
           </div>
@@ -291,34 +492,34 @@
           <!-- STEP 2: PACE / TARGET -->
           <div id="step-2" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>⏱️</span> <span>Ціль забігу</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">⏱️</span> <span>Ціль забігу</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Який ваш орієнтовний темп та завдання?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 Від інтенсивності залежить швидкість всмоктування та потреба у кофеїнових активаторах.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <button type="button" data-q="pace_target" data-val="record" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">⚡</span>
-                <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 block">Особистий рекорд</span>
-                <p class="text-xs text-slate-500 mt-1">Максимальний темп, пульс у 4-5 зоні. Потрібні висококонцентровані гелі.</p>
+              <button type="button" data-q="pace_target" data-val="record" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">⚡</span>
+                <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] block">Особистий рекорд</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Максимальний темп, пульс у 4–5 зоні. Потрібні висококонцентровані гелі.</p>
               </button>
 
-              <button type="button" data-q="pace_target" data-val="steady" class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">🎯</span>
-                <span class="text-base font-bold text-blue-900 block">Стабільний рівний темп</span>
-                <p class="text-xs text-slate-600 mt-1">Комфортний запланований час без зривів. Збалансоване паливо.</p>
+              <button type="button" data-q="pace_target" data-val="steady" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">🎯</span>
+                <span class="text-base font-semibold text-[#1a1a1a] block">Стабільний рівний темп</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Комфортний запланований час без зривів. Збалансоване паливо.</p>
               </button>
 
-              <button type="button" data-q="pace_target" data-val="finish" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">🏅</span>
-                <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 block">Головне — фінішувати</span>
-                <p class="text-xs text-slate-500 mt-1">Перший забіг, збереження сил і гарантований фініш без судом.</p>
+              <button type="button" data-q="pace_target" data-val="finish" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">🏅</span>
+                <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] block">Головне — фінішувати</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Перший забіг, збереження сил і гарантований фініш без судом.</p>
               </button>
             </div>
           </div>
@@ -326,46 +527,46 @@
           <!-- STEP 3: WEATHER -->
           <div id="step-3" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>🌡️</span> <span>Умови</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">🌡️</span> <span>Умови</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Яка очікується погода на старті?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 При температурі понад +22°C втрата солей зростає вдвічі, що провокує судоми.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <button type="button" data-q="weather" data-val="hot" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-slate-900 group-hover:text-blue-600">☀️ Спека (+23°C і вище)</span>
-                  <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Судоми!</span>
+              <button type="button" data-q="weather" data-val="hot" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff]">☀️ Спека (+23°C і вище)</span>
+                  <span class="text-xs font-semibold text-[#fbfcff] bg-[#d82929] px-2.5 py-0.5 rounded-full">Судоми!</span>
                 </div>
-                <p class="text-xs text-slate-500">Посилене потовиділення. Обов'язкові сольові капсули та концентрований ізотонік.</p>
+                <p class="text-[13px] text-[#4b5563]">Посилене потовиділення. Обов'язкові сольові капсули та концентрований ізотонік.</p>
               </button>
 
-              <button type="button" data-q="weather" data-val="moderate" class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-blue-900">🌤️ Помірна (+14°C ... +22°C)</span>
-                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Ідеально</span>
+              <button type="button" data-q="weather" data-val="moderate" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a]">🌤️ Помірна (+14°C ... +22°C)</span>
+                  <span class="text-xs font-semibold text-[#fbfcff] bg-[#008239] px-2.5 py-0.5 rounded-full">Ідеально</span>
                 </div>
-                <p class="text-xs text-slate-600">Оптимальні бігові умови для особистих рекордів.</p>
+                <p class="text-[13px] text-[#4b5563]">Оптимальні бігові умови для особистих рекордів.</p>
               </button>
 
-              <button type="button" data-q="weather" data-val="cold" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-slate-900 group-hover:text-blue-600">❄️ Прохолодно (+5°C ... +13°C)</span>
+              <button type="button" data-q="weather" data-val="cold" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff]">❄️ Прохолодно (+5°C ... +13°C)</span>
                 </div>
-                <p class="text-xs text-slate-500">Почуття спраги притуплене. Потрібні рідкі гелі, які не гуснуть на холоді.</p>
+                <p class="text-[13px] text-[#4b5563]">Почуття спраги притуплене. Потрібні рідкі гелі, які не гуснуть на холоді.</p>
               </button>
 
-              <button type="button" data-q="weather" data-val="rainy" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-slate-900 group-hover:text-blue-600">🌧️ Дощ або сильний вітер</span>
+              <button type="button" data-q="weather" data-val="rainy" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff]">🌧️ Дощ або сильний вітер</span>
                 </div>
-                <p class="text-xs text-slate-500">Ризик натертостей мокрим одягом та переохолодження.</p>
+                <p class="text-[13px] text-[#4b5563]">Ризик натертостей мокрим одягом та переохолодження.</p>
               </button>
             </div>
           </div>
@@ -373,34 +574,34 @@
           <!-- STEP 4: STOMACH SENSITIVITY -->
           <div id="step-4" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>🛡️</span> <span>ШКТ та Дієта</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">🛡️</span> <span>ШКТ та дієта</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Як ваш шлунок реагує на спортивне харчування?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
-                Гідрогелі Maurten та PF&H інкапсулюють вуглеводи й не викликають розладів при високому пульсі.
+              <p class="text-[14px] text-[#4b5563] mt-1">
+                Гідрогелі Maurten та PF&amp;H інкапсулюють вуглеводи й не викликають розладів при високому пульсі.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <button type="button" data-q="stomach_type" data-val="normal" class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">👌</span>
-                <span class="text-base font-bold text-blue-900 block">Звичайний шлунок</span>
-                <p class="text-xs text-slate-600 mt-1">Добре переношу стандартні гелі SiS, Nutrend, PowerBar.</p>
+              <button type="button" data-q="stomach_type" data-val="normal" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">👌</span>
+                <span class="text-base font-semibold text-[#1a1a1a] block">Звичайний шлунок</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Добре переношу стандартні гелі SiS, Nutrend, PowerBar.</p>
               </button>
 
-              <button type="button" data-q="stomach_type" data-val="sensitive" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">🌿</span>
-                <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 block">Чутливий ШКТ</span>
-                <p class="text-xs text-slate-500 mt-1">Буває важкість або нудота. Підбирати м'які гідрогелі з нейтральним pH.</p>
+              <button type="button" data-q="stomach_type" data-val="sensitive" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">🌿</span>
+                <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] block">Чутливий ШКТ</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Буває важкість або нудота. Підбирати м'які гідрогелі з нейтральним pH.</p>
               </button>
 
-              <button type="button" data-q="stomach_type" data-val="vegan" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <span class="text-2xl block mb-2">🌱</span>
-                <span class="text-base font-bold text-slate-900 group-hover:text-blue-600 block">100% Веган / Рослинне</span>
-                <p class="text-xs text-slate-500 mt-1">Тільки рослинні інгредієнти, без тваринного желатину чи молочних білків.</p>
+              <button type="button" data-q="stomach_type" data-val="vegan" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <span class="text-2xl block mb-2" aria-hidden="true">🌱</span>
+                <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff] block">100% Веган / Рослинне</span>
+                <p class="text-[13px] text-[#4b5563] mt-1">Тільки рослинні інгредієнти, без тваринного желатину чи молочних білків.</p>
               </button>
             </div>
           </div>
@@ -408,32 +609,32 @@
           <!-- STEP 5: CAFFEINE PREFERENCE -->
           <div id="step-5" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>⚡</span> <span>Кофеїн</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">⚡</span> <span>Кофеїн</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Чи потрібен вам кофеїновий буст на фініш?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 Кофеїн стимулює ЦНС і знижує відчуття втоми на останніх кілометрах.
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <button type="button" data-q="caffeine_preference" data-val="boost" class="p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-blue-900">🚀 Так, потрібен буст на фініш</span>
-                  <span class="text-xs font-semibold text-blue-800 bg-blue-100 px-2 py-0.5 rounded">+75-100мг</span>
+              <button type="button" data-q="caffeine_preference" data-val="boost" class="p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a]">🚀 Так, потрібен буст на фініш</span>
+                  <span class="text-xs font-semibold text-[#3960ff] bg-white px-2.5 py-0.5 rounded-full border border-[#bfd3ff]">+75–100 мг</span>
                 </div>
-                <p class="text-xs text-slate-600">Додати 1-2 кофеїнові гелі для прискорення на останніх кілометрах.</p>
+                <p class="text-[13px] text-[#4b5563]">Додати 1–2 кофеїнові гелі для прискорення на останніх кілометрах.</p>
               </button>
 
-              <button type="button" data-q="caffeine_preference" data-val="none" class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/20 text-left transition-all group re-shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-base font-bold text-slate-900 group-hover:text-blue-600">🚫 Суворо БЕЗ кофеїну</span>
-                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">0 мг</span>
+              <button type="button" data-q="caffeine_preference" data-val="none" class="p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors group">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-base font-semibold text-[#1a1a1a] group-hover:text-[#3960ff]">🚫 Суворо без кофеїну</span>
+                  <span class="text-xs font-semibold text-[#fbfcff] bg-[#008239] px-2.5 py-0.5 rounded-full">0 мг</span>
                 </div>
-                <p class="text-xs text-slate-500">Чутливість серця, високий пульс або вечірній старт. Жодного міліграма кофеїну.</p>
+                <p class="text-[13px] text-[#4b5563]">Чутливість серця, високий пульс або вечірній старт. Жодного міліграма кофеїну.</p>
               </button>
             </div>
           </div>
@@ -441,53 +642,53 @@
           <!-- STEP 6: BODY CONCERNS -->
           <div id="step-6" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>🩹</span> <span>Турбота про тіло</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">🩹</span> <span>Турбота про тіло</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Чи є специфічні зони ризику під час бігу?
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 Оберіть усе, що турбує (можна обрати кілька варіантів або пропустити):
               </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="body-concerns-grid">
-              <label class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-start gap-3.5 re-shadow-sm">
-                <input type="checkbox" name="body_concern" value="cramps" class="mt-1 w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+              <label class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
+                <input type="checkbox" name="body_concern" value="cramps" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
                 <div>
-                  <span class="text-sm font-bold text-slate-900 block">Судоми литок або спазми</span>
-                  <span class="text-xs text-slate-500 block mt-0.5">Додати рідкий магній Magneslife Strong та електроліти</span>
+                  <span class="text-sm font-semibold text-[#1a1a1a] block">Судоми литок або спазми</span>
+                  <span class="text-xs text-[#4b5563] block mt-0.5">Додати рідкий магній Magneslife Strong та електроліти</span>
                 </div>
               </label>
 
-              <label class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-start gap-3.5 re-shadow-sm">
-                <input type="checkbox" name="body_concern" value="chafing" class="mt-1 w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+              <label id="body-concern-chafing-card" class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
+                <input id="body-concern-chafing-checkbox" type="checkbox" name="body_concern" value="chafing" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
                 <div>
-                  <span class="text-sm font-bold text-slate-900 block">Натирання шкіри (Chamois Butt'r)</span>
-                  <span class="text-xs text-slate-500 block mt-0.5">Крем від натертостей стегон, пахв та мозолів стопи</span>
+                  <span class="text-sm font-semibold text-[#1a1a1a] block">Натирання шкіри (Chamois Butt'r)</span>
+                  <span class="text-xs text-[#4b5563] block mt-0.5">Крем від натертостей стегон, пахв та мозолів стопи</span>
                 </div>
               </label>
 
-              <label class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-start gap-3.5 re-shadow-sm">
-                <input type="checkbox" name="body_concern" value="joints" class="mt-1 w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+              <label class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
+                <input type="checkbox" name="body_concern" value="joints" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
                 <div>
-                  <span class="text-sm font-bold text-slate-900 block">Коліна та зв'язки</span>
-                  <span class="text-xs text-slate-500 block mt-0.5">Шоковий захист суглобів та хондропротекторний догляд</span>
+                  <span class="text-sm font-semibold text-[#1a1a1a] block">Коліна та зв'язки</span>
+                  <span class="text-xs text-[#4b5563] block mt-0.5">Шоковий захист суглобів та хондропротекторний догляд</span>
                 </div>
               </label>
 
-              <label class="cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-start gap-3.5 re-shadow-sm">
-                <input type="checkbox" name="body_concern" value="recovery_shake" class="mt-1 w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+              <label class="cursor-pointer p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-start gap-3.5">
+                <input type="checkbox" name="body_concern" value="recovery_shake" class="mt-0.5 w-5 h-5 accent-[#3960ff] rounded border-[#b6b9c1]">
                 <div>
-                  <span class="text-sm font-bold text-slate-900 block">Швидке відновлення м'язів</span>
-                  <span class="text-xs text-slate-500 block mt-0.5">Відновлювальний білково-вуглеводний шейк SiS REGO або Regener</span>
+                  <span class="text-sm font-semibold text-[#1a1a1a] block">Швидке відновлення м'язів</span>
+                  <span class="text-xs text-[#4b5563] block mt-0.5">Відновлювальний білково-вуглеводний шейк SiS REGO або Regener</span>
                 </div>
               </label>
             </div>
 
             <div class="pt-2">
-              <button id="step-6-continue-btn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-md transition-all">
+              <button id="step-6-continue-btn" type="button" class="w-full min-h-[48px] py-3 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors">
                 Продовжити ➔
               </button>
             </div>
@@ -496,100 +697,102 @@
           <!-- STEP 7: PRICE TIER & GEAR NEEDED -->
           <div id="step-7" class="hidden flex-col space-y-6">
             <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 mb-2">
-                <span>🎯</span> <span>Фінал</span>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+                <span aria-hidden="true">🎯</span> <span>Фінал</span>
               </div>
-              <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
                 Оберіть ціновий сегмент та потрібні аксесуари
               </h2>
-              <p class="text-sm text-slate-500 mt-1">
+              <p class="text-[14px] text-[#4b5563] mt-1">
                 Ми підберемо бренди під ваш бюджет із гарантією наявності на складі в Україні.
               </p>
             </div>
 
             <!-- PRICE TIER SELECTOR & CUSTOM BUDGET -->
             <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Ціновий рівень або власний бюджет:</label>
-                <span class="text-[11px] text-slate-500 font-medium">Оберіть категорію або вкажіть суму</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий рівень або власний бюджет:</span>
+                <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="running-price-tier-grid">
-                <button type="button" data-q="price_tier" data-val="economy" class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-left transition-all re-shadow-sm cursor-pointer">
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm font-bold text-emerald-600 block">🟢 Економ</span>
-                    <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200" id="running-price-badge-economy">до 900–1 200 ₴</span>
+                <button type="button" data-q="price_tier" data-val="economy" class="p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] text-left transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#008239] block">🟢 Економ</span>
+                    <span class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200" id="running-price-badge-economy">до 900–1 200 ₴</span>
                   </div>
-                  <span class="text-xs text-slate-500 mt-1 block leading-snug">Базовий надійний набір (Nutrend, Sporter, Olimp)</span>
+                  <span class="text-xs text-[#4b5563] mt-1 block leading-snug">Базовий надійний набір (Nutrend, Sporter, Olimp)</span>
                 </button>
 
-                <button type="button" data-q="price_tier" data-val="standard" class="p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition-all re-shadow-sm cursor-pointer">
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm font-bold text-blue-700 block">🔵 Оптимальний</span>
-                    <span class="text-[11px] font-extrabold text-blue-700 bg-blue-100/60 px-2 py-0.5 rounded-md border border-blue-200" id="running-price-badge-standard">до 1 500–2 000 ₴</span>
+                <button type="button" data-q="price_tier" data-val="standard" class="p-3.5 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-left transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#3960ff] block">🔵 Оптимальний</span>
+                    <span class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]" id="running-price-badge-standard">до 1 500–2 000 ₴</span>
                   </div>
-                  <span class="text-xs text-slate-700 mt-1 block leading-snug">Золотий стандарт ціна/якість (SiS, Sponser, PF&H)</span>
+                  <span class="text-xs text-[#1a1a1a] mt-1 block leading-snug">Золотий стандарт ціна/якість (SiS, Sponser, PF&amp;H)</span>
                 </button>
 
-                <button type="button" data-q="price_tier" data-val="premium" class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-left transition-all re-shadow-sm cursor-pointer">
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm font-bold text-purple-700 block">🟣 PRO / Еліта</span>
-                    <span class="text-[11px] font-extrabold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200" id="running-price-badge-premium">від 2 500+ ₴</span>
+                <button type="button" data-q="price_tier" data-val="premium" class="p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] text-left transition-colors cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-purple-700 block">🟣 PRO / Еліта</span>
+                    <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200" id="running-price-badge-premium">від 2 500+ ₴</span>
                   </div>
-                  <span class="text-xs text-slate-500 mt-1 block leading-snug">Преміум гідрогелі (Maurten, Beta Fuel 80/90)</span>
+                  <span class="text-xs text-[#4b5563] mt-1 block leading-snug">Преміум гідрогелі (Maurten, Beta Fuel 80/90)</span>
                 </button>
               </div>
 
               <!-- CUSTOM BUDGET INPUT -->
-              <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3.5" id="running-custom-budget-container">
+              <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5" id="running-custom-budget-container">
                 <div class="flex-1">
-                  <label for="running-custom-budget-input" class="text-xs font-bold text-slate-800 flex items-center gap-2 cursor-pointer">
-                    <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
+                  <label for="running-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
+                    <span class="text-base" aria-hidden="true">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
                   </label>
-                  <span class="text-[11px] text-slate-500 block mt-0.5">
+                  <span id="running-budget-hint" class="text-xs text-[#4b5563] block mt-0.5">
                     Введіть вашу бажану суму (наприклад: 1 500 грн) — алгоритм точно вкладеться у цей ліміт.
                   </span>
                 </div>
                 <div class="relative w-full sm:w-44 flex-shrink-0">
-                  <input 
-                    type="number" 
-                    id="running-custom-budget-input" 
-                    name="custom_budget" 
-                    min="300" 
-                    max="50000" 
-                    step="50" 
-                    placeholder="Напр. 1500" 
-                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 font-extrabold text-slate-900 text-sm outline-none bg-white transition-all"
+                  <input
+                    type="number"
+                    id="running-custom-budget-input"
+                    name="custom_budget"
+                    inputmode="numeric"
+                    min="300"
+                    max="50000"
+                    step="50"
+                    aria-describedby="running-budget-hint"
+                    placeholder="Напр. 1500"
+                    class="w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
                   >
-                  <span class="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400 pointer-events-none">грн</span>
+                  <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
                 </div>
               </div>
             </div>
 
             <!-- GEAR CHECKBOXES -->
             <div class="space-y-2.5 pt-2">
-              <label class="text-xs font-bold text-slate-600 uppercase tracking-wider block">Які аксесуари додати до боксу?</label>
+              <span class="text-[13px] font-semibold text-[#1a1a1a] block">Які аксесуари додати до боксу?</span>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="gear-needed-grid">
-                <label class="cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-center gap-3 re-shadow-sm">
-                  <input type="checkbox" name="gear" value="belt" checked class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-                  <span class="text-xs font-bold text-slate-800">Пояс для номера та гелів</span>
+                <label class="cursor-pointer p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-center gap-3 min-h-[48px]">
+                  <input id="gear-belt-checkbox" type="checkbox" name="gear" value="belt" checked class="w-4 h-4 accent-[#3960ff] rounded border-[#b6b9c1]">
+                  <span class="text-[13px] font-semibold text-[#1a1a1a]">Пояс для номера та гелів</span>
                 </label>
 
-                <label class="cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-center gap-3 re-shadow-sm">
-                  <input type="checkbox" name="gear" value="socks" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-                  <span class="text-xs font-bold text-slate-800">Бігові шкарпетки RE Ultra</span>
+                <label class="cursor-pointer p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-center gap-3 min-h-[48px]">
+                  <input type="checkbox" name="gear" value="socks" class="w-4 h-4 accent-[#3960ff] rounded border-[#b6b9c1]">
+                  <span class="text-[13px] font-semibold text-[#1a1a1a]">Бігові шкарпетки RE Ultra</span>
                 </label>
 
-                <label class="cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 transition-all flex items-center gap-3 re-shadow-sm">
-                  <input type="checkbox" name="gear" value="flask" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
-                  <span class="text-xs font-bold text-slate-800">М'яка бігова фляга 500 мл</span>
+                <label id="gear-flask-card" class="cursor-pointer p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] has-[:checked]:border-2 has-[:checked]:border-[#3960ff] has-[:checked]:bg-[#edf5ff] transition-colors flex items-center gap-3 min-h-[48px]">
+                  <input id="gear-flask-checkbox" type="checkbox" name="gear" value="flask" class="w-4 h-4 accent-[#3960ff] rounded border-[#b6b9c1]">
+                  <span class="text-[13px] font-semibold text-[#1a1a1a]">Бігова фляга / пляшка для води</span>
                 </label>
               </div>
             </div>
 
             <!-- SUBMIT BUTTON -->
             <div class="pt-4">
-              <button id="step-7-submit" type="button" class="w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base tracking-wide shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+              <button id="step-7-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
                 <span>Сформувати мій Стартовий бокс ➔</span>
               </button>
             </div>
@@ -601,83 +804,87 @@
     </div> <!-- END STEPPER CONTAINER -->
 
     <!-- RESULT SCREEN -->
-    <div id="result-container" class="hidden space-y-6">
-      
-      <!-- BIG TOP RESTART BAR («Почати заново») -->
-      <div class="bg-white border-2 border-blue-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/80">
+    <div id="result-container" class="hidden space-y-5">
+
+      <!-- TOP RESTART BAR («Почати заново») -->
+      <div class="bg-[#edf5ff] rounded-[14px] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-[#bfd3ff]">
         <div class="flex items-center gap-3.5 text-center sm:text-left">
-          <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-2xl shadow-sm flex-shrink-0 mx-auto sm:mx-0">
+          <div class="w-11 h-11 rounded-xl bg-[#3960ff] text-white flex items-center justify-center font-semibold text-xl flex-shrink-0 mx-auto sm:mx-0" aria-hidden="true">
             🔄
           </div>
           <div>
-            <div class="text-base sm:text-lg font-black text-slate-900 leading-tight">
+            <div class="text-base font-semibold text-[#1a1a1a] leading-tight">
               Бажаєте протестувати інший варіант або дистанцію?
             </div>
-            <div class="text-xs text-slate-500 mt-0.5">
+            <div class="text-xs text-[#4b5563] mt-0.5">
               Скидає поточні параметри та повертає до вибору виду спорту і цілей
             </div>
           </div>
         </div>
 
-        <button type="button" class="restart-quiz-btn w-full sm:w-auto py-3.5 px-8 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2.5 flex-shrink-0 cursor-pointer">
-          <svg class="w-5 h-5 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        <button type="button" class="restart-quiz-btn w-full sm:w-auto min-h-[44px] py-2.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer">
+          <svg aria-hidden="true" class="w-4 h-4 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
           <span>Почати заново</span>
         </button>
       </div>
 
       <!-- BOX HEADER SUMMARY -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 re-shadow-md">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+      <div class="bg-white border border-[#b6b9c1] rounded-[12px] p-5 md:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e5e7eb] pb-5">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 mb-2">
-              <span>✅</span> <span>Бокс успішно розраховано</span>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#008239] text-[#fbfcff] text-xs font-semibold mb-2">
+              <span aria-hidden="true">✓</span> <span>Бокс успішно розраховано</span>
             </div>
-            <h2 id="box-distance-title" class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 id="box-distance-title" class="text-[22px] md:text-[26px] font-semibold text-[#1a1a1a] tracking-tight">
               Стартовий бокс спортсмена
             </h2>
-            <div id="box-budget-badge" class="hidden mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-900 text-xs font-semibold border border-blue-200 flex-wrap"></div>
-            <p class="text-sm text-slate-600 mt-1">
+            <div id="box-budget-badge" class="hidden mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#edf5ff] text-[#1a1a1a] text-xs font-medium border border-[#bfd3ff] flex-wrap"></div>
+            <p class="text-[14px] text-[#4b5563] mt-1.5">
               Всі позиції є на складі в Україні. Ви можете змінювати смаки, розміри та прибирати непотрібне галочками.
             </p>
           </div>
 
-          <button type="button" class="restart-quiz-btn py-2.5 px-5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs sm:text-sm transition-all self-start md:self-center flex items-center gap-1.5 shadow-sm cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          <button type="button" class="restart-quiz-btn py-2.5 px-5 min-h-[42px] rounded-lg border-2 border-[#3960ff] bg-white hover:bg-[#3960ff]/[0.06] text-[#3960ff] font-medium text-sm transition-colors self-start md:self-center flex items-center gap-1.5 cursor-pointer">
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
             <span>Почати заново</span>
           </button>
         </div>
 
-        <!-- LUNA AI EXPERT CONSULTATION CARD -->
-        <div id="luna-card" class="mt-5 p-5 rounded-xl bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/70 border border-blue-200 re-shadow-sm">
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                Л
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-slate-900">Порада спортивного нутриціолога Race Expert</h3>
-                <p class="text-[11px] text-slate-500">Автоматичний аналіз фізіології від консультанта Луни</p>
+        <!-- LUNA AI EXPERT CONSULTATION CARD (matches .re-ai dark-header card in product-overview-demo) -->
+        <div id="luna-card" class="mt-5 re-ai-panel">
+          <div class="re-ai-panel__head px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-[#60a5fa] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+              </svg>
+              <div class="min-w-0">
+                <h3 class="text-[14px] font-semibold text-[#f8fafc] leading-tight">Порада спортивного нутриціолога Луни</h3>
+                <p class="text-[11px] text-[#cbd5e1] truncate">Персональний огляд фізіології та сумісності</p>
               </div>
             </div>
-            <span id="luna-safety-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+            <span id="luna-safety-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-[8px] sm:rounded-full bg-[#2557ff] text-white uppercase tracking-wide max-w-full whitespace-normal leading-snug text-left">
               100% сумісність
             </span>
           </div>
 
-          <div id="luna-loading" class="py-4 text-center text-xs text-slate-500">
-            <svg class="animate-spin h-5 w-5 text-blue-600 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-            Готуємо тактичний графік прийому харчування...
-          </div>
-
-          <div id="luna-content" class="hidden space-y-3 text-xs leading-relaxed text-slate-700">
-            <p id="luna-verdict" class="font-semibold text-slate-900"></p>
-            <p id="luna-strategy"></p>
-            <div id="luna-timeline" class="space-y-1.5 pt-1">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Графік прийому на дистанції:</span>
-              <div id="luna-timeline-list" class="space-y-1.5"></div>
+          <div class="p-4 md:p-5">
+            <div id="luna-loading" class="py-4 text-center text-xs text-[#4b5563]">
+              <svg aria-hidden="true" class="animate-spin h-5 w-5 text-[#3960ff] mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+              Готуємо тактичний графік прийому харчування...
             </div>
-            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs">
-              <span class="font-bold">💡 Лайфхак від експерта:</span> <span id="luna-pro-tip"></span>
+
+            <div id="luna-content" class="hidden space-y-3 text-[13.5px] leading-relaxed text-[#0f172a]">
+              <div class="p-3.5 rounded-2xl rounded-tl-[4px] bg-[#f2f5fb] border border-[#e2e8f3] space-y-1.5">
+                <p id="luna-verdict" class="font-semibold text-[#1a1a1a]"></p>
+                <p id="luna-strategy" class="text-[#4b5563] text-[13px]"></p>
+              </div>
+              <div id="luna-timeline" class="space-y-1.5 pt-1">
+                <span class="text-xs font-semibold text-[#4b5563] block">Графік прийому на дистанції:</span>
+                <div id="luna-timeline-list" class="space-y-1.5"></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[#eaf0ff] border border-[#c7d7fe] text-[#16327a] text-xs">
+                <span class="font-semibold text-[#2557ff]">💡 Лайфхак від експерта:</span> <span id="luna-pro-tip"></span>
+              </div>
             </div>
           </div>
         </div>
@@ -687,26 +894,27 @@
       <div id="slots-container" class="space-y-5"></div>
 
       <!-- CHECKOUT NOTIFICATION & STATUS -->
-      <div id="checkout-status-message" class="hidden p-4 rounded-xl text-center text-sm font-semibold bg-white border border-slate-200 re-shadow-sm"></div>
+      <div id="checkout-status-message" role="status" aria-live="polite" class="hidden p-4 rounded-xl text-center text-sm font-semibold bg-white border border-[#b6b9c1]"></div>
 
-      <!-- BOTTOM STICKY BAR -->
-      <div id="sticky-bar" class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 p-4 rounded-2xl re-shadow-md">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs text-slate-500">
-              Всього обрано: <span id="selected-items-count" class="font-bold text-slate-800">0 товарів</span>
+      <!-- BOTTOM STICKY BAR (Desktop sticky summary card; Mobile fixed dock matching #re-stage2-product-dock) -->
+      <div id="sticky-bar" class="md:sticky md:bottom-3 z-30 bg-[#feffff]/95 backdrop-blur-md border border-[#b6b9c1] p-4 rounded-xl re-header-sticky">
+        <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1 md:flex-initial">
+            <div class="text-[11px] sm:text-xs text-[#62666d] whitespace-nowrap">
+              Обрано: <span id="selected-items-count" class="font-semibold text-[#1a1a1a]">0 товарів</span>
             </div>
-            <div class="text-2xl font-black text-blue-700 leading-tight" id="total-box-price">
+            <div class="text-[19px] sm:text-2xl font-bold text-[#1a1a1a] leading-tight whitespace-nowrap" id="total-box-price">
               0 грн
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-            <button type="button" class="restart-quiz-btn py-3.5 px-5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer">
-              <span>🔄 Почати заново</span>
+          <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+            <button type="button" title="Почати заново" aria-label="Почати заново" class="restart-quiz-btn min-h-[44px] md:min-h-[46px] px-3 md:px-5 py-2.5 rounded-[8px] border border-[#d5dae3] bg-[#eef1f6] hover:bg-[#e2e5ed] text-[#1a1a1a] font-medium text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="hidden md:inline">Почати заново</span>
             </button>
-            <button id="buy-box-btn" type="button" class="py-3.5 px-6 sm:px-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
+            <button id="buy-box-btn" type="button" class="min-h-[44px] md:min-h-[46px] py-2.5 md:py-3 px-4 sm:px-8 rounded-[8px] bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-sm sm:text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+              <svg aria-hidden="true" class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
               <span>Купити обрані товари</span>
             </button>
           </div>
@@ -715,113 +923,153 @@
 
     </div> <!-- END RESULT CONTAINER -->
 
-    <!-- AUTHENTIC RACE EXPERT PRODUCT GRID ("СПОРТИВНЕ ХАРЧУВАННЯ" matching the uploaded screenshot) -->
-    <section aria-label="Спортивне харчування" class="mt-10">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+    <!-- AUTHENTIC RACE EXPERT PRODUCT GRID ("Спортивне харчування" matching product-overview-demo cards) -->
+    <section aria-label="Спортивне харчування" class="mt-10 md:mt-14">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-[22px] sm:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
           Спортивне харчування
         </h2>
-        <a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="text-xs font-bold text-blue-600 hover:underline">
-          Дивитися весь каталог ➔
+        <a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="text-[14px] font-medium text-[#3960ff] hover:underline">
+          Всі товари
         </a>
       </div>
 
-      <!-- 4 Product Cards in exact Race Expert catalog card style -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        
-        <!-- Card 1: PureGold Whey Gold (exact from screenshot) -->
-        <article class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 hover:border-blue-400 transition-all flex flex-col justify-between re-shadow-sm group">
+
+        <!-- Card 1: PureGold Whey Gold -->
+        <article class="re-product-card bg-[#fefeff] border border-[#d5dae3] hover:border-[#3960ff] rounded-[12px] overflow-hidden flex flex-col justify-between group transition-colors">
           <div>
-            <div class="w-full aspect-square rounded-lg bg-slate-50 flex items-center justify-center p-2 mb-3 overflow-hidden">
-              <img 
-                src="https://raceexpert.com.ua/image/cache/catalog/9becd4f3-adf8-11f1-8335-00155d645e06-800x800.jpg" 
-                alt="Сироватковий протеїн PureGold Compact Whey Gold" 
-                class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                onerror="this.src='https://placehold.co/300x300/f8fafc/64748b?text=PUREGOLD'"
+            <div class="relative h-[180px] sm:h-[220px] px-4 pt-9 pb-4 flex items-center justify-center bg-[#feffff]">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-[20px] bg-[#d82929] text-[#fbfcff] text-[11px] font-semibold uppercase tracking-wide">
+                Акція
+              </span>
+              <a href="https://raceexpert.com.ua/7125-sirovatkovij-proteyin-pgp-compact-whey-gold-solona-kara" aria-label="Додати в улюблене" class="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </a>
+              <img
+                src="https://raceexpert.com.ua/image/cache/catalog/9becd4f3-adf8-11f1-8335-00155d645e06-800x800.jpg"
+                alt="Сироватковий протеїн PureGold Compact Whey Gold"
+                class="max-w-full max-h-[152px] sm:max-h-[168px] object-contain rounded-[4px]"
+                onerror="this.src='https://placehold.co/300x300/edf5ff/3960ff?text=PUREGOLD'"
               >
             </div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">PUREGOLD</span>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors">
-              <a href="https://raceexpert.com.ua/7125-sirovatkovij-proteyin-pgp-compact-whey-gold-solona-kara">Сироватковий протеїн PureGold Compact Whey Gold (солона карамель) 500 г</a>
-            </h3>
+            <div class="px-3.5 sm:px-4 pt-2">
+              <span class="text-[11px] sm:text-[12px] font-medium text-[#4b5563] uppercase block mb-1">PUREGOLD</span>
+              <h3 class="text-[13.5px] sm:text-[14px] font-normal text-[#1a1a1a] leading-[1.45] line-clamp-2 group-hover:text-[#3960ff] transition-colors">
+                <a href="https://raceexpert.com.ua/7125-sirovatkovij-proteyin-pgp-compact-whey-gold-solona-kara">Сироватковий протеїн PureGold Compact Whey Gold (солона карамель) 500 г</a>
+              </h3>
+            </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-sm sm:text-base font-extrabold text-slate-900">1 150 грн</span>
-            <button type="button" aria-label="Купити PureGold" class="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
-            </button>
+          <div class="px-3.5 sm:px-4 pt-3 pb-3.5 mt-auto flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[12px] text-[#62666d] line-through leading-tight">1 150 грн</div>
+              <div class="text-[17px] sm:text-[20px] font-bold text-[#1a1a1a] leading-tight">1 089 грн</div>
+            </div>
+            <a href="https://raceexpert.com.ua/7125-sirovatkovij-proteyin-pgp-compact-whey-gold-solona-kara" aria-label="Купити PureGold" class="w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-[4px] bg-[#3960ff] group-hover:bg-[#304eca] active:bg-[#152566] text-white flex items-center justify-center transition-colors flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+            </a>
           </div>
         </article>
 
-        <!-- Card 2: SiS Go Energy (exact from screenshot) -->
-        <article class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 hover:border-blue-400 transition-all flex flex-col justify-between re-shadow-sm group">
+        <!-- Card 2: Sponser Electrolytes -->
+        <article class="re-product-card bg-[#fefeff] border border-[#d5dae3] hover:border-[#3960ff] rounded-[12px] overflow-hidden flex flex-col justify-between group transition-colors">
           <div>
-            <div class="w-full aspect-square rounded-lg bg-slate-50 flex items-center justify-center p-2 mb-3 overflow-hidden">
-              <img 
-                src="https://raceexpert.com.ua/image/cache/catalog/9becd4f3-adf8-11f1-8335-00155d645e06-800x800.jpg" 
-                alt="Напій енергетичний SiS Go Energy" 
-                class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                onerror="this.src='https://placehold.co/300x300/f8fafc/64748b?text=SiS+Energy'"
+            <div class="relative h-[180px] sm:h-[220px] px-4 pt-9 pb-4 flex items-center justify-center bg-[#feffff]">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-[20px] bg-[#f59e0b] text-[#fbfcff] text-[11px] font-semibold uppercase tracking-wide">
+                Хіт
+              </span>
+              <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=314" aria-label="Додати в улюблене" class="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </a>
+              <img
+                src="https://raceexpert.com.ua/image/catalog/128672e0-beb6-11ee-bb0b-00155d9a5307.png"
+                alt="Електроліти у таблетках Sponser Electrolytes"
+                class="max-w-full max-h-[152px] sm:max-h-[168px] object-contain rounded-[4px]"
+                onerror="this.src='https://placehold.co/300x300/edf5ff/3960ff?text=Sponser'"
               >
             </div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">SCIENCE IN SPORT (SIS)</span>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors">
-              <a href="https://raceexpert.com.ua">Напій енергетичний SiS Go Energy (чорна смородина) 1,6 кг</a>
-            </h3>
+            <div class="px-3.5 sm:px-4 pt-2">
+              <span class="text-[11px] sm:text-[12px] font-medium text-[#4b5563] uppercase block mb-1">SPONSER</span>
+              <h3 class="text-[13.5px] sm:text-[14px] font-normal text-[#1a1a1a] leading-[1.45] line-clamp-2 group-hover:text-[#3960ff] transition-colors">
+                <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=314">Електроліти у таблетках Sponser Electrolytes (ягоди) 10 таблеток</a>
+              </h3>
+            </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-sm sm:text-base font-extrabold text-slate-900">2 809 грн</span>
-            <button type="button" aria-label="Купити SiS Go Energy" class="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
-            </button>
+          <div class="px-3.5 sm:px-4 pt-3 pb-3.5 mt-auto flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[17px] sm:text-[20px] font-bold text-[#1a1a1a] leading-tight">449 грн</div>
+            </div>
+            <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=314" aria-label="Купити Sponser Electrolytes" class="w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-[4px] bg-[#3960ff] group-hover:bg-[#304eca] active:bg-[#152566] text-white flex items-center justify-center transition-colors flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+            </a>
           </div>
         </article>
 
-        <!-- Card 3: Chamois Butt'r Original -->
-        <article class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 hover:border-blue-400 transition-all flex flex-col justify-between re-shadow-sm group">
+        <!-- Card 3: Sponser Carbo Loader -->
+        <article class="re-product-card bg-[#fefeff] border border-[#d5dae3] hover:border-[#3960ff] rounded-[12px] overflow-hidden flex flex-col justify-between group transition-colors">
           <div>
-            <div class="w-full aspect-square rounded-lg bg-slate-50 flex items-center justify-center p-2 mb-3 overflow-hidden">
-              <img 
-                src="https://raceexpert.com.ua/image/cache/catalog/9becd4f3-adf8-11f1-8335-00155d645e06-800x800.jpg" 
-                alt="Крем від натертостей Chamois Butt'r" 
-                class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                onerror="this.src='https://placehold.co/300x300/f8fafc/64748b?text=CHAMOIS'"
+            <div class="relative h-[180px] sm:h-[220px] px-4 pt-9 pb-4 flex items-center justify-center bg-[#feffff]">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-[20px] bg-[#008239] text-[#fbfcff] text-[11px] font-semibold uppercase tracking-wide">
+                В наявності
+              </span>
+              <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=316" aria-label="Додати в улюблене" class="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </a>
+              <img
+                src="https://raceexpert.com.ua/image/catalog/e3f032d6-bb98-11ee-bb0b-00155d9a5307.png"
+                alt="Вуглеводний напій Sponser Carbo Loader"
+                class="max-w-full max-h-[152px] sm:max-h-[168px] object-contain rounded-[4px]"
+                onerror="this.src='https://placehold.co/300x300/edf5ff/3960ff?text=Carbo+Loader'"
               >
             </div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">CHAMOIS BUTT'R</span>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors">
-              <a href="https://raceexpert.com.ua">Крем від натертостей шкіри Chamois Butt'r Original 237 мл</a>
-            </h3>
+            <div class="px-3.5 sm:px-4 pt-2">
+              <span class="text-[11px] sm:text-[12px] font-medium text-[#4b5563] uppercase block mb-1">SPONSER</span>
+              <h3 class="text-[13.5px] sm:text-[14px] font-normal text-[#1a1a1a] leading-[1.45] line-clamp-2 group-hover:text-[#3960ff] transition-colors">
+                <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=316">Вуглеводний напій з електролітами Sponser Carbo Loader 1200 г</a>
+              </h3>
+            </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-sm sm:text-base font-extrabold text-slate-900">890 грн</span>
-            <button type="button" aria-label="Купити Chamois Butt'r" class="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
-            </button>
+          <div class="px-3.5 sm:px-4 pt-3 pb-3.5 mt-auto flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[17px] sm:text-[20px] font-bold text-[#1a1a1a] leading-tight">2 559 грн</div>
+            </div>
+            <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=316" aria-label="Купити Sponser Carbo Loader" class="w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-[4px] bg-[#3960ff] group-hover:bg-[#304eca] active:bg-[#152566] text-white flex items-center justify-center transition-colors flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+            </a>
           </div>
         </article>
 
-        <!-- Card 4: Race Expert Ultra Socks Pack -->
-        <article class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 hover:border-blue-400 transition-all flex flex-col justify-between re-shadow-sm group">
+        <!-- Card 4: Sponser Salt Caps -->
+        <article class="re-product-card bg-[#fefeff] border border-[#d5dae3] hover:border-[#3960ff] rounded-[12px] overflow-hidden flex flex-col justify-between group transition-colors">
           <div>
-            <div class="w-full aspect-square rounded-lg bg-slate-50 flex items-center justify-center p-2 mb-3 overflow-hidden">
-              <img 
-                src="https://raceexpert.com.ua/image/cache/catalog/9becd4f3-adf8-11f1-8335-00155d645e06-800x800.jpg" 
-                alt="Шкарпетки Race Expert Ultra" 
-                class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                onerror="this.src='https://placehold.co/300x300/f8fafc/64748b?text=RE+Socks'"
+            <div class="relative h-[180px] sm:h-[220px] px-4 pt-9 pb-4 flex items-center justify-center bg-[#feffff]">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-[20px] bg-[#008239] text-[#fbfcff] text-[11px] font-semibold uppercase tracking-wide">
+                В наявності
+              </span>
+              <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=327" aria-label="Додати в улюблене" class="absolute top-2.5 right-2.5 w-9 h-9 flex items-center justify-center text-[#1a1a1a] hover:text-[#3960ff] transition-colors">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </a>
+              <img
+                src="https://raceexpert.com.ua/image/catalog/12f451f1-dcca-11f0-831b-00155d645e06.jpg"
+                alt="Сольові таблетки Sponser Salt Caps"
+                class="max-w-full max-h-[152px] sm:max-h-[168px] object-contain rounded-[4px]"
+                onerror="this.src='https://placehold.co/300x300/edf5ff/3960ff?text=Salt+Caps'"
               >
             </div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">RACE EXPERT</span>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors">
-              <a href="https://raceexpert.com.ua">Шкарпетки спортивні Race Expert Ultra (набір 5 пар)</a>
-            </h3>
+            <div class="px-3.5 sm:px-4 pt-2">
+              <span class="text-[11px] sm:text-[12px] font-medium text-[#4b5563] uppercase block mb-1">SPONSER</span>
+              <h3 class="text-[13.5px] sm:text-[14px] font-normal text-[#1a1a1a] leading-[1.45] line-clamp-2 group-hover:text-[#3960ff] transition-colors">
+                <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=327">Сольові таблетки Sponser Salt Caps, 120 капсул</a>
+              </h3>
+            </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-sm sm:text-base font-extrabold text-slate-900">950 грн</span>
-            <button type="button" aria-label="Купити шкарпетки" class="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path></svg>
-            </button>
+          <div class="px-3.5 sm:px-4 pt-3 pb-3.5 mt-auto flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[17px] sm:text-[20px] font-bold text-[#1a1a1a] leading-tight">2 289 грн</div>
+            </div>
+            <a href="https://raceexpert.com.ua/index.php?route=product/product&product_id=327" aria-label="Купити Sponser Salt Caps" class="w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-[4px] bg-[#3960ff] group-hover:bg-[#304eca] active:bg-[#152566] text-white flex items-center justify-center transition-colors flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.6 8H19M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -830,44 +1078,195 @@
 
   </main>
 
-  <!-- STORE FOOTER (authentic Race Expert store footer) -->
-  <footer class="bg-white border-t border-slate-200 py-10 mt-auto text-xs text-slate-600">
-    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
-            >>
+  <!-- STORE FOOTER (matches product-overview-demo desktop 4-column + newsletter & mobile accordion footer) -->
+  <footer class="re-footer bg-[#fefeff] border-t-4 border-[#3960ff] rounded-t-[20px] pt-6 md:pt-12 pb-8 mt-auto text-[15px] text-[#1a1a1a]">
+    <div class="max-w-[1280px] mx-auto px-4">
+
+      <!-- Newsletter Banner Card (.re-footer-newsletter) -->
+      <div class="bg-[#edf5ff] rounded-[8px] px-4 py-6 md:px-6 md:py-10 mb-6 md:mb-8 text-center">
+        <p class="text-[15px] md:text-[16px] text-[#1a1a1a] mb-4">
+          Отримуйте ексклюзивні знижки та новини першими!
+        </p>
+        <form id="footer-newsletter-form" class="max-w-[520px] mx-auto flex flex-col sm:flex-row gap-3">
+          <label for="footer-newsletter-email" class="sr-only">Ваш e-mail</label>
+          <input
+            type="email"
+            id="footer-newsletter-email"
+            required
+            placeholder="Ваш e-mail"
+            class="flex-1 h-[44px] px-3.5 rounded-[4px] border border-[#b6b9c1] bg-white text-[14px] text-[#1a1a1a] placeholder:text-[#62666d] outline-none focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20"
+          >
+          <button type="submit" class="h-[44px] px-7 rounded-[8px] bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex-shrink-0 cursor-pointer">
+            Підписатись
+          </button>
+        </form>
+        <p id="footer-newsletter-status" class="hidden mt-2.5 text-xs font-medium text-[#008239]"></p>
+      </div>
+
+      <!-- Mobile Centered Logo above Accordions -->
+      <div class="flex md:hidden justify-center py-4 mb-2">
+        <a href="https://raceexpert.com.ua" class="inline-flex items-center gap-2" aria-label="Race Expert">
+          <img src="https://dev.raceexpert.com.ua/image/catalog/logo/re-logo.jpg" alt="RACE EXPERT" class="h-[26px] w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span class="hidden font-bold text-base tracking-tight text-[#1a1a1a]">RACE EXPERT</span>
+        </a>
+      </div>
+
+      <!-- Mobile Accordion Navigation (<768px) -->
+      <div class="md:hidden space-y-2.5 pb-6">
+        <details class="re-footer-acc">
+          <summary class="min-h-[42px] px-3 py-2 rounded-[4px] bg-[#f9f9f9] flex items-center justify-between text-[16px] font-medium text-[#1a1a1a] cursor-pointer list-none">
+            <span>Популярні категорії</span>
+            <svg aria-hidden="true" class="w-5 h-5 text-[#1a1a1a] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="pt-2.5 pb-1 px-3 space-y-2 text-[15px] text-[#4b5563]">
+            <li><a href="https://raceexpert.com.ua/vijskovim/" class="block py-1 hover:text-[#3960ff]">Військовим</a></li>
+            <li><a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="block py-1 hover:text-[#3960ff]">Спортивне харчування</a></li>
+            <li><a href="https://raceexpert.com.ua/vitamini-ta-dobavki/" class="block py-1 hover:text-[#3960ff]">Вітаміни та добавки</a></li>
+            <li><a href="https://raceexpert.com.ua/nabori/" class="block py-1 hover:text-[#3960ff]">Набори</a></li>
+            <li><a href="https://raceexpert.com.ua/specials/" class="block py-1 hover:text-[#3960ff]">Акції</a></li>
+            <li><a href="https://raceexpert.com.ua/aksessuari/" class="block py-1 hover:text-[#3960ff]">Аксесуари</a></li>
+          </ul>
+        </details>
+
+        <details class="re-footer-acc">
+          <summary class="min-h-[42px] px-3 py-2 rounded-[4px] bg-[#f9f9f9] flex items-center justify-between text-[16px] font-medium text-[#1a1a1a] cursor-pointer list-none">
+            <span>Інформація</span>
+            <svg aria-hidden="true" class="w-5 h-5 text-[#1a1a1a] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="pt-2.5 pb-1 px-3 space-y-2 text-[15px] text-[#4b5563]">
+            <li><a href="https://raceexpert.com.ua/sportivnij-klub-race-expert" class="block py-1 hover:text-[#3960ff]">Спортивний клуб Race Expert</a></li>
+            <li><a href="https://raceexpert.com.ua/about_us" class="block py-1 hover:text-[#3960ff]">Про нас</a></li>
+            <li><a href="https://raceexpert.com.ua/blog" class="block py-1 hover:text-[#3960ff]">Блог</a></li>
+          </ul>
+        </details>
+
+        <details class="re-footer-acc">
+          <summary class="min-h-[42px] px-3 py-2 rounded-[4px] bg-[#f9f9f9] flex items-center justify-between text-[16px] font-medium text-[#1a1a1a] cursor-pointer list-none">
+            <span>Допомога</span>
+            <svg aria-hidden="true" class="w-5 h-5 text-[#1a1a1a] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <ul class="pt-2.5 pb-1 px-3 space-y-2 text-[15px] text-[#4b5563]">
+            <li><a href="https://raceexpert.com.ua/dostavka-i-oplata" class="block py-1 hover:text-[#3960ff]">Доставка і оплата</a></li>
+            <li><a href="https://raceexpert.com.ua/dogovir-publichnoyi-oferti" class="block py-1 hover:text-[#3960ff]">Договір публічної оферти</a></li>
+            <li><a href="https://raceexpert.com.ua/privacy" class="block py-1 hover:text-[#3960ff]">Політика конфіденційності</a></li>
+            <li><a href="https://raceexpert.com.ua/povernennya-ta-obmin" class="block py-1 hover:text-[#3960ff]">Повернення та обмін</a></li>
+          </ul>
+        </details>
+
+        <details class="re-footer-acc">
+          <summary class="min-h-[42px] px-3 py-2 rounded-[4px] bg-[#f9f9f9] flex items-center justify-between text-[16px] font-medium text-[#1a1a1a] cursor-pointer list-none">
+            <span>Контакти</span>
+            <svg aria-hidden="true" class="w-5 h-5 text-[#1a1a1a] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="pt-2.5 pb-2 px-3 space-y-2 text-[14px] text-[#4b5563]">
+            <p class="text-[#1a1a1a] font-medium">Точка самовивозу / м. Хмельницький, ТРЦ Монблан</p>
+            <p>Графік: Пн–Нд: з 09:00 до 20:00</p>
+            <p>Телефон: <a href="tel:+380676848100" class="text-[#1a1a1a] font-medium">+380676848100</a></p>
+            <p class="pt-1 text-[#1a1a1a] font-medium">Інтернет-магазин</p>
+            <p>Графік: Пн–Пт: з 09:00 до 18:00</p>
+            <p>Пошта: <a href="mailto:info@raceexpert.com.ua" class="text-[#1a1a1a]">info@raceexpert.com.ua</a></p>
+            <p>Телефон: <a href="tel:+380688234690" class="text-[#1a1a1a] font-medium">+380688234690</a></p>
           </div>
-          <span class="font-display font-extrabold text-base text-slate-900">RACE EXPERT</span>
+        </details>
+
+        <div class="pt-3">
+          <div class="text-[16px] font-medium text-[#1a1a1a] mb-2.5">Інші наші проєкти</div>
+          <a href="https://raceexpert.com.ua" class="inline-flex items-center justify-center gap-2 min-w-[219px] h-[48px] px-5 rounded-[8px] border-2 border-[#3960ff] text-[#1a1a1a] hover:bg-[#3960ff]/[0.06] text-[17px] font-medium transition-colors">
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+              <path d="M5 20l6-6-6-6h4.2l6 6-6 6H5z" fill="#1a1a1a"/>
+              <path d="M13.5 9.5L18 14l-4.5 4.5" stroke="#3960ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>On-line забіги</span>
+          </a>
         </div>
-        <p class="text-slate-500 leading-relaxed">
-          Спеціалізований інтернет-магазин спортивного харчування, ізотоніків, амінокислот та екіпірування для бігунів, велосипедистів і триатлетів.
-        </p>
       </div>
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2.5 uppercase tracking-wider text-[11px]">Контакти</h4>
-        <ul class="space-y-1.5 text-slate-500">
-          <li>Телефон: <a href="tel:+380688234690" class="hover:underline text-slate-900 font-bold">+380 (68) 823 46 90</a></li>
-          <li>Месенджери: Telegram, Viber, WhatsApp</li>
-          <li>Графік роботи: Пн–Нд: 09:00 – 20:00</li>
-          <li>Адреса: Україна, м. Київ</li>
-        </ul>
+
+      <!-- Desktop 4-Column Nav Grid (>=768px) -->
+      <div class="hidden md:grid md:grid-cols-4 gap-6 pb-8">
+        <div>
+          <h3 class="text-[22px] font-medium text-[#1a1a1a] mb-4">Популярні категорії</h3>
+          <ul class="space-y-3 text-[15px] text-[#1a1a1a]">
+            <li><a href="https://raceexpert.com.ua/vijskovim/" class="hover:text-[#3960ff] transition-colors">Військовим</a></li>
+            <li><a href="https://raceexpert.com.ua/sportivne-harchuvannya/" class="hover:text-[#3960ff] transition-colors">Спортивне харчування</a></li>
+            <li><a href="https://raceexpert.com.ua/vitamini-ta-dobavki/" class="hover:text-[#3960ff] transition-colors">Вітаміни та добавки</a></li>
+            <li><a href="https://raceexpert.com.ua/nabori/" class="hover:text-[#3960ff] transition-colors">Набори</a></li>
+            <li><a href="https://raceexpert.com.ua/specials/" class="hover:text-[#3960ff] transition-colors">Акції</a></li>
+            <li><a href="https://raceexpert.com.ua/aksessuari/" class="hover:text-[#3960ff] transition-colors">Аксесуари</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-[22px] font-medium text-[#1a1a1a] mb-4">Інформація</h3>
+          <ul class="space-y-3 text-[15px] text-[#1a1a1a]">
+            <li><a href="https://raceexpert.com.ua/sportivnij-klub-race-expert" class="hover:text-[#3960ff] transition-colors">Спортивний клуб Race Expert</a></li>
+            <li><a href="https://raceexpert.com.ua/about_us" class="hover:text-[#3960ff] transition-colors">Про нас</a></li>
+            <li><a href="https://raceexpert.com.ua/blog" class="hover:text-[#3960ff] transition-colors">Блог</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-[22px] font-medium text-[#1a1a1a] mb-4">Допомога</h3>
+          <ul class="space-y-3 text-[15px] text-[#1a1a1a]">
+            <li><a href="https://raceexpert.com.ua/dostavka-i-oplata" class="hover:text-[#3960ff] transition-colors">Доставка і оплата</a></li>
+            <li><a href="https://raceexpert.com.ua/dogovir-publichnoyi-oferti" class="hover:text-[#3960ff] transition-colors">Договір публічної оферти</a></li>
+            <li><a href="https://raceexpert.com.ua/privacy" class="hover:text-[#3960ff] transition-colors">Політика конфіденційності</a></li>
+            <li><a href="https://raceexpert.com.ua/povernennya-ta-obmin" class="hover:text-[#3960ff] transition-colors">Повернення та обмін</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-[22px] font-medium text-[#1a1a1a] mb-4">Контакти</h3>
+          <div class="space-y-2 text-[14px] text-[#4b5563]">
+            <p class="text-[#1a1a1a] font-medium">Точка самовивозу/м. Хмельницький ТРЦ Монблан</p>
+            <p>Графік: Пн–Нд: з 09:00 до 20:00</p>
+            <p>Телефон: <a href="tel:+380676848100" class="text-[#1a1a1a] font-medium hover:text-[#3960ff]">+380676848100</a></p>
+            <p class="pt-1 text-[#1a1a1a] font-medium">Інтернет-магазин</p>
+            <p>Графік: Пн–Пт: з 09:00 до 18:00</p>
+            <p>Пошта: <a href="mailto:info@raceexpert.com.ua" class="text-[#1a1a1a] hover:text-[#3960ff]">info@raceexpert.com.ua</a></p>
+            <p>Телефон: <a href="tel:+380688234690" class="text-[#1a1a1a] font-medium hover:text-[#3960ff]">+380688234690</a></p>
+          </div>
+          <div class="flex items-center gap-3 mt-4">
+            <a href="viber://chat?number=%2B380688234690" target="_blank" rel="noopener" aria-label="Viber" class="w-7 h-7 rounded-full bg-[#7360F2] text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+              <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.08L2 22l5.08-1.38C8.54 21.5 10.23 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+            </a>
+            <a href="https://t.me/raceexpert" target="_blank" rel="noopener" aria-label="Telegram" class="w-7 h-7 rounded-full bg-[#229ED9] text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+              <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+            </a>
+            <a href="https://wa.me/380688234690" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+              <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.01 4.54-3.69 8.23-8.22 8.23z"/></svg>
+            </a>
+          </div>
+          <div class="mt-5">
+            <div class="text-[20px] font-medium text-[#1a1a1a] mb-2.5">Інші наші проєкти</div>
+            <a href="https://raceexpert.com.ua" class="inline-flex items-center justify-center gap-2 min-w-[219px] h-[48px] px-5 rounded-[8px] border-2 border-[#3960ff] text-[#1a1a1a] hover:bg-[#3960ff]/[0.06] text-[18px] font-medium transition-colors">
+              <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+                <path d="M5 20l6-6-6-6h4.2l6 6-6 6H5z" fill="#1a1a1a"/>
+                <path d="M13.5 9.5L18 14l-4.5 4.5" stroke="#3960ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>On-line забіги</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2.5 uppercase tracking-wider text-[11px]">Доставка та Оплата</h4>
-        <ul class="space-y-1.5 text-slate-500">
-          <li>Нова Пошта (відділення, поштомати, кур'єр)</li>
-          <li>Безкоштовна доставка від 2 500 грн</li>
-          <li>Онлайн-оплата карткою Visa / Mastercard</li>
-          <li>Оплата при отриманні (післяплата)</li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-slate-900 mb-2.5 uppercase tracking-wider text-[11px]">Офіційна продукція</h4>
-        <p class="text-slate-500 leading-relaxed">
-          100% оригінальні товари від офіційних світових брендів: SiS (Science in Sport), Maurten, Precision Fuel & Hydration, PureGold, ЇDLO, Chamois Butt'r, Sponser, Nutrend, PowerBar.
-        </p>
-        <p class="text-slate-400 mt-3 text-[11px]">© 2026 Race Expert. Всі права захищено.</p>
+
+      <!-- Bottom Row (Mobile: payment badges then copyright; Desktop: Logo | Copyright | Payment Badges) -->
+      <div class="pt-5 md:pt-6 border-t border-[#e5e7eb] flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-[#4b5563]">
+        <div class="hidden md:flex items-center gap-2">
+          <img src="https://dev.raceexpert.com.ua/image/catalog/logo/re-logo.jpg" alt="RACE EXPERT" class="h-[22px] w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span class="hidden font-bold text-[#1a1a1a] tracking-tight">RACE EXPERT</span>
+        </div>
+
+        <div class="order-2 md:order-2 text-center">Race Expert © 2026. Всі права захищені.</div>
+
+        <div class="order-1 md:order-3 flex items-center gap-2 flex-wrap justify-center">
+          <span class="h-[34px] md:h-[42px] px-2.5 rounded-[6px] border border-[#d9dde6] bg-white inline-flex items-center gap-1.5 text-[11px] font-bold text-[#152566]">
+            <span class="text-[#eb001b]">Master</span><span class="text-[#f79e1b] -ml-1">card</span>
+            <span class="text-[#1a1f71] border-l border-[#e5e7eb] pl-1.5">VISA</span>
+          </span>
+          <span class="h-[34px] md:h-[42px] px-3 rounded-[6px] border border-[#d9dde6] bg-white inline-flex items-center text-[12px] font-semibold text-[#1a1a1a]">Apple Pay</span>
+          <span class="h-[34px] md:h-[42px] px-3 rounded-[6px] border border-[#d9dde6] bg-black inline-flex items-center text-[11px] font-bold text-white">mono Pay</span>
+          <span class="h-[34px] md:h-[42px] px-3 rounded-[6px] border border-[#d9dde6] bg-white inline-flex items-center text-[12px] font-semibold text-[#4b5563]">G Pay</span>
+        </div>
       </div>
     </div>
   </footer>

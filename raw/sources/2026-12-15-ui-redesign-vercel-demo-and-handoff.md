@@ -1,0 +1,22 @@
+# 2026-12-15 — Race Expert 2026 UI Alignment, Vercel Demo Deployment & Developer UI Handoff
+
+## Scope & Events Recorded
+1. **Live Store Design Audits (`new-ui-2026`):**
+   - Inspected `https://dev.raceexpert.com.ua/` and the final reference layout `https://n8n.raceexpert-tools.net.ua/re-products-demo/product-overview-demo/` (desktop `1440×900`) plus `/mobile/` (`390×844`).
+   - Recorded visual tokens (`Inter`, `#feffff` page ground, `#3960ff` primary blue, `#2f54e0` hover, `#152566` active, `#edf5ff` soft surface, `#eef0f5` / `#eef1f6` utility/section surfaces, `#1a1a1a` ink, `#4b5563` muted ink, `#d5dae3` / `#b6b9c1` flat card borders, `#F5B400` star badges) and `.re-ai` dark-header card tokens (`#0f172a → #1e293b`, `#60a5fa` sparkle, `#2557ff` pill badge, `#f2f5fb` assistant bubble).
+2. **Frontend Alignment (`public/runner_box.html` & `public/runner_box.js`):**
+   - **Desktop (`>=768px`):** top promo bar without bottom divider, `#eef0f5` utility navigation, `80px` sticky header (`CATALOG`, rectangular search bar, logo + `4.9 (2 518)` badge, account/wishlist/cart icons), breadcrumbs (`Головна › Спортивні набори › Конструктор стартового боксу`), max-width `1280px` layout, 4 distinct product showcase cards, and 4-column footer with `#edf5ff` newsletter card, `On-line забіги` CTA, and payment badges.
+   - **Mobile (`<768px`):** unpinned 2-row header on scroll, left hamburger `#mobile-menu-toggle` + slide-over `#mobile-nav-drawer`, centered logo + stars, delivery progress strip (`#mobile-delivery-track` / `#mobile-delivery-fill`) placed **below** header, `#luna-card` dark-header responsive `.re-ai-panel` layout (`#luna-safety-badge` wrapping without clipping), single-column `.item-card` mobile stacking without price overlap, fixed bottom `#sticky-bar` dock with `#selected-items-count` + `#total-box-price` single-line summary and `re-has-mobile-dock` footer clearance, centered footer logo + collapsible `.re-footer-acc` accordions.
+   - Added `isVercelDemoHost()` / `isDemoCheckoutHost()` helpers in `public/runner_box.js` for clean simulated cart handoff on `localhost`, `127.0.0.1`, VPS IP, and `*.vercel.app` (preserving `window.FORCE_LIVE_OPENCART` override for E2E tests).
+3. **Surgical Vercel Production Deployment (`https://race-expert-quiz.vercel.app/`):**
+   - Added `api/index.py` serverless handler loading root `server.py` explicitly via `importlib.util.spec_from_file_location` (avoiding `test-quiz-sandbox/server.py` shadowing) and `_normalize_vercel_path()` restoring `/api/*` from `?__route=:path*`.
+   - Added `vercel.json` (rewriting `/`, `/index.html`, `/quiz.html`, `/runner-box`, `/box`, `/sport-box`, `/sport-box.html` to `/runner_box.html`, excluding non-runtime dirs from `api/index.py`, setting `X-Robots-Tag: noindex, nofollow`), `.vercelignore` (excluding `.env*`, tests, docs, `raw/`, `wiki/`, `handoff/`, legacy bundles), and `tests/test_vercel_handler.py`.
+   - Added `.json.gz` catalog fallback in `server.py` (`_load_json_or_gz`) and `multi_sport_engine.py`; sanitized `/api/submit` error messages.
+   - Configured 10 runtime secrets as Vercel `sensitive` production environment variables on project `race-expert-quiz` (team `aiautomation-9862`), keeping Preview protected by SSO and Production public. Verified live endpoints (`/api/health` → `200`, live MySQL stock check `RE89450` → `is_live_check: true, quantity: 16, live_price_uah: 1569.0`, `/api/luna-consult-box` returning `luna_expert_template` fallback while `OPENAI` returns 401 on OpenAI API).
+4. **Frontend UI Handoff Package:**
+   - Packaged `handoff/raceexpert-quiz-ui-2026-12-15.zip` (`37,755` bytes) containing `raceexpert-quiz-ui/runner_box.html` (`./runner_box.js` relative script path), `raceexpert-quiz-ui/runner_box.js`, and Ukrainian `README.md`, with `handoff/` added to `.vercelignore`.
+5. **Verification:**
+   - `pytest -q tests/test_vercel_handler.py test_server_runner_box.py tests/test_client_bulk_cart.py tests/test_e2e_real_browser.py tests/test_docker_config.py` → `12 passed in 7.75s`.
+   - `node tests/browser_e2e_test.cjs http://127.0.0.1:8000` → passed in real Chrome with zero JS errors.
+   - Visual verification on Chrome Desktop `1440×900` and Mobile `390×844` → 0 console errors, 0 horizontal overflow (`body` width = viewport).
+   - Live Vercel check (`https://race-expert-quiz.vercel.app/`) → HTTP 200 HTML with all UI markers & `/api/health` returning `ok`, `catalog_count: 207`, `running_catalog_count: 478`.

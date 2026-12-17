@@ -8,10 +8,13 @@ Builds personalized 4-slot equipment and nutrition boxes for:
 - Hiking & Outdoor / ЇDLO (30 items)
 """
 
+import gzip
 import json
 from pathlib import Path
 from typing import Dict, List, Any
 import runner_box_engine
+
+_has_caffeine = runner_box_engine._has_caffeine
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -34,8 +37,12 @@ def load_catalog(sport: str) -> List[Dict[str, Any]]:
     }
 
     file_path = BASE_DIR / filename_map.get(sport, "running_catalog.json")
+    gz_path = file_path.with_name(file_path.name + ".gz")
     if file_path.exists():
         with open(file_path, "r", encoding="utf-8") as f:
+            _CATALOGS[sport] = json.load(f)
+    elif gz_path.exists():
+        with gzip.open(gz_path, "rt", encoding="utf-8") as f:
             _CATALOGS[sport] = json.load(f)
     else:
         _CATALOGS[sport] = []
@@ -69,7 +76,7 @@ def score_item(p: dict, price_tier: str, priority_keywords: List[str] = None) ->
     return score
 
 
-def pick_with_alts(available: List[dict], slot: str, price_tier: str, sub_type: str = None, need_caffeine: bool = None, exclude_ids: set = None, priority_keywords: List[str] = None, allowed_sub_types: List[str] = None):
+def pick_with_alts(available: List[dict], slot: str, price_tier: str, sub_type: str = None, need_caffeine: bool = None, exclude_ids: set = None, priority_keywords: List[str] = None, allowed_sub_types: List[str] = None, strict_sub_type: bool = False):
     candidates = [p for p in available if p.get("slot") == slot]
     if exclude_ids:
         unexcluded = [p for p in candidates if p.get("product_id") not in exclude_ids]
@@ -80,21 +87,29 @@ def pick_with_alts(available: List[dict], slot: str, price_tier: str, sub_type: 
         sub_m = [p for p in candidates if p.get("sub_type") in allowed_sub_types]
         if sub_m:
             candidates = sub_m
+        elif strict_sub_type:
+            return None, []
     elif sub_type:
         sub_m = [p for p in candidates if p.get("sub_type") == sub_type]
         if sub_m:
             candidates = sub_m
+        elif strict_sub_type:
+            return None, []
 
     if need_caffeine is not None:
-        caff_m = [p for p in candidates if p.get("caffeine") == need_caffeine]
+        caff_m = [p for p in candidates if _has_caffeine(p) == need_caffeine]
         if caff_m:
             candidates = caff_m
+        elif need_caffeine is True or strict_sub_type:
+            return None, []
 
     if not candidates:
+        if strict_sub_type and (sub_type or allowed_sub_types):
+            return None, []
         # Fallback to any in slot
         candidates = [p for p in available if p.get("slot") == slot]
         if need_caffeine is not None:
-            caff_m = [p for p in candidates if p.get("caffeine") == need_caffeine]
+            caff_m = [p for p in candidates if _has_caffeine(p) == need_caffeine]
             if caff_m:
                 candidates = caff_m
 
@@ -107,7 +122,7 @@ def pick_with_alts(available: List[dict], slot: str, price_tier: str, sub_type: 
     return primary, alternatives
 
 
-def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: float, catalog: list = None) -> float:
+def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: float, catalog: list = None, trimmable_subtypes: tuple = ()) -> float:
     if not custom_budget or current_total <= custom_budget:
         return current_total
 
@@ -124,7 +139,13 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
         curr_price = it["product"]["price"]
         qty = it["quantity_recommended"]
         alts = it.get("alternatives", [])
-        cheaper_alts = [a for a in alts if a.get("price", 0) < curr_price and a.get("quantity", 0) > 0]
+        curr_caff = _has_caffeine(it["product"])
+        cheaper_alts = [
+            a for a in alts
+            if a.get("price", 0) < curr_price
+            and a.get("quantity", 0) > 0
+            and _has_caffeine(a) == curr_caff
+        ]
         cheaper_alts.sort(key=lambda a: a.get("price", 0))
         if cheaper_alts:
             best_alt = cheaper_alts[0]
@@ -144,6 +165,8 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
             if sub in ["energy_shot", "protein_bar", "protein_snack"]:
                 min_qty = 4
             elif sub in ["breakfast_meal", "gourmet_soup", "gourmet_meal", "jerky", "recovery_porridge"]:
+                min_qty = 2
+            elif sub in ["gel", "hydrogel"] and qty >= 4:
                 min_qty = 2
             else:
                 min_qty = 1
@@ -165,7 +188,8 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
             "magnesium", "salt_caps", "protein_powder", "shaker",
             "trekking_socks", "soft_flask", "water_bottle", "gourmet_meal", "gourmet_soup",
             "breakfast_meal", "jerky", "electrolyte_tablets", "recovery_porridge",
-            "creatine", "bcaa", "l_carnitine", "cla", "fat_burner"
+            "creatine", "bcaa", "l_carnitine", "cla", "fat_burner",
+            "transition_chew", "drink_mix"
         } | protein_subtypes
         for slot_name, it in all_entries:
             if current_total <= custom_budget:
@@ -173,7 +197,7 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
             curr_prod = it["product"]
             curr_price = curr_prod["price"]
             curr_st = curr_prod.get("sub_type")
-            curr_caff = curr_prod.get("caffeine", False)
+            curr_caff = _has_caffeine(curr_prod)
             qty = it["quantity_recommended"]
 
             candidates = [
@@ -182,7 +206,7 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
                 and p.get("price", 0) < curr_price
                 and p.get("quantity", 0) > 0
                 and p.get("product_id") not in existing_ids
-                and p.get("caffeine", False) == curr_caff
+                and _has_caffeine(p) == curr_caff
             ]
             if curr_st in protein_subtypes:
                 candidates = [p for p in candidates if p.get("sub_type") in protein_subtypes]
@@ -196,6 +220,25 @@ def optimize_box_for_budget(slots: dict, custom_budget: float, current_total: fl
                 diff = (curr_price - best_cand["price"]) * qty
                 it["product"] = best_cand
                 current_total -= diff
+
+    # Pass 4: If tight custom_budget is still exceeded, trim optional trimmable items
+    # without ever leaving a slot empty.
+    if current_total > custom_budget and trimmable_subtypes:
+        for target_st in trimmable_subtypes:
+            if current_total <= custom_budget:
+                break
+            for slot_name, slot_items in slots.items():
+                if current_total <= custom_budget:
+                    break
+                if len(slot_items) <= 1:
+                    continue
+                for idx in range(len(slot_items) - 1, -1, -1):
+                    if len(slot_items) <= 1 or current_total <= custom_budget:
+                        break
+                    it = slot_items[idx]
+                    if it["product"].get("sub_type") == target_st:
+                        current_total -= it["product"]["price"] * it["quantity_recommended"]
+                        slot_items.pop(idx)
 
     return round(current_total, 2)
 
@@ -220,7 +263,7 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     available = [p for p in catalog if p.get("quantity", 0) > 0]
     if caffeine_pref == "none":
-        available = [p for p in available if not p.get("caffeine", False)]
+        available = [p for p in available if not _has_caffeine(p)]
 
     slots = {"energy": [], "hydration": [], "gear": [], "care_recovery": []}
     used_ids = set()
@@ -356,10 +399,17 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
     gear_item, gear_alts = pick_with_alts(available, "gear", price_tier, exclude_ids=used_ids)
     if gear_item:
         used_ids.add(gear_item["product_id"])
+        gear_name_l = (gear_item.get("name") or "").lower()
+        is_sock = "шкарпет" in gear_name_l or "sock" in gear_name_l
+        gear_timing = (
+            "Одягти перед виїздом для комфорту стопи у велотуфлях"
+            if is_sock
+            else "Установити у фляготримач для регулярної гідратації під час заїзду"
+        )
         slots["gear"].append({
             "product": gear_item,
             "quantity_recommended": 1,
-            "timing_instruction": "Установити у фляготримач або одягти перед виїздом",
+            "timing_instruction": gear_timing,
             "checked_by_default": True,
             "reason_badge": "Велоаксесуар для комфорту на треку",
             "alternatives": gear_alts
@@ -367,11 +417,20 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     # --- 4. CARE & RECOVERY SLOT (Chamois Butt'r / Magneslife / Recovery Drink) ---
     if saddle_comfort:
+        chamois_pool = [
+            p for p in available
+            if not ("(her)" in (p.get("name") or "").lower() and any(
+                "original" in (x.get("name") or "").lower()
+                for x in available
+                if x.get("slot") == "care_recovery" and x.get("sub_type") in ("anti_chafe_cream", "chamois_cream", "anti_chafe")
+            ))
+        ]
         chamois, chamois_alts = pick_with_alts(
-            available, "care_recovery", price_tier,
-            sub_type="anti_chafe_cream",
+            chamois_pool, "care_recovery", price_tier,
+            allowed_sub_types=["chamois_cream", "anti_chafe_cream", "anti_chafe"],
+            strict_sub_type=True,
             exclude_ids=used_ids,
-            priority_keywords=["chamois", "butt'r"]
+            priority_keywords=["original", "chamois", "butt'r"]
         )
         if chamois:
             used_ids.add(chamois["product_id"])
@@ -388,6 +447,7 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
         mag_item, mag_alts = pick_with_alts(
             available, "care_recovery", price_tier,
             sub_type="magnesium",
+            strict_sub_type=True,
             exclude_ids=used_ids,
             priority_keywords=["magneslife", "magnesium"]
         )
@@ -406,17 +466,27 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
         available, "care_recovery", price_tier,
         exclude_ids=used_ids,
         allowed_sub_types=["recovery_drink", "recovery_tub", "recovery_sachet", "protein", "recovery_snack"],
+        strict_sub_type=True,
         priority_keywords=["rego", "regener", "recovery", "протеїн"]
     )
     if rec_item and not any(it["product"]["product_id"] == rec_item["product_id"] for it in slots["care_recovery"]):
         used_ids.add(rec_item["product_id"])
         is_rec_sachet = rec_item.get("sub_type") in ["recovery_sachet", "sachet"] or rec_item.get("price", 0) < 250
         rec_qty = 2 if (is_rec_sachet and distance_fmt == "long") else 1
+        rec_name_l = (rec_item.get("name") or "").lower()
+        is_rec_solid = rec_item.get("sub_type") == "recovery_snack" or any(
+            w in rec_name_l for w in ("батончик", "bar", "cookie", "печиво")
+        )
+        rec_timing = (
+            "З'їсти протягом 30 хвилин після заїзду для швидкого відновлення м'язів"
+            if is_rec_solid
+            else "Випити протягом 30 хвилин після тренування для швидкого відновлення м'язів"
+        )
 
         slots["care_recovery"].append({
             "product": rec_item,
             "quantity_recommended": rec_qty,
-            "timing_instruction": "Випити протягом 30 хвилин після тренування для швидкого відновлення м'язів",
+            "timing_instruction": rec_timing,
             "checked_by_default": True,
             "reason_badge": "Швидке відновлення м'язових волокон",
             "alternatives": rec_alts
@@ -424,7 +494,7 @@ def generate_cycling_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     total_price = sum(it["product"]["price"] * it["quantity_recommended"] for s in slots.values() for it in s)
     if custom_budget:
-        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available)
+        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available, trimmable_subtypes=("anti_chafe",))
 
     dist_labels = {"short": "Короткий заїзд (до 50 км)", "medium": "Середня дистанція (60-100 км)", "long": "Гран Фондо / Бревет (100+ км)"}
     tier_labels = {"economy": "Економ (до 2 300 грн)", "standard": "Оптимальний (до 2 600–3 000 грн)", "premium": "PRO / Еліта (від 3 500+ грн)"}
@@ -466,14 +536,14 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
 
     available = [p for p in catalog if p.get("quantity", 0) > 0]
     if caffeine_pref == "none":
-        available = [p for p in available if not p.get("caffeine", False)]
+        available = [p for p in available if not _has_caffeine(p)]
 
     slots = {"energy": [], "hydration": [], "gear": [], "care_recovery": []}
     used_ids = set()
 
     # --- 1. ENERGY SLOT ---
     # 1A. Primary Non-Caff Hydrogel
-    reg_candidates = [p for p in available if p.get("slot") == "energy" and p.get("sub_type") in ["hydrogel", "gel"] and not p.get("caffeine", False)]
+    reg_candidates = [p for p in available if p.get("slot") == "energy" and p.get("sub_type") in ["hydrogel", "gel"] and not _has_caffeine(p)]
     if not reg_candidates:
         reg_candidates = [p for p in available if p.get("slot") == "energy" and p.get("sub_type") in ["hydrogel", "gel"]]
     reg_candidates.sort(key=lambda p: (-score_item(p, price_tier, ["pf 30", "pf 90", "maurten", "beta fuel"]), p.get("price", 0)))
@@ -510,7 +580,7 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
 
     # 1B. Caffeine Boost Gel
     if caffeine_pref == "boost":
-        caff_candidates = [p for p in available if p.get("slot") == "energy" and p.get("sub_type") in ["hydrogel", "gel"] and p.get("caffeine", True) and p.get("product_id") not in used_ids]
+        caff_candidates = [p for p in available if p.get("slot") == "energy" and p.get("sub_type") in ["hydrogel", "gel"] and _has_caffeine(p) and p.get("product_id") not in used_ids]
         caff_candidates.sort(key=lambda p: (-score_item(p, price_tier, ["pf 30", "226ers", "gu"]), p.get("price", 0)))
         caff_gel = caff_candidates[0] if caff_candidates else None
         if caff_gel:
@@ -587,30 +657,57 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
     if iso_item and not any(it["product"]["product_id"] == iso_item["product_id"] for it in slots["hydration"]):
         used_ids.add(iso_item["product_id"])
         iso_qty = 2 if fmt == "full" else 1
+        iso_name_l = (iso_item.get("name") or "").lower()
+        is_tablet_form = any(w in iso_name_l for w in ("табл", "tube", "tablet", "tabs"))
+        if fmt == "swim":
+            iso_timing = (
+                "Розчиняти по 1 таблетці у 500 мл води для гідратації до та після запливу"
+                if is_tablet_form
+                else "Розчинити 1 порцію порошку у 500 мл води для гідратації до та після запливу"
+            )
+        else:
+            iso_timing = (
+                "Розчиняти у флягах (1 таб на 500 мл) для регулярної гідратації на вело та в T2"
+                if is_tablet_form
+                else "Розчиняти 1 порцію порошку у 500 мл води у флязі для регулярної гідратації на вело та в T2"
+            )
         slots["hydration"].append({
             "product": iso_item,
             "quantity_recommended": iso_qty,
-            "timing_instruction": "Розчиняти у флягах (1 таб на 500 мл) для регулярної гідратації на вело та в T2",
+            "timing_instruction": iso_timing,
             "checked_by_default": True,
             "reason_badge": "Гіпотонік / ізотонік високої осмолярності",
             "alternatives": iso_alts
         })
 
     # --- 3. GEAR SLOT ---
-    gear_item, gear_alts = pick_with_alts(available, "gear", price_tier, exclude_ids=used_ids)
-    if gear_item:
-        used_ids.add(gear_item["product_id"])
-        slots["gear"].append({
-            "product": gear_item,
-            "quantity_recommended": 1,
-            "timing_instruction": "Одягти у транзитці T1; повертати номер на спину на вело, на груди — на бігу",
-            "checked_by_default": True,
-            "reason_badge": "Стартовий пояс для номера та гелів (вимога правил триатлону)",
-            "alternatives": gear_alts
-        })
+    if fmt == "swim":
+        swim_flask, swim_flask_alts = pick_with_alts(available, "gear", price_tier, sub_type="flasks", strict_sub_type=True, exclude_ids=used_ids)
+        if swim_flask:
+            used_ids.add(swim_flask["product_id"])
+            slots["gear"].append({
+                "product": swim_flask,
+                "quantity_recommended": 1,
+                "timing_instruction": "Для води чи ізотоніка на березі перед запливом і відразу після фінішу",
+                "checked_by_default": True,
+                "reason_badge": "Зручна фляга для запливу",
+                "alternatives": swim_flask_alts
+            })
+    else:
+        gear_item, gear_alts = pick_with_alts(available, "gear", price_tier, sub_type="race_number_belt", strict_sub_type=True, exclude_ids=used_ids)
+        if gear_item:
+            used_ids.add(gear_item["product_id"])
+            slots["gear"].append({
+                "product": gear_item,
+                "quantity_recommended": 1,
+                "timing_instruction": "Одягти у транзитці T1; повертати номер на спину на вело, на груди — на бігу",
+                "checked_by_default": True,
+                "reason_badge": "Стартовий пояс для номера та гелів (вимога правил триатлону)",
+                "alternatives": gear_alts
+            })
 
     if fmt == "full":
-        flask_item, flask_alts = pick_with_alts(available, "gear", price_tier, sub_type="flasks", exclude_ids=used_ids)
+        flask_item, flask_alts = pick_with_alts(available, "gear", price_tier, sub_type="flasks", strict_sub_type=True, exclude_ids=used_ids)
         if flask_item:
             used_ids.add(flask_item["product_id"])
             slots["gear"].append({
@@ -624,9 +721,9 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
 
     # --- 4. CARE & RECOVERY SLOT ---
     if wetsuit_care:
-        triswim, triswim_alts = pick_with_alts(available, "care_recovery", price_tier, sub_type="anti_chlorine", exclude_ids=used_ids, priority_keywords=["triswim"])
+        triswim, triswim_alts = pick_with_alts(available, "care_recovery", price_tier, sub_type="anti_chlorine", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["triswim"])
         if not triswim:
-            triswim, triswim_alts = pick_with_alts(available, "care_recovery", price_tier, exclude_ids=used_ids, priority_keywords=["triswim"])
+            triswim, triswim_alts = pick_with_alts(available, "care_recovery", price_tier, strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["triswim"])
         if triswim:
             used_ids.add(triswim["product_id"])
             slots["care_recovery"].append({
@@ -638,22 +735,42 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
                 "alternatives": triswim_alts
             })
 
-    if fmt in ["half", "full"]:
-        chafe_item, chafe_alts = pick_with_alts(available, "care_recovery", price_tier, sub_type="anti_chafe_cream", exclude_ids=used_ids)
-        if not chafe_item:
-            chafe_item, chafe_alts = pick_with_alts(available, "care_recovery", price_tier, sub_type="anti_chafe", exclude_ids=used_ids)
+    if fmt in ["half", "full"] or (fmt == "swim" and wetsuit_care):
+        chafe_item, chafe_alts = pick_with_alts(
+            available, "care_recovery", price_tier,
+            allowed_sub_types=["anti_chafe_cream", "anti_chafe", "chamois_cream"],
+            strict_sub_type=True,
+            exclude_ids=used_ids,
+            priority_keywords=["chamois", "крем"]
+        )
         if chafe_item:
             used_ids.add(chafe_item["product_id"])
+            chafe_timing = (
+                "Нанести на шию та пахви перед запливом для захисту шкіри під гідрокостюмом"
+                if fmt == "swim"
+                else "Нанести на комір гідрокостюма від натирання шиї та на велопамперс перед виїздом на 90-180 км"
+            )
+            chafe_badge = (
+                "Захист шиї від натирання гідрокостюмом"
+                if fmt == "swim"
+                else "Захист від натирання сідлом та коміром гідрокостюма"
+            )
             slots["care_recovery"].append({
                 "product": chafe_item,
                 "quantity_recommended": 1,
-                "timing_instruction": "Нанести на комір гідрокостюма від натирання шиї та на велопамперс перед виїздом на 90-180 км",
+                "timing_instruction": chafe_timing,
                 "checked_by_default": True,
-                "reason_badge": "Захист від натирання сідлом та коміром гідрокостюма",
+                "reason_badge": chafe_badge,
                 "alternatives": chafe_alts
             })
 
-    rec_shake, rec_alts = pick_with_alts(available, "care_recovery", price_tier, exclude_ids=used_ids, priority_keywords=["recovery", "shake", "regener"])
+    rec_shake, rec_alts = pick_with_alts(
+        available, "care_recovery", price_tier,
+        allowed_sub_types=["recovery_drink", "recovery_shake", "recovery_sachet", "recovery_tub"],
+        strict_sub_type=True,
+        exclude_ids=used_ids,
+        priority_keywords=["recovery", "shake", "regener"]
+    )
     if rec_shake and not any(it["product"]["product_id"] == rec_shake["product_id"] for it in slots["care_recovery"]):
         used_ids.add(rec_shake["product_id"])
         slots["care_recovery"].append({
@@ -667,7 +784,7 @@ def generate_triathlon_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]
 
     total_price = sum(it["product"]["price"] * it["quantity_recommended"] for s in slots.values() for it in s)
     if custom_budget:
-        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available)
+        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available, trimmable_subtypes=("anti_chafe",))
 
     fmt_labels = {"sprint": "Спринт / Олімпійка", "half": "Half-Ironman 70.3", "full": "Full Ironman 140.6", "swim": "Заплив на відкритій воді"}
     tier_labels = {"economy": "Економ (до 2 500–3 500 грн)", "standard": "Оптимальний (до 3 000–6 000 грн)", "premium": "PRO / Maurten (від 8 000+ грн)"}
@@ -708,7 +825,7 @@ def generate_gym_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> D
 
     available = [p for p in catalog if p.get("quantity", 0) > 0]
     if pre_boost in ["none", "beta_alanine"]:
-        available = [p for p in available if not p.get("caffeine", False)]
+        available = [p for p in available if not _has_caffeine(p)]
 
     slots = {"energy": [], "hydration": [], "gear": [], "care_recovery": []}
     used_ids = set()
@@ -742,11 +859,19 @@ def generate_gym_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> D
             )
     else:
         snack_avail = [p for p in available if "пудинг" not in p.get("name", "").lower()]
-        pre_item, pre_alts = pick_with_alts(
-            snack_avail, "energy", price_tier, exclude_ids=used_ids,
-            allowed_sub_types=["protein_bar", "protein_snack"],
-            priority_keywords=["fitly", "cookie", "батончик", "мус", "mousse", "печиво"]
-        )
+        pre_item, pre_alts = (None, [])
+        if price_tier == "economy":
+            pre_item, pre_alts = pick_with_alts(
+                snack_avail, "energy", price_tier, exclude_ids=used_ids,
+                allowed_sub_types=["protein_bar"], strict_sub_type=True,
+                priority_keywords=["fizi", "батончик", "fitly"]
+            )
+        if not pre_item:
+            pre_item, pre_alts = pick_with_alts(
+                snack_avail, "energy", price_tier, exclude_ids=used_ids,
+                allowed_sub_types=["protein_bar", "protein_snack"],
+                priority_keywords=["fitly", "cookie", "батончик", "мус", "mousse", "печиво"]
+            )
 
     if pre_item:
         used_ids.add(pre_item["product_id"])
@@ -874,12 +999,22 @@ def generate_gym_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> D
         )
         if hormone_item and not any(it["product"]["product_id"] == hormone_item["product_id"] for it in slots["care_recovery"]):
             used_ids.add(hormone_item["product_id"])
+            h_name_l = (hormone_item.get("name") or "").lower()
+            is_vit_d = any(k in h_name_l for k in ("d-3", "d3", "вітамін d", "vitamin d"))
             slots["care_recovery"].append({
                 "product": hormone_item,
                 "quantity_recommended": 1,
-                "timing_instruction": "Приймати за 30-40 хвилин до сну для глибокої регенерації ЦНС та нормалізації тестостерону",
+                "timing_instruction": (
+                    "Приймати вранці під час сніданку (з їжею, що містить жири) для підтримки імунітету, кісток та енергетичного тонусу"
+                    if is_vit_d
+                    else "Приймати за 30-40 хвилин до сну для глибокої регенерації ЦНС та нормалізації тестостерону"
+                ),
                 "checked_by_default": True,
-                "reason_badge": "Нічне відновлення та гормональний баланс (ZMA / D3)",
+                "reason_badge": (
+                    "Вітамін D3 для імунітету та тонусу"
+                    if is_vit_d
+                    else "Нічне відновлення та гормональний баланс (ZMA)"
+                ),
                 "alternatives": horm_alts
             })
 
@@ -924,12 +1059,18 @@ def generate_gym_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> D
         )
         if strength_supp and not any(it["product"]["product_id"] == strength_supp["product_id"] for it in slots["care_recovery"]):
             used_ids.add(strength_supp["product_id"])
+            s_name_l = (strength_supp.get("name") or "").lower()
+            is_vit_d = any(k in s_name_l for k in ("d-3", "d3", "вітамін d", "vitamin d"))
             slots["care_recovery"].append({
                 "product": strength_supp,
                 "quantity_recommended": 1,
-                "timing_instruction": "Приймати після навантажень або перед сном для підтримки зв'язок, імунітету та відновлення ЦНС",
+                "timing_instruction": (
+                    "Приймати вранці під час сніданку (з їжею, що містить жири) для підтримки імунітету та тонусу"
+                    if is_vit_d
+                    else "Приймати після навантажень або перед сном для підтримки зв'язок, імунітету та відновлення ЦНС"
+                ),
                 "checked_by_default": True,
-                "reason_badge": "Підтримка витривалості та відновлення ЦНС (глютамін/ZMA)",
+                "reason_badge": "Вітамін D3 для імунітету та тонусу" if is_vit_d else "Підтримка витривалості та відновлення ЦНС (глютамін/ZMA)",
                 "alternatives": supp_alts
             })
 
@@ -977,18 +1118,24 @@ def generate_gym_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> D
         )
         if rec_item and not any(it["product"]["product_id"] == rec_item["product_id"] for it in slots["care_recovery"]):
             used_ids.add(rec_item["product_id"])
+            r_name_l = (rec_item.get("name") or "").lower()
+            is_vit_d = any(k in r_name_l for k in ("d-3", "d3", "вітамін d", "vitamin d"))
             slots["care_recovery"].append({
                 "product": rec_item,
                 "quantity_recommended": 1,
-                "timing_instruction": "Після тренування або перед сном для захисту м'язів від руйнування в умовах дефіциту калорій",
+                "timing_instruction": (
+                    "Приймати вранці під час сніданку (з їжею, що містить жири) для підтримки імунітету та тонусу"
+                    if is_vit_d
+                    else "Після тренування або перед сном для захисту м'язів від руйнування в умовах дефіциту калорій"
+                ),
                 "checked_by_default": True,
-                "reason_badge": "Антикатаболічний захист м'язів при дефіциті калорій",
+                "reason_badge": "Вітамін D3 для імунітету та тонусу" if is_vit_d else "Антикатаболічний захист м'язів при дефіциті калорій",
                 "alternatives": rec_alts
             })
 
     total_price = sum(it["product"]["price"] * it["quantity_recommended"] for s in slots.values() for it in s)
     if custom_budget:
-        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available)
+        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available, trimmable_subtypes=("anti_chafe",))
 
     goal_labels = {
         "mass": "Набір м'язової маси та сили (1-місячний курс)",
@@ -1038,9 +1185,15 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
         price_tier = "economy" if custom_budget < 4200 else ("standard" if custom_budget <= 6500 else "premium")
 
     available = [p for p in catalog if p.get("quantity", 0) > 0]
-    meat_keywords = ["індич", "ялович", "куряч", "джерки", "креветк", "по-флотськи"]
+    non_vegan_keywords = [
+        "індич", "ялович", "куряч", "курк", "джерки", "креветк", "по-флотськи",
+        "бануш", "крем-суп", "вершк", "сметан", "сир", "молоч", "пломбір"
+    ]
     if is_vegan:
-        available = [p for p in available if not (p.get("sub_type") == "jerky" or any(k in p.get("name", "").lower() for k in meat_keywords))]
+        available = [
+            p for p in available
+            if not (p.get("sub_type") == "jerky" or any(k in p.get("name", "").lower() for k in non_vegan_keywords))
+        ]
 
     slots = {"energy": [], "hydration": [], "gear": [], "care_recovery": []}
     used_ids = set()
@@ -1089,7 +1242,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
             })
 
         soup_kw = ["борщ", "суп"] if not is_cold else ["борщ", "суп", "грибами"]
-        soup, soup_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", exclude_ids=used_ids, priority_keywords=soup_kw)
+        soup, soup_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=soup_kw)
         if soup:
             used_ids.add(soup["product_id"])
             slots["energy"].append({
@@ -1097,11 +1250,23 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "quantity_recommended": 2,
                 "timing_instruction": "Зігріваючий суп/борщ на обідні привали під час переходів (2 порції)",
                 "checked_by_default": True,
-                "reason_badge": "Гарячий обід ЇDLO (2 супи)" if not is_vegan else "Вегетаріанський крем-суп ЇDLO (2 супи)",
+                "reason_badge": "Гарячий обід ЇDLO (2 супи)" if not is_vegan else "Вегетаріанський суп ЇDLO (2 супи)",
                 "alternatives": soup_alts
             })
+        elif is_vegan:
+            lunch_vegan, lunch_v_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_meal", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["кус-кус", "гречка"])
+            if lunch_vegan:
+                used_ids.add(lunch_vegan["product_id"])
+                slots["energy"].append({
+                    "product": lunch_vegan,
+                    "quantity_recommended": 2,
+                    "timing_instruction": "Поживний рослинний обід на привалах під час переходів (2 порції)",
+                    "checked_by_default": True,
+                    "reason_badge": "Веганський обід ЇDLO (2 порції)",
+                    "alternatives": lunch_v_alts
+                })
 
-        meal_kw = ["картопля", "макспро", "макарони", "гречка"] if not is_vegan else ["гречка", "кус-кус", "бануш"]
+        meal_kw = ["картопля", "макспро", "макарони", "гречка"] if not is_vegan else ["гречка", "кус-кус"]
         meal, meal_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_meal", exclude_ids=used_ids, priority_keywords=meal_kw)
         if meal:
             used_ids.add(meal["product_id"])
@@ -1157,7 +1322,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "alternatives": bfast2_alts
             })
 
-        soup1, soup1_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", exclude_ids=used_ids, priority_keywords=["борщ"] if not is_vegan else ["грибами"])
+        soup1, soup1_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["борщ"] if not is_vegan else ["грибами"])
         if soup1:
             used_ids.add(soup1["product_id"])
             slots["energy"].append({
@@ -1169,7 +1334,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "alternatives": soup1_alts
             })
 
-        soup2, soup2_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", exclude_ids=used_ids, priority_keywords=["суп", "грибами"])
+        soup2, soup2_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_soup", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["суп", "грибами"])
         if not soup2 and soup1:
             soup2, soup2_alts = soup1, soup1_alts
         if soup2:
@@ -1182,6 +1347,18 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "reason_badge": "Густий суп ЇDLO на обід (2 обіди)",
                 "alternatives": soup2_alts
             })
+        elif is_vegan and not soup1:
+            v_lunch, v_lunch_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_meal", strict_sub_type=True, exclude_ids=used_ids, priority_keywords=["кус-кус", "гречка"])
+            if v_lunch:
+                used_ids.add(v_lunch["product_id"])
+                slots["energy"].append({
+                    "product": v_lunch,
+                    "quantity_recommended": 2,
+                    "timing_instruction": "Поживний рослинний обід на перевалі та денному привалі (2 обіди)",
+                    "checked_by_default": True,
+                    "reason_badge": "Веганський обід ЇDLO (2 обіди)",
+                    "alternatives": v_lunch_alts
+                })
 
         meal1_kw = ["картопля", "макспро"] if not is_vegan else ["гречка"]
         meal1, meal1_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_meal", exclude_ids=used_ids, priority_keywords=meal1_kw)
@@ -1196,7 +1373,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "alternatives": meal1_alts
             })
 
-        meal2_kw = ["макарони", "гречка", "бануш", "кус-кус"] if not is_vegan else ["кус-кус", "бануш"]
+        meal2_kw = ["макарони", "гречка", "бануш", "кус-кус"] if not is_vegan else ["кус-кус", "гречка"]
         meal2, meal2_alts = pick_with_alts(available, "energy", price_tier, sub_type="gourmet_meal", exclude_ids=used_ids, priority_keywords=meal2_kw)
         if not meal2 and meal1:
             meal2, meal2_alts = meal1, meal1_alts
@@ -1227,15 +1404,20 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     # --- SLOT 2: HYDRATION (Electrolyte tablets, Carpathian tea, camp drip coffee) ---
     if duration == "1day":
-        drink_item, drink_alts = pick_with_alts(available, "hydration", price_tier, exclude_ids=used_ids)
+        drink_item, drink_alts = pick_with_alts(
+            available, "hydration", price_tier,
+            allowed_sub_types=["electrolyte_tablets", "isotonic"],
+            strict_sub_type=True,
+            exclude_ids=used_ids
+        )
         if drink_item:
             used_ids.add(drink_item["product_id"])
             slots["hydration"].append({
                 "product": drink_item,
                 "quantity_recommended": 1,
-                "timing_instruction": "Розчиняти у воді на переході для підтримки водно-сольового балансу",
+                "timing_instruction": "Розчиняти у флязі з водою на переході для підтримки водно-сольового балансу",
                 "checked_by_default": True,
-                "reason_badge": "Гідратація та мінералізація питної води",
+                "reason_badge": "Електроліти та мінералізація питної води",
                 "alternatives": drink_alts
             })
     elif duration == "weekend":
@@ -1300,42 +1482,58 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     # --- SLOT 3: GEAR (Trekking socks with proper sizing, soft flask, water bottle) ---
     if duration == "1day":
-        socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
-        if socks:
-            used_ids.add(socks["product_id"])
-            slots["gear"].append({
-                "product": socks,
-                "quantity_recommended": 1,
-                "timing_instruction": "Одягти на маршрут для захисту стопи від натертостей та вологи",
-                "checked_by_default": True,
-                "reason_badge": "Трекінгові шкарпетки Race Expert",
-                "alternatives": sock_alts,
-                "available_sizes": [
-                    {"size": "35-37", "product_id": 5597},
-                    {"size": "38-40", "product_id": 5598},
-                    {"size": "40-42", "product_id": 5599},
-                    {"size": "43-45", "product_id": 5600}
-                ]
-            })
+        if is_warm:
+            bottle, b_alts = pick_with_alts(available, "gear", price_tier, sub_type="water_bottle", strict_sub_type=True, exclude_ids=used_ids)
+            if not bottle:
+                bottle, b_alts = pick_with_alts(available, "gear", price_tier, sub_type="soft_flask", strict_sub_type=True, exclude_ids=used_ids)
+            if bottle:
+                used_ids.add(bottle["product_id"])
+                slots["gear"].append({
+                    "product": bottle,
+                    "quantity_recommended": 1,
+                    "timing_instruction": "Зручна ємність для води та розчинення електролітів на літньому маршруті",
+                    "checked_by_default": True,
+                    "reason_badge": "Гідратаційне спорядження для літнього походу",
+                    "alternatives": b_alts
+                })
+        else:
+            socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
+            if socks:
+                used_ids.add(socks["product_id"])
+                slots["gear"].append({
+                    "product": socks,
+                    "quantity_recommended": 1,
+                    "timing_instruction": "Одягти на маршрут для захисту стопи від натертостей та вологи",
+                    "checked_by_default": True,
+                    "reason_badge": "Трекінгові термошкарпетки Race Expert",
+                    "alternatives": sock_alts,
+                    "available_sizes": [
+                        {"size": "35-37", "product_id": 5597},
+                        {"size": "38-40", "product_id": 5598},
+                        {"size": "40-42", "product_id": 5599},
+                        {"size": "43-45", "product_id": 5600}
+                    ]
+                })
     elif duration == "weekend":
-        socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
-        if socks:
-            used_ids.add(socks["product_id"])
-            sock_qty = 2 if price_tier == "premium" else 1
-            slots["gear"].append({
-                "product": socks,
-                "quantity_recommended": sock_qty,
-                "timing_instruction": "Зональне ущільнення береже стопу. У поході 2-3 дні 2-га суха пара важлива для сну в наметі",
-                "checked_by_default": True,
-                "reason_badge": f"Термошкарпетки Race Expert ({sock_qty} пар)",
-                "alternatives": sock_alts,
-                "available_sizes": [
-                    {"size": "35-37", "product_id": 5597},
-                    {"size": "38-40", "product_id": 5598},
-                    {"size": "40-42", "product_id": 5599},
-                    {"size": "43-45", "product_id": 5600}
-                ]
-            })
+        if not is_warm:
+            socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
+            if socks:
+                used_ids.add(socks["product_id"])
+                sock_qty = 2 if price_tier == "premium" else 1
+                slots["gear"].append({
+                    "product": socks,
+                    "quantity_recommended": sock_qty,
+                    "timing_instruction": "Зональне ущільнення береже стопу. У поході 2-3 дні 2-га суха пара важлива для сну в наметі",
+                    "checked_by_default": True,
+                    "reason_badge": f"Термошкарпетки Race Expert ({sock_qty} пар)",
+                    "alternatives": sock_alts,
+                    "available_sizes": [
+                        {"size": "35-37", "product_id": 5597},
+                        {"size": "38-40", "product_id": 5598},
+                        {"size": "40-42", "product_id": 5599},
+                        {"size": "43-45", "product_id": 5600}
+                    ]
+                })
         bottle, b_alts = pick_with_alts(available, "gear", price_tier, sub_type="water_bottle" if price_tier in ["economy", "standard"] else "soft_flask", exclude_ids=used_ids)
         if not bottle:
             bottle, b_alts = pick_with_alts(available, "gear", price_tier, sub_type="water_bottle", exclude_ids=used_ids)
@@ -1350,23 +1548,24 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
                 "alternatives": b_alts
             })
     else:  # expedition
-        socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
-        if socks:
-            used_ids.add(socks["product_id"])
-            slots["gear"].append({
-                "product": socks,
-                "quantity_recommended": 2,
-                "timing_instruction": "Золоте правило гір: 1 ходова пара + 1 абсолютно суха пара в гермомішку виключно для спальника",
-                "checked_by_default": True,
-                "reason_badge": "2 пари термошкарпеток Race Expert (ходові + табір)",
-                "alternatives": sock_alts,
-                "available_sizes": [
-                    {"size": "35-37", "product_id": 5597},
-                    {"size": "38-40", "product_id": 5598},
-                    {"size": "40-42", "product_id": 5599},
-                    {"size": "43-45", "product_id": 5600}
-                ]
-            })
+        if not is_warm:
+            socks, sock_alts = pick_with_alts(available, "gear", price_tier, sub_type="trekking_socks", exclude_ids=used_ids)
+            if socks:
+                used_ids.add(socks["product_id"])
+                slots["gear"].append({
+                    "product": socks,
+                    "quantity_recommended": 2,
+                    "timing_instruction": "Золоте правило гір: 1 ходова пара + 1 абсолютно суха пара в гермомішку виключно для спальника",
+                    "checked_by_default": True,
+                    "reason_badge": "2 пари термошкарпеток Race Expert (ходові + табір)",
+                    "alternatives": sock_alts,
+                    "available_sizes": [
+                        {"size": "35-37", "product_id": 5597},
+                        {"size": "38-40", "product_id": 5598},
+                        {"size": "40-42", "product_id": 5599},
+                        {"size": "43-45", "product_id": 5600}
+                    ]
+                })
         flask, fl_alts = pick_with_alts(available, "gear", price_tier, sub_type="soft_flask", exclude_ids=used_ids)
         if not flask:
             flask, fl_alts = pick_with_alts(available, "gear", price_tier, sub_type="water_bottle", exclude_ids=used_ids)
@@ -1415,7 +1614,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
             slots["care_recovery"].append({
                 "product": mag,
                 "quantity_recommended": 1,
-                "timing_instruction": "Після фінішу для зняття напруги м'язів та профілактики судом",
+                "timing_instruction": "Після повернення з маршруту або ввечері в таборі для зняття напруги м'язів та профілактики судом",
                 "checked_by_default": True,
                 "reason_badge": "Швидкий рідкий магній від спазмів",
                 "alternatives": mag_alts
@@ -1563,7 +1762,7 @@ def generate_outdoor_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) 
 
     total_price = sum(it["product"]["price"] * it["quantity_recommended"] for s in slots.values() for it in s)
     if custom_budget:
-        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available)
+        total_price = optimize_box_for_budget(slots, custom_budget, total_price, available, trimmable_subtypes=("anti_chafe",))
 
     dur_labels = {"1day": "Одноденний похід (Day Hike)", "weekend": "Похід на вихідні (2-3 дні)", "expedition": "Автономна експедиція (4+ днів)"}
     tier_labels = {"economy": "Економ (до 3 000–6 000 грн)", "standard": "Оптимальний (до 4 000–6 500 грн)", "premium": "PRO / Максимум (від 6 500–8 000+ грн)"}

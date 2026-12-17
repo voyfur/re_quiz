@@ -11,6 +11,7 @@
 
 ## Knowledge
 
+- [Оновлення дизайну 2026 (desktop + mobile), деплой на Vercel та UI-архів для розробника](projects/quiz-2026-ui-redesign-and-vercel-deployment.md) — верстка під `product-overview-demo`, публічне демо `https://race-expert-quiz.vercel.app/` (`api/index.py`, `vercel.json`, `.vercelignore`) та пакет передачі `handoff/raceexpert-quiz-ui-2026-12-15.zip`.
 - [Інструкція для розробника: розгортання квіз-сервісу та інтеграція з OpenCart](projects/quiz-developer-deployment-and-opencart-integration-guide.md) — варіанти запуску на сервері (Nginx reverse proxy, Docker, systemd), вирішення питань Same-Origin/CORS та PHP-контролер пакетного додавання товарів у кошик OpenCart.
 - [Архітектура мультиспортивних повних тренувальних та стартових боксів (Т-набори, v4.0)](projects/quiz-multi-sport-complete-pack-architecture.md) — 5 видів спорту, 10 фізіологічних доменів, ліквідація андерф'юелінгу, 3-рівнева оптимізація під довільний бюджет покупця, 100% наявність на складі та запуск на бойовому VPS 185.25.119.96.
 - [Специфікація Custom Running Box Builder (v3.0)](projects/quiz-custom-running-box-spec-v3.md) — динамічний конфігуратор стартового боксу бігуна з 4 слотами, 478 очищеними SKU та перевіркою TDD.
@@ -70,6 +71,7 @@
 - [`raw/sources/2026-11-18-50-tests-per-category-request.md`](../raw/sources/2026-11-18-50-tests-per-category-request.md) — запуск 5 паралельних агентів для створення та виконання по 50 стрес-тестів на кожну категорію спорту (250 тестів сумарно).
 - [`raw/sources/2026-11-19-programmer-handoff-and-deployment-preparation.md`](../raw/sources/2026-11-19-programmer-handoff-and-deployment-preparation.md) — підготовка сервісу до передачі програмісту магазину через GitHub, варіанти розгортання та інтеграція з ендпоінтами OpenCart.
 - [`raw/sources/2026-11-20-unit-mock-and-real-browser-e2e-testing-and-github-push.md`](../raw/sources/2026-11-20-unit-mock-and-real-browser-e2e-testing-and-github-push.md) — вичерпне unit-, mock- та real-browser E2E тестування (465 тестів) та відправка репозиторію на GitHub (коміт `020618b`).
+- [`raw/sources/2026-12-15-ui-redesign-vercel-demo-and-handoff.md`](../raw/sources/2026-12-15-ui-redesign-vercel-demo-and-handoff.md) — вирівнювання дизайну 2026 (desktop + mobile) під `product-overview-demo`, деплой на Vercel (`race-expert-quiz.vercel.app`) та UI-архів для програміста (`handoff/raceexpert-quiz-ui-2026-12-15.zip`).
 
 ## Session recall
 

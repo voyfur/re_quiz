@@ -42,7 +42,7 @@ SCENARIOS = [
             "stomach_type": "normal",
             "caffeine_preference": "none",
             "body_concerns": [],
-            "gear_needed": [],
+            "gear_needed": ["belt"],
             "price_tier": "economy"
         },
         "deselect": {"sub_types": ["running_belt"]}
@@ -331,7 +331,7 @@ SCENARIOS = [
             "stomach_type": "vegan",
             "caffeine_preference": "none",
             "body_concerns": [],
-            "gear_needed": [],
+            "gear_needed": ["belt"],
             "custom_budget": 1200.0
         },
         "deselect": {"sub_types": ["running_belt"]}
@@ -747,7 +747,7 @@ SCENARIOS = [
             "gear_needed": ["belt", "socks"],
             "custom_budget": 3500.0
         },
-        "deselect": {"sub_types": ["joint_care"]}
+        "deselect": {"sub_types": ["anti_chafe"]}
     },
     {
         "id": 48,
@@ -817,10 +817,13 @@ def test_running_scenario(scenario, running_catalog):
     assert "budget_info" in box, "Box must contain 'budget_info'"
     slots = box["slots"]
 
-    # 2. No Empty Slots: all 4 slots must contain items
+    # 2. No Empty Slots: all 4 slots must contain items (unless gear_needed == [])
     for slot_name in ["energy", "hydration", "gear", "care_recovery"]:
         assert slot_name in slots, f"Missing slot '{slot_name}' in box"
-        assert len(slots[slot_name]) > 0, f"Slot '{slot_name}' is empty for {scenario['name']}"
+        if slot_name == "gear" and inputs.get("gear_needed") == []:
+            assert len(slots[slot_name]) == 0, f"Slot 'gear' must stay empty when gear_needed=[] for {scenario['name']}"
+        else:
+            assert len(slots[slot_name]) > 0, f"Slot '{slot_name}' is empty for {scenario['name']}"
 
     # Flatten all items in box
     all_items = []

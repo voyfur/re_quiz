@@ -59,7 +59,7 @@
     "slot": "energy",
     "sub_type": "protein_bar",
     "price_tier": "economy",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": false,
     "sport": "gym"
   },

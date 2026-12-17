@@ -346,7 +346,7 @@
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "premium",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": false,
     "distances": [
       "10k",
@@ -3721,7 +3721,7 @@
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "standard",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": false,
     "distances": [
       "10k",
@@ -6888,7 +6888,7 @@
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "standard",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": false,
     "distances": [
       "10k",
@@ -6909,7 +6909,7 @@
     "slot": "hydration",
     "sub_type": "isotonic",
     "price_tier": "standard",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": false,
     "distances": [
       "10k",
@@ -7182,7 +7182,7 @@
     "slot": "energy",
     "sub_type": "waffle",
     "price_tier": "standard",
-    "caffeine": false,
+    "caffeine": true,
     "stomach_gentle": true,
     "distances": [
       "10k",

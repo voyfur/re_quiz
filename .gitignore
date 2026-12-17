@@ -31,3 +31,6 @@ logs/
 # Antigravity / Agent internals
 .system_generated/
 .playwright-cli/
+.vercel/
+.vercel
+.env*

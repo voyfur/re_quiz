@@ -6,6 +6,34 @@ based on physiological rules, weather, distance, and user preferences.
 
 from typing import Dict, List, Any
 
+_CAFFEINE_NAME_MARKERS = (
+    "кофеїн", "кофеин", "caffeine", "кава", "coffee",
+    "матча", "matcha", "гуарана", "guarana", "еспресо", "espresso",
+)
+_NON_VEGAN_NAME_MARKERS = (
+    "колаген", "collagen", "kolagen", "желатин", "gelatin",
+    "whey", "сироватков", "сывороточ", "молочн", "milk",
+    "casein", "казеїн", "хондроїтин", "глюкозамін", "flexit",
+    "joint complex", "omega 3", "омега-3", "омега 3",
+    "sponser recovery", "sponser pro recovery", "gh powder",
+    "ялович", "індич", "куряч", "курк", "м'яс", "свинин",
+    "джерк", "бануш", "вершк", "сметан", "сир", "яйц", "мед ", "медов",
+)
+
+
+def _has_caffeine(p: dict) -> bool:
+    if p.get("caffeine", False):
+        return True
+    name_l = (p.get("name") or "").lower()
+    return any(m in name_l for m in _CAFFEINE_NAME_MARKERS)
+
+
+def _is_non_vegan(p: dict) -> bool:
+    if p.get("is_vegan") is False:
+        return True
+    name_l = (p.get("name") or "").lower()
+    return any(m in name_l for m in _NON_VEGAN_NAME_MARKERS)
+
 
 def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -> Dict[str, Any]:
     if not inputs or not isinstance(inputs, dict):
@@ -75,11 +103,11 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
 
     # Enforce strict zero caffeine rule if requested
     if caffeine_pref == "none":
-        available = [p for p in available if not p.get("caffeine", False)]
+        available = [p for p in available if not _has_caffeine(p)]
 
     # Enforce vegan filter if requested
     if stomach_type == "vegan":
-        available = [p for p in available if p.get("is_vegan", True)]
+        available = [p for p in available if p.get("slot") == "gear" or not _is_non_vegan(p)]
 
     slots: Dict[str, List[Dict[str, Any]]] = {
         "energy": [],
@@ -130,7 +158,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
         return score
 
     # Helper to find best item with alternative suggestions
-    def pick_item_with_alts(slot: str, sub_type: str = None, need_caffeine: bool = None, stomach_gentle: bool = None, exclude_ids: set = None, brand: str = None):
+    def pick_item_with_alts(slot: str, sub_type: str = None, need_caffeine: bool = None, stomach_gentle: bool = None, exclude_ids: set = None, brand: str = None, strict_sub_type: bool = False):
         candidates = [p for p in available if p.get("slot") == slot]
         if brand:
             brand_candidates = [p for p in candidates if p.get("brand") == brand]
@@ -141,8 +169,10 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             sub_matches = [p for p in candidates if p.get("sub_type") == sub_type]
             if sub_matches:
                 candidates = sub_matches
+            elif strict_sub_type:
+                return None, []
         if need_caffeine is not None:
-            caff_matches = [p for p in candidates if p.get("caffeine") == need_caffeine]
+            caff_matches = [p for p in candidates if _has_caffeine(p) == need_caffeine]
             if caff_matches:
                 candidates = caff_matches
         if stomach_gentle:
@@ -158,6 +188,8 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             # keep candidates to repeat the best SKU of the SAME brand and strictly avoid mixing gel brands!
 
         if not candidates:
+            if strict_sub_type and sub_type:
+                return None, []
             # Safe fallback if criteria too narrow
             candidates = [p for p in available if p.get("slot") == slot]
             if brand:
@@ -169,7 +201,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 if sub_cands:
                     candidates = sub_cands
             if need_caffeine is not None:
-                caff_matches = [p for p in candidates if p.get("caffeine") == need_caffeine]
+                caff_matches = [p for p in candidates if _has_caffeine(p) == need_caffeine]
                 if caff_matches:
                     candidates = caff_matches
 
@@ -407,14 +439,15 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
 
     # 3. SLOT: GEAR
     gear_candidates = set(gear_needed)
-    if not gear_candidates:
+    has_explicit_gear = "gear_needed" in inputs
+    if not gear_candidates and not has_explicit_gear:
         if price_tier == "premium" or distance in ["42k", "trail"]:
             gear_candidates.add("socks")
         else:
             gear_candidates.add("belt")
 
     if "belt" in gear_candidates:
-        belt, belt_alts = pick_item_with_alts("gear", sub_type="running_belt", exclude_ids=used_product_ids)
+        belt, belt_alts = pick_item_with_alts("gear", sub_type="running_belt", exclude_ids=used_product_ids, strict_sub_type=True)
         if belt:
             used_product_ids.add(belt["product_id"])
             slots["gear"].append({
@@ -426,19 +459,26 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 "alternatives": belt_alts
             })
     if "flask" in gear_candidates:
-        flask, flask_alts = pick_item_with_alts("gear", sub_type="soft_flask", exclude_ids=used_product_ids)
+        flask, flask_alts = pick_item_with_alts("gear", sub_type="soft_flask", exclude_ids=used_product_ids, strict_sub_type=True)
         if flask:
             used_product_ids.add(flask["product_id"])
+            flask_name_l = (flask.get("name") or "").lower()
+            is_soft_flask = "soft" in flask_name_l or "м'як" in flask_name_l
+            flask_timing = (
+                "М'яка бігова фляга для води чи ізотоніка на ходу"
+                if is_soft_flask
+                else "Зручна бігова пляшка для води чи ізотоніка на дистанції або після фінішу"
+            )
             slots["gear"].append({
                 "product": flask,
                 "quantity_recommended": 1,
-                "timing_instruction": "М'яка бігова фляга для води чи ізотоніка на ходу",
+                "timing_instruction": flask_timing,
                 "checked_by_default": True,
                 "reason_badge": "Гідратація на ходу",
                 "alternatives": flask_alts
             })
     if "socks" in gear_candidates:
-        socks, socks_alts = pick_item_with_alts("gear", sub_type="running_socks", exclude_ids=used_product_ids)
+        socks, socks_alts = pick_item_with_alts("gear", sub_type="running_socks", exclude_ids=used_product_ids, strict_sub_type=True)
         if socks:
             used_product_ids.add(socks["product_id"])
             slots["gear"].append({
@@ -468,7 +508,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             care_candidates.add("magnesium")
 
     if "chafing" in care_candidates:
-        cream, cream_alts = pick_item_with_alts("care_recovery", sub_type="anti_chafe", exclude_ids=used_product_ids)
+        cream, cream_alts = pick_item_with_alts("care_recovery", sub_type="anti_chafe", exclude_ids=used_product_ids, strict_sub_type=True)
         if cream:
             used_product_ids.add(cream["product_id"])
             slots["care_recovery"].append({
@@ -480,7 +520,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 "alternatives": cream_alts
             })
     if "cramps" in care_candidates or "magnesium" in care_candidates:
-        mg, mg_alts = pick_item_with_alts("care_recovery", sub_type="magnesium", exclude_ids=used_product_ids)
+        mg, mg_alts = pick_item_with_alts("care_recovery", sub_type="magnesium", exclude_ids=used_product_ids, strict_sub_type=True)
         if mg:
             used_product_ids.add(mg["product_id"])
             slots["care_recovery"].append({
@@ -492,7 +532,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 "alternatives": mg_alts
             })
     if "joints" in care_candidates:
-        joints, joints_alts = pick_item_with_alts("care_recovery", sub_type="joint_care", exclude_ids=used_product_ids)
+        joints, joints_alts = pick_item_with_alts("care_recovery", sub_type="joint_care", exclude_ids=used_product_ids, strict_sub_type=True)
         if joints:
             used_product_ids.add(joints["product_id"])
             slots["care_recovery"].append({
@@ -504,7 +544,7 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                 "alternatives": joints_alts
             })
     if "recovery_shake" in care_candidates or distance in ["42k", "trail"]:
-        recovery, rec_alts = pick_item_with_alts("care_recovery", sub_type="recovery_drink", exclude_ids=used_product_ids)
+        recovery, rec_alts = pick_item_with_alts("care_recovery", sub_type="recovery_drink", exclude_ids=used_product_ids, strict_sub_type=True)
         if recovery and not any(it["product"]["product_id"] == recovery["product_id"] for it in slots["care_recovery"]):
             used_product_ids.add(recovery["product_id"])
             slots["care_recovery"].append({
@@ -537,16 +577,18 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
             curr_price = it["product"]["price"]
             qty = it["quantity_recommended"]
             alts = it.get("alternatives", [])
-            curr_caff = it["product"].get("caffeine", False)
+            curr_caff = _has_caffeine(it["product"])
             curr_sub = it["product"].get("sub_type")
             cheaper_alts = [a for a in alts if a.get("price", 0) < curr_price and a.get("quantity", 0) > 0]
             if curr_sub:
                 cheaper_alts = [a for a in cheaper_alts if a.get("sub_type") == curr_sub]
             if caffeine_pref == "none":
-                cheaper_alts = [a for a in cheaper_alts if not a.get("caffeine", False)]
+                cheaper_alts = [a for a in cheaper_alts if not _has_caffeine(a)]
             elif slot_name == "energy" and curr_sub == "gel":
                 # Preserve caffeine property of the gel
-                cheaper_alts = [a for a in cheaper_alts if a.get("caffeine", False) == curr_caff]
+                cheaper_alts = [a for a in cheaper_alts if _has_caffeine(a) == curr_caff]
+            if stomach_type == "vegan" and slot_name != "gear":
+                cheaper_alts = [a for a in cheaper_alts if not _is_non_vegan(a)]
 
             if slot_name == "energy" and curr_sub == "gel" and primary_gel_brand:
                 cheaper_alts = [a for a in cheaper_alts if a.get("brand") == primary_gel_brand]
@@ -565,15 +607,17 @@ def generate_runner_box(inputs: Dict[str, Any], catalog: List[Dict[str, Any]]) -
                     break
                 curr_price = it["product"]["price"]
                 qty = it["quantity_recommended"]
-                curr_caff = it["product"].get("caffeine", False)
+                curr_caff = _has_caffeine(it["product"])
                 curr_sub = it["product"].get("sub_type")
                 candidates = [p for p in catalog if p.get("slot") == slot_name and p.get("price", 0) < curr_price and p.get("quantity", 0) > 0]
                 if curr_sub:
                     candidates = [p for p in candidates if p.get("sub_type") == curr_sub]
                 if caffeine_pref == "none":
-                    candidates = [p for p in candidates if not p.get("caffeine", False)]
+                    candidates = [p for p in candidates if not _has_caffeine(p)]
                 elif slot_name == "energy" and curr_sub == "gel":
-                    candidates = [p for p in candidates if p.get("caffeine", False) == curr_caff]
+                    candidates = [p for p in candidates if _has_caffeine(p) == curr_caff]
+                if stomach_type == "vegan" and slot_name != "gear":
+                    candidates = [p for p in candidates if not _is_non_vegan(p)]
 
                 if slot_name == "energy" and curr_sub == "gel" and primary_gel_brand:
                     candidates = [p for p in candidates if p.get("brand") == primary_gel_brand and p.get("sub_type") == "gel"]

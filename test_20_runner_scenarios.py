@@ -105,8 +105,10 @@ def run_stress_test():
         slots = box["slots"]
         errors = []
 
-        # Check 1: No empty slots
+        # Check 1: No empty slots (gear stays empty when gear_needed == [])
         for sname in ["energy", "hydration", "gear", "care_recovery"]:
+            if sname == "gear" and sc["inputs"].get("gear_needed") == []:
+                continue
             if len(slots.get(sname, [])) == 0:
                 errors.append(f"Empty slot: '{sname}'")
 

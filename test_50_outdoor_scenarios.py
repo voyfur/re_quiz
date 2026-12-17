@@ -430,16 +430,20 @@ def test_outdoor_scenario(scenario):
     gear_items = slots["gear"]
     gear_subtypes = [it["product"].get("sub_type") for it in gear_items]
 
-    # Trekking socks with available_sizes
-    assert "trekking_socks" in gear_subtypes, "Gear slot must include trekking socks"
-    sock_item = next(it for it in gear_items if it["product"].get("sub_type") == "trekking_socks")
-    expected_sock_qty = 2 if (duration == "expedition" or inputs.get("price_tier") == "premium") else 1
-    assert sock_item["quantity_recommended"] >= expected_sock_qty, (
-        f"Expected at least {expected_sock_qty} pairs of socks for {duration}, got {sock_item['quantity_recommended']}"
-    )
-    sizes = sock_item.get("available_sizes", [])
-    assert len(sizes) >= 3, f"Trekking socks must offer size selection, got {sizes}"
-    assert any(s["size"] == "40-42" for s in sizes), "Sizes must include standard 40-42"
+    # Trekking socks with available_sizes (skipped in warm weather)
+    weather = inputs.get("weather", "moderate")
+    if weather == "warm":
+        assert "trekking_socks" not in gear_subtypes, "Warm weather box should skip thermal trekking socks"
+    else:
+        assert "trekking_socks" in gear_subtypes, "Gear slot must include trekking socks"
+        sock_item = next(it for it in gear_items if it["product"].get("sub_type") == "trekking_socks")
+        expected_sock_qty = 2 if (duration == "expedition" or inputs.get("price_tier") == "premium") else 1
+        assert sock_item["quantity_recommended"] >= expected_sock_qty, (
+            f"Expected at least {expected_sock_qty} pairs of socks for {duration}, got {sock_item['quantity_recommended']}"
+        )
+        sizes = sock_item.get("available_sizes", [])
+        assert len(sizes) >= 3, f"Trekking socks must offer size selection, got {sizes}"
+        assert any(s["size"] == "40-42" for s in sizes), "Sizes must include standard 40-42"
 
     # Soft flask or water bottle
     assert any(st in ["soft_flask", "water_bottle"] for st in gear_subtypes), (
