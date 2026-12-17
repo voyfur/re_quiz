@@ -447,6 +447,10 @@ def test_ui_and_luna_consistency():
     assert "beta_alanine" in js_text
     assert "item-brand-label" in js_text and "item-unit-price" in js_text
     assert "querySelector('.text-\\\\[11px\\\\]')" not in js_text
+    assert 'src="runner_box.js"' in html_text and 'src="/runner_box.js"' not in html_text
+    assert "const API_BASE = window.location.pathname.startsWith('/quiz') ? '/quiz' : '';" in js_text
+    assert "${API_BASE}/api/generate-sport-box" in js_text
+    assert "${API_BASE}/api/luna-consult-box" in js_text
 
     assert "без згадок про погоду для тренажерного залу" in LUNA_SYSTEM_PROMPT
 

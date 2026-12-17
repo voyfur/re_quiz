@@ -2,9 +2,10 @@
 
 Інтелектуальний сервіс генерації персональних стартових та тренувальних боксів (Т-наборів) для інтернет-магазину [Race Expert](https://raceexpert.com.ua).
 
-Сервіс покриває 5 ключових дисциплін: **Біг, Велоспорт, Триатлон, Зал / Фітнес, Походи / ЇDLO**.
+Сервіс покриває **6 ключових дисциплін**: **Біг, Велоспорт, Триатлон, Зал / Фітнес, Походи / ЇDLO, Сон та відновлення**.
 
-> 📖 **Повний посібник для розробника зі всіма ендпоінтами та налаштуваннями:** [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md)
+* **Живий демо-стенд (Vercel):** https://race-expert-quiz.vercel.app
+* **Повний посібник розробника (усі ендпоінти та налаштування):** [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md)
 
 ---
 
@@ -35,16 +36,18 @@
 
 ```text
 ├── server.py                   # Легковаговий виробничий HTTP-сервер (Python 3.10+)
+├── api/index.py                # Python Serverless обгортка для деплою на Vercel
 ├── runner_box_engine.py        # Алгоритмічний рушій підбору бігових боксів
-├── multi_sport_engine.py       # Алгоритмічний рушій для велоспорту, триатлону, залу та походів
+├── multi_sport_engine.py       # Алгоритмічний рушій для велоспорту, триатлону, залу, походів та сну
 ├── stock_checker.py            # Модуль перевірки залишків товарів у MySQL OpenCart
-├── luna_box_consultant.py      # ШІ-консультант Луна (GPT-аналіз боксу під завдання атлета)
+├── luna_box_consultant.py      # ШІ-консультант Луна (GPT + детермінований локальний фолбек)
 │
-├── running_catalog.json        # Очищений каталог товарів для бігу
-├── cycling_catalog.json        # Каталог товарів для велоспорту
-├── triathlon_catalog.json      # Каталог товарів для триатлону
-├── gym_catalog.json            # Каталог товарів для фітнесу та залу
-├── outdoor_catalog.json        # Каталог сублімованого харчування та походів (ЇDLO)
+├── running_catalog.json        # Очищений каталог товарів для бігу (456 товарів)
+├── cycling_catalog.json        # Каталог товарів для велоспорту (38 товарів)
+├── triathlon_catalog.json      # Каталог товарів для триатлону (34 товари)
+├── gym_catalog.json            # Каталог товарів для фітнесу та залу (43 товари)
+├── outdoor_catalog.json        # Каталог сублімованого харчування та походів ЇDLO (32 товари)
+├── sleep_catalog.json          # Каталог добавок для сну та відновлення (27 товарів, 0 мг кофеїну)
 │
 ├── public/                     # Клієнтський інтерфейс
 │   ├── runner_box.html         # Адаптивний UI (Tailwind CSS CDN, мобільна оптимізація)
@@ -134,6 +137,10 @@
 
 ```nginx
 # Race Expert Quiz & Box Builder
+location = /quiz {
+    return 301 /quiz/;
+}
+
 location /quiz/ {
     proxy_pass http://127.0.0.1:8000/;
     proxy_http_version 1.1;
@@ -211,14 +218,14 @@ sudo nginx -t && sudo systemctl reload nginx
 curl -f http://127.0.0.1:8000/api/health
 ```
 
-### 2. Генерація боксу за видом спорту
+### 2. Генерація боксу за видом спорту (`running`, `cycling`, `triathlon`, `gym`, `outdoor`, `sleep`)
 ```bash
 curl -X POST http://127.0.0.1:8000/api/generate-sport-box \
   -H "Content-Type: application/json" \
   -d '{
     "sport": "running",
-    "distance": "marathon",
-    "pace_target": "sub330",
+    "distance": "42k",
+    "pace_target": "record",
     "weather": "hot",
     "stomach_type": "normal",
     "caffeine_preference": "boost",
@@ -234,8 +241,8 @@ curl -X POST http://127.0.0.1:8000/api/luna-consult-box \
   -H "Content-Type: application/json" \
   -d '{
     "locale": "uk",
-    "user_inputs": {"sport": "cycling", "distance": "century"},
-    "generated_box": {"sport_name": "Велоспорт", "total_base_price": 1450}
+    "user_inputs": {"sport": "cycling", "distance_format": "long", "weather": "moderate"},
+    "generated_box": {"sport": "cycling", "total_base_price": 3485}
   }'
 ```
 
@@ -256,12 +263,11 @@ curl -X POST https://raceexpert.com.ua/index.php?route=checkout/quiz_cart/add_bu
 ## 🧪 Автоматизоване тестування
 
 Репозиторій покритий повним набором автоматичних тестів (`pytest`):
-- 250 стрес-сценаріїв для всіх 5 видів спорту (по 50 на кожну дисципліну);
-- 20 комплексних персон бігунів;
-- тести цілісності каталогів та перевірки наявності;
+- аудит матриці та здорового глузду для всіх **6 видів спорту** (`tests/test_box_sanity_audit.py`), плюс по 50 сценаріїв для кожної з базових дисциплін та 20 персон бігунів;
+- тести цілісності каталогів (`630` позицій сумарно), конкурентного навантаження та Headless Chrome UI E2E;
 - тести Docker-середовища, змінних оточення та контролера OpenCart.
 
-Запуск усіх тестів:
+Запуск основного локального набору тестів (без Docker та live OpenAI):
 ```bash
-pytest -v
+pytest -v --ignore=tests/test_e2e_docker_container.py --ignore=tests/test_php_opencart_execution.py --ignore=tests/test_e2e_live_server_customer_journey.py --ignore=tests/test_live_services_e2e.py
 ```

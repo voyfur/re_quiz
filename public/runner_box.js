@@ -8,6 +8,8 @@
 (function () {
   'use strict';
 
+  const API_BASE = window.location.pathname.startsWith('/quiz') ? '/quiz' : '';
+
   // Sport Metadata & Configurations
   const SPORT_SLOT_META = {
     running: [
@@ -1368,7 +1370,7 @@
       : { sport: sport, ...state.sportAnswers[sport] };
 
     try {
-      const res = await fetch('/api/generate-sport-box', {
+      const res = await fetch(`${API_BASE}/api/generate-sport-box`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -1637,7 +1639,7 @@
     if (contentEl) contentEl.classList.add('hidden');
 
     try {
-      const res = await fetch('/api/luna-consult-box', {
+      const res = await fetch(`${API_BASE}/api/luna-consult-box`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

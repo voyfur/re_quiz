@@ -2,6 +2,8 @@
 
 Цей документ містить повну технічну інструкцію для програміста інтернет-магазину [Race Expert](https://raceexpert.com.ua) щодо розгортання сервісу підбору боксів, налаштування Nginx reverse proxy, конфігурації оточення та підключення пакетного додавання товарів у кошик OpenCart.
 
+> 🌐 **Живий демо-стенд (Vercel Serverless):** https://race-expert-quiz.vercel.app (у продакшені на сервері магазину рекомендовано розмістити за Nginx під `https://raceexpert.com.ua/quiz/`).
+
 ---
 
 ## 📌 Зміст
@@ -21,7 +23,7 @@
 Квіз-конструктор є автономним додатком на базі **Python 3.12** без важких сторонніх рантайм-бібліотек (використовує стандартний високопродуктивний багатопотоковий `ThreadingHTTPServer`).
 
 ### Ключові принципи:
-* **Миттєвий розрахунок (< 5 мс):** Алгоритми підбору працюють із попередньо валідованими локальними JSON-каталогами 5 дисциплін (*Біг, Велоспорт, Триатлон, Зал / Фітнес, Походи / ЇDLO*). Сервіс не робить «важких» блокуючих SQL-запитів до бази OpenCart під час кліків покупця у браузері.
+* **Миттєвий розрахунок (< 5 мс):** Алгоритми підбору працюють із попередньо валідованими локальними JSON-каталогами **6 дисциплін** (*Біг, Велоспорт, Триатлон, Зал / Фітнес, Походи / ЇDLO, Сон та відновлення* — разом `630` товарів). Сервіс не робить «важких» блокуючих SQL-запитів до бази OpenCart під час кліків покупця у браузері.
 * **Single Gel Brand Rule:** Для бігунів алгоритм фіксує єдиний базовий бренд гелів на всю дистанцію (SiS, Nutrend, Maurten, Precision Fuel або PowerBar), унеможливлюючи шлунковий дискомфорт через різноосмолярні вуглеводи.
 * **Same-Origin & Cookies:** Сервіс призначений для проксіювання через Nginx на підпапку основного сайту `https://raceexpert.com.ua/quiz/`. Це гарантує спільні сесійні cookies `OCSESSID` і виключає блокування кошика браузерами (Safari ITP / Chrome Privacy Sandbox).
 
@@ -101,6 +103,10 @@
 # ------------------------------------------------------------------------------
 # Race Expert Quiz & Starter Box Builder
 # ------------------------------------------------------------------------------
+location = /quiz {
+    return 301 /quiz/;
+}
+
 location /quiz/ {
     proxy_pass http://127.0.0.1:8000/;
     proxy_http_version 1.1;
@@ -188,13 +194,10 @@ sudo nginx -t && sudo systemctl reload nginx
   ```json
   {
     "status": "ok",
-    "timestamp": "2026-11-20T11:22:00",
-    "running_catalog_count": 478,
-    "engines": {
-      "multi_sport_engine": true,
-      "runner_box_engine": true,
-      "luna_box_consultant": true
-    }
+    "app": "Race Expert Quiz",
+    "running_catalog_count": 456,
+    "ai_enabled": true,
+    "timestamp": "2026-12-17T16:42:15+02:00"
   }
   ```
 
@@ -203,15 +206,15 @@ sudo nginx -t && sudo systemctl reload nginx
 ### 2. Генерація боксу під дисципліну та параметри атлета
 * **URL:** `POST http://127.0.0.1:8000/api/generate-sport-box`
 * **Headers:** `Content-Type: application/json`
-* **Підтримувані види спорту (`sport`):** `running`, `cycling`, `triathlon`, `gym`, `outdoor`.
+* **Підтримувані види спорту (`sport`):** `running`, `cycling`, `triathlon`, `gym`, `outdoor`, `sleep`.
 * **Приклад curl (Марафон з кофеїном та захистом від судом):**
   ```bash
   curl -X POST http://127.0.0.1:8000/api/generate-sport-box \
     -H "Content-Type: application/json" \
     -d '{
       "sport": "running",
-      "distance": "marathon",
-      "pace_target": "sub330",
+      "distance": "42k",
+      "pace_target": "record",
       "weather": "hot",
       "stomach_type": "normal",
       "caffeine_preference": "boost",
@@ -220,16 +223,27 @@ sudo nginx -t && sudo systemctl reload nginx
       "price_tier": "standard"
     }' | jq .
   ```
-* **Приклад curl (Велоспорт 100 км із точним кастомним бюджетом):**
+* **Приклад curl (Велоспорт — середня дистанція із точним кастомним бюджетом):**
   ```bash
   curl -X POST http://127.0.0.1:8000/api/generate-sport-box \
     -H "Content-Type: application/json" \
     -d '{
       "sport": "cycling",
-      "distance": "100k",
+      "distance_format": "medium",
       "custom_budget": 1850,
       "weather": "moderate",
-      "gear_needed": ["bottle"]
+      "saddle_comfort": true
+    }' | jq .
+  ```
+* **Приклад curl (Сон та відновлення — м'язове відновлення, 0 мг кофеїну):**
+  ```bash
+  curl -X POST http://127.0.0.1:8000/api/generate-sport-box \
+    -H "Content-Type: application/json" \
+    -d '{
+      "sport": "sleep",
+      "focus": "muscle_recovery",
+      "dietary": "standard",
+      "price_tier": "standard"
     }' | jq .
   ```
 
@@ -338,18 +352,19 @@ cp .env.example .env
 
 ## 7. Каталоги товарів та оновлення залишків
 
-Усі товари згруповані у валідованих JSON-каталогах:
-* `running_catalog.json` — товари для бігунів (гелі, електроліти, солі, шкарпетки, пояси);
-* `cycling_catalog.json` — харчування та спорядження для велосипедистів (фляги, ізотоніки, батончики);
-* `triathlon_catalog.json` — триатлон (гідрокостюми, шапочки, швидкі вуглеводи);
-* `gym_catalog.json` — протеїни, креатин, BCAA, шейкери;
-* `outdoor_catalog.json` — сублімоване повноцінне харчування ЇDLO для походів та кемпінгу.
+Усі товари згруповані у валідованих JSON-каталогах (`630` позицій сумарно):
+* `running_catalog.json` (`456` товарів) — товари для бігунів (гелі, електроліти, солі, шкарпетки, пояси, фляги);
+* `cycling_catalog.json` (`38` товарів) — харчування та спорядження для велосипедистів (фляги, ізотоніки, батончики, крем Chamois);
+* `triathlon_catalog.json` (`34` товари) — триатлон та запливи Open Water (гідрогелі, антихлор TRISWIM, стартові пояси, фляги);
+* `gym_catalog.json` (`43` товари) — протеїни, креатин, BCAA, бета-аланін, шейкери, вітаміни;
+* `outdoor_catalog.json` (`32` товари) — сублімоване повноцінне харчування ЇDLO, термошкарпетки та фляги для походів;
+* `sleep_catalog.json` (`27` товарів) — магній гліцинат/треонат, ZMA, ашваганда KSM-66, карпатський чай без кофеїну, D3/K2+D3, омега-3 (0 мг кофеїну).
 
 ### Регламентне оновлення цін та залишків:
-За замовчуванням сервіс підбирає товари миттєво з каталогів. Для періодичної синхронізації змін цін та наявності з бази OpenCart можна налаштувати простий нічний Cron:
+За замовчуванням сервіс підбирає товари миттєво з каталогів. Для оновлення основного каталогу бігунів використовуйте скрипт `scripts/build_running_catalog.py` (перезбирає `running_catalog.json`), а для перевірки залишків у реальному часі в `oc_product` OpenCart — ендпоінт `POST /api/check-stock` (налаштовується через змінні `MYSQL_*` у `.env`):
 ```bash
-# Синхронізація каталогів щоночі о 03:00
-0 3 * * * cd /var/www/raceexpert-quiz && python3 scripts/sync_catalog_from_opencart.py >> logs/sync.log 2>&1
+# Оновлення каталогу бігу щоночі о 03:00 (решта 5 каталогів — куровані JSON-набори)
+0 3 * * * cd /var/www/raceexpert-quiz && python3 scripts/build_running_catalog.py >> logs/sync.log 2>&1
 ```
 
 ---
@@ -367,7 +382,7 @@ cp .env.example .env
 2. **Крок 2: Перевірка проксіювання через домен магазину**
    Відкрийте в браузері: `https://raceexpert.com.ua/quiz/`
    * Має відкритися фірмова світла сторінка конструктора стартового боксу Race Expert.
-   * Усі 5 вкладок видів спорту мають перемикатися без затримок.
+   * Усі **6 вкладок видів спорту** (*Біг, Велоспорт, Триатлон, Зал / Фітнес, Походи / ЇDLO, Сон та відновлення*) мають перемикатися без затримок.
 
 3. **Крок 3: Тест кнопки «Купити бокс»**
    * Оберіть спорт (наприклад, Біг -> 21 км).
@@ -379,6 +394,7 @@ cp .env.example .env
 
 4. **Крок 4: Запуск регресійних тестів**
    ```bash
-   pytest -v
-   # Усі 690 тестів мають пройти з результатом 100% PASS (включаючи 225 E2E-сценаріїв та Chrome Headless)
+   pytest -v --ignore=tests/test_e2e_docker_container.py --ignore=tests/test_php_opencart_execution.py --ignore=tests/test_e2e_live_server_customer_journey.py --ignore=tests/test_live_services_e2e.py
+   # 579+ тестів мають пройти з результатом 100% PASS (включаючи аудит здорового глузду 6 спортів та Chrome Headless)
    ```
+   *(Для перевірки живого OpenCart MySQL та OpenAI GPT запускайте `pytest -v tests/test_live_services_e2e.py` на сервері з активними змінними в `.env`, а для повної перевірки PHP-контролера — тести в Docker).*
