@@ -451,6 +451,8 @@ def test_ui_and_luna_consistency():
     assert "const API_BASE = window.location.pathname.startsWith('/quiz') ? '/quiz' : '';" in js_text
     assert "${API_BASE}/api/generate-sport-box" in js_text
     assert "${API_BASE}/api/luna-consult-box" in js_text
+    assert "Порада спортивного ШІ-нутриціолога" in html_text and "Луни" not in html_text
+    assert "resultEl.getBoundingClientRect()" in js_text
 
     assert "без згадок про погоду для тренажерного залу" in LUNA_SYSTEM_PROMPT
 

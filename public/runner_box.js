@@ -1628,7 +1628,13 @@
     attachResultInteractions();
 
     fetchLunaConsultation(userInputs, box);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const resultEl = el('result-container');
+    if (resultEl) {
+      requestAnimationFrame(() => {
+        const y = resultEl.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      });
+    }
   }
 
   // Call Luna AI Consultant
