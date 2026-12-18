@@ -71,16 +71,32 @@ async function runBrowserE2E(serverUrl) {
     console.log(`[Browser E2E] Page title: "${title}"`);
     if (!title.includes('Race Expert')) throw new Error('Page title missing Race Expert');
 
-    // 2B. Test 6th Sport Tab ("Сон та відновлення") — no weather, no socks/gear
+    // 2B. Check updated breadcrumbs (Головна > Набори > Квіз)
+    const crumbText = await page.$eval('nav[aria-label="Навігаційний ланцюжок"]', el => el.textContent.replace(/\s+/g, ' ').trim());
+    if (!crumbText.includes('Головна') || !crumbText.includes('Набори') || !crumbText.includes('Квіз')) {
+      throw new Error(`Unexpected breadcrumbs: "${crumbText}"`);
+    }
+
+    // 2C. Test 6th Sport Tab ("Сон та відновлення") — 3-step auto-advance, no weather, no socks/gear
     console.log('[Browser E2E] Switching to Sleep & Recovery...');
     const sleepTab = await page.$('button[data-sport="sleep"]');
     if (!sleepTab) throw new Error('Sleep sport tab not found');
     await sleepTab.click();
-    await page.waitForSelector('#other-sport-submit', { visible: true, timeout: 5000 });
+    await page.waitForSelector('#other-sports-container [data-field="focus"]', { visible: true, timeout: 5000 });
+    const sleepCounter1 = await page.$eval('#stepper-counter', el => el.textContent.trim());
+    if (sleepCounter1 !== 'Крок 1 з 3') throw new Error(`Expected "Крок 1 з 3" for sleep, got "${sleepCounter1}"`);
     const sleepFormText = await page.$eval('#other-sports-container', el => el.textContent);
     if (sleepFormText.includes('Погода') || sleepFormText.includes('Шкарпетки')) {
       throw new Error('Sleep form should never show weather or socks');
     }
+    await page.click('#other-sports-container [data-field="focus"][data-val="deep_sleep"]');
+    await page.waitForSelector('#other-sports-container [data-field="dietary"]', { visible: true, timeout: 5000 });
+    const sleepCounter2 = await page.$eval('#stepper-counter', el => el.textContent.trim());
+    if (sleepCounter2 !== 'Крок 2 з 3') throw new Error(`Expected "Крок 2 з 3" for sleep, got "${sleepCounter2}"`);
+    await page.click('#other-sports-container [data-field="dietary"][data-val="standard"]');
+    await page.waitForSelector('#other-sport-submit', { visible: true, timeout: 5000 });
+    const sleepCounter3 = await page.$eval('#stepper-counter', el => el.textContent.trim());
+    if (sleepCounter3 !== 'Крок 3 з 3') throw new Error(`Expected "Крок 3 з 3" for sleep, got "${sleepCounter3}"`);
     await page.click('#other-sport-submit');
     await page.waitForFunction(() => {
       const el = document.getElementById('result-container');
@@ -93,15 +109,43 @@ async function runBrowserE2E(serverUrl) {
       throw new Error(`Unexpected sleep timeline heading: ${sleepTimelineHeading}`);
     }
 
-    // 3. Test Sport Switching (Click Cycling)
+    // 2D. Test Triathlon (4 steps + dynamic price pills on step 4)
+    console.log('[Browser E2E] Switching to Triathlon...');
+    await page.click('button[data-sport="triathlon"]');
+    await page.waitForSelector('#other-sports-container [data-field="format"][data-val="full"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="format"][data-val="full"]');
+    await page.waitForSelector('#other-sports-container [data-field="wetsuit_care"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="wetsuit_care"][data-val="true"]');
+    await page.waitForSelector('#other-sports-container [data-field="caffeine_preference"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="caffeine_preference"][data-val="boost"]');
+    await page.waitForSelector('#triathlon-price-badge-economy', { visible: true, timeout: 5000 });
+    const triEcoPrice = await page.$eval('#triathlon-price-badge-economy', el => el.textContent.trim());
+    if (triEcoPrice !== 'до 3 500 ₴') throw new Error(`Expected dynamic Full Ironman price "до 3 500 ₴", got "${triEcoPrice}"`);
+    console.log('[Browser E2E] Triathlon 4-step auto-advance & dynamic pricing verified.');
+
+    // 3. Test Sport Switching (Click Cycling — 5 steps + Back button)
     console.log('[Browser E2E] Switching to Cycling...');
     const cyclingTab = await page.$('button[data-sport="cycling"]');
     if (!cyclingTab) throw new Error('Cycling sport tab not found');
     await cyclingTab.click();
-
-    // Wait for other-sport-submit button to appear in other-sports-container
+    await page.waitForSelector('#other-sports-container [data-field="distance_format"]', { visible: true, timeout: 5000 });
+    const cycCounter1 = await page.$eval('#stepper-counter', el => el.textContent.trim());
+    if (cycCounter1 !== 'Крок 1 з 5') throw new Error(`Expected "Крок 1 з 5" for cycling, got "${cycCounter1}"`);
+    await page.click('#other-sports-container [data-field="distance_format"][data-val="medium"]');
+    await page.waitForSelector('#other-sports-container [data-field="weather"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="weather"][data-val="moderate"]');
+    await page.waitForSelector('#other-sports-container [data-field="saddle_comfort"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="saddle_comfort"][data-val="true"]');
+    await page.waitForSelector('#other-sports-container [data-field="caffeine_preference"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="caffeine_preference"][data-val="boost"]');
     await page.waitForSelector('#other-sport-submit', { visible: true, timeout: 5000 });
-    console.log('[Browser E2E] Cycling configurator rendered successfully.');
+    // Verify Back button works on non-running sports too
+    await page.$eval('#quiz-back-btn', el => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
+    await page.click('#quiz-back-btn');
+    await page.waitForSelector('#other-sports-container [data-field="caffeine_preference"]', { visible: true, timeout: 5000 });
+    await page.click('#other-sports-container [data-field="caffeine_preference"][data-val="boost"]');
+    await page.waitForSelector('#other-sport-submit', { visible: true, timeout: 5000 });
+    console.log('[Browser E2E] Cycling 5-step stepper & Back button verified successfully.');
 
     // 4. Generate Cycling Box
     console.log('[Browser E2E] Clicking "#other-sport-submit"...');

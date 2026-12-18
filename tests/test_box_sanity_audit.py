@@ -436,9 +436,10 @@ def test_ui_and_luna_consistency():
     html_text = (ROOT / "public" / "runner_box.html").read_text(encoding="utf-8")
     assert "'trail':" in js_text or '"trail":' in js_text
     assert "туристок-боксу" not in js_text
-    assert 'data-field="caffeine_preference"' in js_text
-    assert 'data-field="dietary"' in js_text
-    assert 'data-field="weather"' in js_text
+    assert 'data-field="${stepCfg.field}"' in js_text
+    assert "field: 'caffeine_preference'" in js_text
+    assert "field: 'dietary'" in js_text
+    assert "field: 'weather'" in js_text
     assert "syncRunningDistanceUI" in js_text
     assert "within_budget" in js_text
     assert "Замінити варіант" in js_text

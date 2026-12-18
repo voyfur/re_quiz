@@ -314,9 +314,298 @@
     });
   }
 
+  const OTHER_SPORT_STEPS = {
+    cycling: [
+      {
+        badgeIcon: '🚴',
+        badgeLabel: 'Дистанція',
+        title: 'Який формат велозаїзду ви плануєте?',
+        subtitle: 'Двигун розрахує необхідні вуглеводи на годину, ізотоніки у флягу та крем від натертостей сідлом.',
+        field: 'distance_format',
+        cols: 3,
+        options: [
+          { val: 'short', title: 'Короткий (до 50 км)', desc: '1.5–2 години в сідлі' },
+          { val: 'medium', title: 'Середній (60–100 км)', desc: 'Груповий виїзд або гравел' },
+          { val: 'long', title: 'Гран Фондо (100+ км)', desc: 'Бревет / довга витривалість' }
+        ]
+      },
+      {
+        badgeIcon: '🌡️',
+        badgeLabel: 'Умови',
+        title: 'Яка очікується погода під час заїзду?',
+        subtitle: 'У спеку втрата електролітів різко зростає — алгоритм посилить захист від судом.',
+        field: 'weather',
+        cols: 2,
+        options: [
+          { val: 'moderate', title: '🌤️ Помірна / комфортна', desc: '15–22°C', pill: 'Ідеально', pillCls: 'bg-[#008239] text-[#fbfcff]' },
+          { val: 'hot', title: '☀️ Спека (+24°C і вище)', desc: 'Потрібні додаткові солі', pill: 'Судоми!', pillCls: 'bg-[#d82929] text-[#fbfcff]' }
+        ]
+      },
+      {
+        badgeIcon: '🛡️',
+        badgeLabel: 'Комфорт',
+        title: "Захист від натирання сідлом (Chamois Butt'r)",
+        subtitle: 'Крем на памперс запобігає натиранню шкіри під час тривалого педалювання.',
+        field: 'saddle_comfort',
+        cols: 2,
+        options: [
+          { val: true, title: '🛡️ Так, додати крем Chamois', desc: 'На памперс перед виїздом' },
+          { val: false, title: '❌ Не потрібно', desc: 'Є свій перевірений крем' }
+        ]
+      },
+      {
+        badgeIcon: '⚡',
+        badgeLabel: 'Кофеїн',
+        title: 'Чи потрібен кофеїновий буст у наборі?',
+        subtitle: 'Кофеїн допомагає тримати концентрацію та потужність на підйомах і фініші.',
+        field: 'caffeine_preference',
+        cols: 2,
+        options: [
+          { val: 'boost', title: '⚡ Додати кофеїн на підйоми', desc: 'Концентрація та потужність на фініші' },
+          { val: 'none', title: '🚫 Суворо без кофеїну', desc: '0 мг кофеїну у всьому боксі', pill: '0 мг', pillCls: 'bg-[#008239] text-[#fbfcff]' }
+        ]
+      },
+      {
+        type: 'budget',
+        badgeIcon: '🎯',
+        badgeLabel: 'Фінал',
+        title: 'Оберіть ціновий сегмент або власний бюджет',
+        subtitle: 'Ми підберемо бренди під ваш бюджет із гарантією наявності на складі в Україні.',
+        getPrices: () => ({ economy: 'до 2 300 ₴', standard: 'до 3 000 ₴', premium: 'від 3 500+ ₴' }),
+        tiers: [
+          { val: 'economy', title: '🟢 Економ', desc: 'Базовий надійний набір' },
+          { val: 'standard', title: '🔵 Оптимальний', desc: 'SiS, Sponser, Chamois' },
+          { val: 'premium', title: '🟣 PRO / Еліта', desc: 'Maurten, Beta Fuel' }
+        ],
+        budgetHint: 'Введіть вашу бажану суму (наприклад: 2 500 грн) — алгоритм точно вкладеться у цей ліміт.',
+        budgetPlaceholder: 'Напр. 2500',
+        submitText: 'Зібрати мій Велобокс ➔'
+      }
+    ],
+    triathlon: [
+      {
+        badgeIcon: '🏊🚴🏃',
+        badgeLabel: 'Формат гонки',
+        title: 'Який формат змагань ви плануєте?',
+        subtitle: 'Підбір харчування в транзитні зони T1/T2, захист від судом у воді та догляд TRISWIM від хлору.',
+        field: 'format',
+        cols: 2,
+        options: [
+          { val: 'sprint', title: 'Спринт / Олімпійка', desc: 'Коротка швидкісна дистанція (1–2.5 год)' },
+          { val: 'half', title: 'Half-Ironman 70.3', desc: '1.9 км плавання + 90 км вело + 21.1 км біг' },
+          { val: 'full', title: 'Full Ironman 140.6', desc: '3.8 км плавання + 180 км вело + 42.2 км біг' },
+          { val: 'swim', title: 'Заплив Open Water', desc: 'Відкрита вода без вело та бігового етапу' }
+        ]
+      },
+      {
+        badgeIcon: '🏊',
+        badgeLabel: 'Захист у воді',
+        title: 'Захист від хлору та натертостей гідрокостюма',
+        subtitle: 'TRISWIM нейтралізує хлор і сіль після плавання та захищає шкіру.',
+        field: 'wetsuit_care',
+        cols: 2,
+        options: [
+          { val: true, title: '🏊 Додати TRISWIM', desc: 'Нейтралізація хлору і солі' },
+          { val: false, title: '❌ Не потрібно', desc: 'Тільки харчування' }
+        ]
+      },
+      {
+        badgeIcon: '⚡',
+        badgeLabel: 'Кофеїн',
+        title: 'Чи потрібен кофеїновий буст у наборі?',
+        subtitle: 'Додатковий заряд концентрації на фінальному біговому етапі.',
+        field: 'caffeine_preference',
+        cols: 2,
+        options: [
+          { val: 'boost', title: '⚡ Додати кофеїн на фініш', desc: 'Для концентрації на фінальному етапі' },
+          { val: 'none', title: '🚫 Суворо без кофеїну', desc: '0 мг кофеїну у всьому боксі', pill: '0 мг', pillCls: 'bg-[#008239] text-[#fbfcff]' }
+        ]
+      },
+      {
+        type: 'budget',
+        badgeIcon: '🎯',
+        badgeLabel: 'Фінал',
+        title: 'Оберіть ціновий сегмент або власний бюджет',
+        subtitle: 'Ми підберемо бренди під ваш бюджет із гарантією наявності на складі в Україні.',
+        badgeIdPrefix: 'triathlon-price-badge-',
+        getPrices: (ans) => TRIATHLON_TIER_PRICES[ans.format || 'half'] || TRIATHLON_TIER_PRICES.half,
+        tiers: [
+          { val: 'economy', title: '🟢 Економ', desc: 'Базовий стартовий набір' },
+          { val: 'standard', title: '🔵 Оптимальний', desc: 'SiS, Precision, Sponser' },
+          { val: 'premium', title: '🟣 PRO / Maurten', desc: 'Maurten / PF&H повний курс' }
+        ],
+        budgetHint: 'Введіть вашу бажану суму (наприклад: 4 500 грн) — алгоритм точно вкладеться у цей ліміт.',
+        budgetPlaceholder: 'Напр. 4500',
+        submitText: 'Зібрати бокс для триатлону ➔'
+      }
+    ],
+    gym: [
+      {
+        badgeIcon: '🏋️',
+        badgeLabel: 'Ціль у залі',
+        title: 'Яка ваша головна ціль тренувань?',
+        subtitle: 'Підбір передтренувального заряду, BCAA, протеїну, вітамінів та креатину.',
+        field: 'goal',
+        cols: 3,
+        options: [
+          { val: 'mass', title: "💪 М'язова маса та сила", desc: 'Протеїн, креатин, ZMA (1 місяць)' },
+          { val: 'lean', title: '🔥 Рельєф та сушка', desc: 'Ізолят / Diet Whey, L-карнітин' },
+          { val: 'tone', title: "⚡ Тонус та здоров'я", desc: 'Протеїн, вітаміни D3/ZMA, глютамін' }
+        ]
+      },
+      {
+        badgeIcon: '⚡',
+        badgeLabel: 'Передтрен',
+        title: 'Який передтренувальний буст вам потрібен?',
+        subtitle: 'Оберіть рівень стимуляції перед силовими підходами.',
+        field: 'pre_workout_boost',
+        cols: 3,
+        options: [
+          { val: 'caffeine', title: '⚡ З кофеїном', desc: 'Вибухова концентрація та памп' },
+          { val: 'beta_alanine', title: '💪 Бета-аланін (без кофеїну)', desc: 'Витривалість без стимуляторів' },
+          { val: 'none', title: '🌿 Без передтренів', desc: 'Лише білкові перекуси, 0 мг кофеїну' }
+        ]
+      },
+      {
+        badgeIcon: '🥛',
+        badgeLabel: 'Харчування',
+        title: 'Який тип білка та харчування обрати?',
+        subtitle: 'Врахуємо ваші харчові вподобання для всіх позицій у боксі.',
+        field: 'dietary',
+        cols: 2,
+        options: [
+          { val: 'standard', title: '🥛 Класичний (сироватковий)', desc: 'Whey, Isolate та стандартний раціон' },
+          { val: 'vegan', title: '🌱 100% Веган / рослинне', desc: 'Рослинний протеїн, без молочних білків' }
+        ]
+      },
+      {
+        type: 'budget',
+        badgeIcon: '🎯',
+        badgeLabel: 'Фінал',
+        title: 'Оберіть ціновий сегмент або власний бюджет',
+        subtitle: 'Ми підберемо бренди під ваш бюджет із гарантією наявності на складі в Україні.',
+        getPrices: () => ({ economy: 'до 3 200 ₴', standard: 'до 4 800 ₴', premium: 'від 6 500+ ₴' }),
+        tiers: [
+          { val: 'economy', title: '🟢 Економ', desc: 'PureGold / OstroVit / Sporter' },
+          { val: 'standard', title: '🔵 Оптимальний', desc: 'Scitec / Myprotein / Bodyperson' },
+          { val: 'premium', title: '🟣 PRO / Gold', desc: 'Optimum Nutrition / Sponser' }
+        ],
+        budgetHint: 'Введіть вашу бажану суму (наприклад: 3 500 грн) — курс збереться точно за вашим бюджетом.',
+        budgetPlaceholder: 'Напр. 3500',
+        submitText: 'Зібрати мій Фітнес-бокс ➔'
+      }
+    ],
+    outdoor: [
+      {
+        badgeIcon: '🏕️',
+        badgeLabel: 'Тривалість',
+        title: 'На скільки днів ви плануєте похід?',
+        subtitle: 'Підбір сублімованих гарячих страв ЇDLO, гідратації, спорядження та відновлювальних перекусів.',
+        field: 'duration',
+        cols: 3,
+        options: [
+          { val: '1day', title: 'Одноденний хайкінг', desc: 'Легкий вихід на 1 день' },
+          { val: 'weekend', title: 'Вихідні (2–3 дні)', desc: 'З ночівлею в наметі' },
+          { val: 'expedition', title: 'Автономна експедиція', desc: '4+ днів у горах' }
+        ]
+      },
+      {
+        badgeIcon: '🌡️',
+        badgeLabel: 'Сезон',
+        title: 'Який сезон та умови на маршруті?',
+        subtitle: 'Влітку робимо акцент на гідратацію, у прохолоду додаємо термошкарпетки та теплі напої.',
+        field: 'weather',
+        cols: 2,
+        options: [
+          { val: 'warm', title: '☀️ Теплий сезон / літо', desc: 'Акцент на флягу та електроліти без термошкарпеток' },
+          { val: 'cold', title: '❄️ Прохолодно / міжсезоння / гори', desc: 'Додаткові термошкарпетки та зігріваючі напої' }
+        ]
+      },
+      {
+        badgeIcon: '🍖',
+        badgeLabel: 'Раціон',
+        title: 'Який тип меню ЇDLO обрати?',
+        subtitle: 'Усі страви готуються заливанням окропу прямо в пакет.',
+        field: 'dietary',
+        cols: 2,
+        options: [
+          { val: 'standard', title: '🍖 Класичне меню ЇDLO', desc: "З м'ясними стравами та джерками" },
+          { val: 'vegan', title: '🌱 100% Веган / рослинне', desc: "Без м'яса, риби та молочних продуктів" }
+        ]
+      },
+      {
+        type: 'budget',
+        badgeIcon: '🎯',
+        badgeLabel: 'Фінал',
+        title: 'Оберіть ціновий сегмент або власний бюджет',
+        subtitle: 'Ми підберемо бренди під ваш бюджет із гарантією наявності на складі в Україні.',
+        badgeIdPrefix: 'outdoor-price-badge-',
+        getPrices: (ans) => OUTDOOR_TIER_PRICES[ans.duration || 'weekend'] || OUTDOOR_TIER_PRICES.weekend,
+        tiers: [
+          { val: 'economy', title: '🟢 Економ', desc: 'Базовий раціон ЇDLO' },
+          { val: 'standard', title: '🔵 Оптимальний', desc: 'Повне меню + перекуси' },
+          { val: 'premium', title: '🟣 PRO Експедиція', desc: 'Преміум набір + спорядження' }
+        ],
+        budgetHint: 'Введіть вашу бажану суму (наприклад: 3 000 грн) — набір підбереться збалансовано.',
+        budgetPlaceholder: 'Напр. 3000',
+        submitText: 'Зібрати мій Туристичний бокс ➔'
+      }
+    ],
+    sleep: [
+      {
+        badgeIcon: '🌙',
+        badgeLabel: 'Запит',
+        title: 'Який ваш головний запит для сну та відновлення?',
+        subtitle: 'Біодоступні форми магнію, адаптогени та ранкова нутрієнтна підтримка — суворо 0 мг кофеїну та без зайвого спорядження.',
+        field: 'focus',
+        cols: 3,
+        options: [
+          { val: 'deep_sleep', title: '😴 Глибокий сон', desc: 'Магній гліцинат / треонат + вечірній чай' },
+          { val: 'antistress', title: '🧘 Антистрес і ЦНС', desc: 'Ашваганда KSM-66, гліцинат магнію' },
+          { val: 'muscle_recovery', title: '💪 Нічне відновлення', desc: 'ZMA, глютамін, вітамін D3' }
+        ]
+      },
+      {
+        badgeIcon: '🌱',
+        badgeLabel: 'Раціон',
+        title: 'Які особливості вашого раціону?',
+        subtitle: 'Підберемо форми капсул та нутрієнтів без небажаних інгредієнтів.',
+        field: 'dietary',
+        cols: 2,
+        options: [
+          { val: 'standard', title: '👌 Стандартний раціон', desc: 'Повний спектр: магній, Омега-3, D3' },
+          { val: 'vegan', title: '🌱 100% Веган / рослинне', desc: "Без риб'ячого жиру та желатину" }
+        ]
+      },
+      {
+        type: 'budget',
+        badgeIcon: '🎯',
+        badgeLabel: 'Фінал',
+        title: 'Оберіть ціновий сегмент або власний бюджет',
+        subtitle: 'Комплекс підбереться під ваш бюджет із гарантією 0 мг кофеїну.',
+        getPrices: () => ({ economy: 'до 1 200 ₴', standard: 'до 2 400 ₴', premium: 'від 2 600+ ₴' }),
+        tiers: [
+          { val: 'economy', title: '🟢 Економ', desc: 'OstroVit / PureGold / ЇDLO' },
+          { val: 'standard', title: '🔵 Оптимальний', desc: 'NOW / KAL / PureGold KSM-66' },
+          { val: 'premium', title: '🟣 PRO / Neuro-Mag', desc: 'Magtein L-Threonate / Ultra Omega' }
+        ],
+        budgetHint: 'Введіть вашу бажану суму (наприклад: 1 500 грн) — комплекс підбереться під бюджет.',
+        budgetPlaceholder: 'Напр. 1500',
+        submitText: 'Зібрати комплекс для сну ➔'
+      }
+    ]
+  };
+
+  function getTotalSteps(sport) {
+    if (sport === 'running') return 7;
+    return OTHER_SPORT_STEPS[sport]?.length || 1;
+  }
+
   function setSport(newSport) {
     state.sport = newSport;
-    
+    state.currentStep = 1;
+    state.totalSteps = getTotalSteps(newSport);
+
     // Always hide results and show quiz forms when switching or resetting sport
     el('result-container')?.classList.add('hidden');
     el('stepper-container')?.classList.remove('hidden');
@@ -324,9 +613,9 @@
     const s7 = el('step-7-submit');
     if (s7) {
       s7.disabled = false;
-      s7.innerHTML = `<span>Сформувати мій Стартовий бокс</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+      s7.innerHTML = `<span>Сформувати мій Стартовий бокс ➔</span>`;
     }
-    
+
     // Update button states
     document.querySelectorAll('.sport-btn').forEach((btn) => {
       const isTarget = btn.dataset.sport === newSport;
@@ -347,708 +636,117 @@
     const runningHeader = el('running-stepper-header');
     const otherContainer = el('other-sports-container');
 
+    if (runningHeader) runningHeader.classList.remove('hidden');
+
     if (newSport === 'running') {
       if (runningSteps) runningSteps.classList.remove('hidden');
-      if (runningHeader) runningHeader.classList.remove('hidden');
       if (otherContainer) otherContainer.classList.add('hidden');
-      state.currentStep = 1;
-      updateStepperUI();
       updateRunningPriceBadges(state.answers.distance || '21k');
     } else {
       if (runningSteps) runningSteps.classList.add('hidden');
-      if (runningHeader) runningHeader.classList.add('hidden');
-      if (otherContainer) {
-        otherContainer.classList.remove('hidden');
-        renderOtherSportForm(newSport);
-      }
+      if (otherContainer) otherContainer.classList.remove('hidden');
     }
+
+    updateStepperUI();
   }
 
-  // Render Form for Cycling, Triathlon, Gym, Outdoor
-  function renderOtherSportForm(sport) {
+  // Render active step for Cycling, Triathlon, Gym, Outdoor, Sleep
+  function renderOtherSportStep(sport) {
     const container = el('other-sports-container');
-    if (!container) return;
+    const steps = OTHER_SPORT_STEPS[sport];
+    if (!container || !steps) return;
 
-    const activeCls = 'sport-opt-btn p-3.5 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] text-left transition-colors cursor-pointer';
-    const inactiveCls = 'sport-opt-btn p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#1a1a1a] text-left transition-colors cursor-pointer';
-    const optCls = (field, val) => (state.sportAnswers[sport]?.[field] === val ? activeCls : inactiveCls);
-    const tierCls = (val) => (!state.sportAnswers[sport]?.custom_budget && state.sportAnswers[sport]?.price_tier === val ? activeCls : inactiveCls);
-    const savedBudget = state.sportAnswers[sport]?.custom_budget || '';
+    const stepCfg = steps[state.currentStep - 1];
+    if (!stepCfg) return;
 
-    const smActiveCls = 'sport-opt-btn p-3 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] text-left transition-colors cursor-pointer';
-    const smInactiveCls = 'sport-opt-btn p-3 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#1a1a1a] text-left transition-colors cursor-pointer';
-    const smOptCls = (field, val) => (state.sportAnswers[sport]?.[field] === val ? smActiveCls : smInactiveCls);
+    const ans = state.sportAnswers[sport] || {};
+    const activeCls = 'sport-opt-btn p-4 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] text-left transition-colors cursor-pointer group';
+    const inactiveCls = 'sport-opt-btn p-4 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-[#1a1a1a] text-left transition-colors cursor-pointer group';
 
-    if (sport === 'cycling') {
+    const headerHtml = `
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
+          <span aria-hidden="true">${stepCfg.badgeIcon}</span> <span>${stepCfg.badgeLabel}</span>
+        </div>
+        <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
+          ${stepCfg.title}
+        </h2>
+        <p class="text-[14px] text-[#4b5563] mt-1">
+          ${stepCfg.subtitle}
+        </p>
+      </div>
+    `;
+
+    if (stepCfg.type === 'budget') {
+      const prices = stepCfg.getPrices(ans);
+      const savedBudget = ans.custom_budget || '';
+      const tierCls = (val) => (!savedBudget && ans.price_tier === val ? activeCls : inactiveCls);
+      const tierStyles = {
+        economy: { title: 'text-[#008239]', badge: 'text-[#008239] bg-emerald-50 border-emerald-200' },
+        standard: { title: 'text-[#3960ff]', badge: 'text-[#3960ff] bg-white border-[#bfd3ff]' },
+        premium: { title: 'text-purple-700', badge: 'text-purple-700 bg-purple-50 border-purple-200' }
+      };
+      const budgetBoxActive = savedBudget ? 'border-[#3960ff] bg-[#edf5ff]' : 'border-[#b6b9c1] bg-[#eef0f5]/70';
+
+      const tiersHtml = stepCfg.tiers.map((tier) => {
+        const st = tierStyles[tier.val];
+        const badgeId = stepCfg.badgeIdPrefix ? `id="${stepCfg.badgeIdPrefix}${tier.val}"` : '';
+        return `
+          <button type="button" data-field="price_tier" data-val="${tier.val}" class="${tierCls(tier.val)}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold ${st.title} block">${tier.title}</span>
+              <span ${badgeId} class="text-[11px] font-semibold ${st.badge} px-2 py-0.5 rounded-full border">${prices[tier.val]}</span>
+            </div>
+            <span class="text-xs text-[#4b5563] mt-1 block leading-snug">${tier.desc}</span>
+          </button>
+        `;
+      }).join('');
+
       container.innerHTML = `
-        <div class="space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
-              <span>🚴</span> <span>Конфігуратор велобоксу</span>
-            </div>
-            <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
-              Специфіка вашого велозаїзду
-            </h2>
-            <p class="text-[14px] text-[#4b5563] mt-1">
-              Двигун розрахує необхідні вуглеводи на годину, ізотоніки у флягу та крем від натертостей сідлом.
-            </p>
-          </div>
-
-          <!-- Q1: Distance -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Формат заїзду:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="distance_format" data-val="short" class="${optCls('distance_format', 'short')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Короткий (до 50 км)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">1.5–2 години в сідлі</div>
-              </button>
-              <button type="button" data-field="distance_format" data-val="medium" class="${optCls('distance_format', 'medium')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Середній (60–100 км)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Груповий виїзд або гравел</div>
-              </button>
-              <button type="button" data-field="distance_format" data-val="long" class="${optCls('distance_format', 'long')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Гран Фондо (100+ км)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Бревет / довга витривалість</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q2: Weather & Cramps -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Погода під час заїзду:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="weather" data-val="moderate" class="${optCls('weather', 'moderate')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🌤️ Помірна / комфортна</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">15–22°C</div>
-              </button>
-              <button type="button" data-field="weather" data-val="hot" class="${optCls('weather', 'hot')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">☀️ Спека (+24°C і вище)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Потрібні додаткові солі</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q3: Saddle Comfort -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Захист від натирання сідлом (Chamois Butt'r):</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="saddle_comfort" data-val="true" class="${optCls('saddle_comfort', true)}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🛡️ Так, додати крем Chamois</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">На памперс перед виїздом</div>
-              </button>
-              <button type="button" data-field="saddle_comfort" data-val="false" class="${optCls('saddle_comfort', false)}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">❌ Не потрібно</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Є свій перевірений крем</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q4: Caffeine -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Кофеїновий буст у наборі:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="caffeine_preference" data-val="boost" class="${optCls('caffeine_preference', 'boost')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">⚡ Додати кофеїн на підйоми</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Концентрація та потужність на фініші</div>
-              </button>
-              <button type="button" data-field="caffeine_preference" data-val="none" class="${optCls('caffeine_preference', 'none')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🚫 Суворо без кофеїну</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">0 мг кофеїну у всьому боксі</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q4: Price Tier & Custom Budget -->
+        <div class="flex flex-col space-y-6">
+          ${headerHtml}
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий сегмент або точний бюджет:</label>
+              <span class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий рівень або власний бюджет:</span>
               <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="price_tier" data-val="economy" class="${tierCls('economy')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#008239] block">🟢 Економ</span>
-                  <span class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">до 2 300 ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Базовий надійний набір</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="standard" class="${tierCls('standard')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#3960ff] block">🔵 Оптимальний</span>
-                  <span class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]">до 3 000 ₴</span>
-                </div>
-                <div class="text-xs text-[#1a1a1a] mt-1">SiS, Sponser, Chamois</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="premium" class="${tierCls('premium')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-purple-700 block">🟣 PRO / Еліта</span>
-                  <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">від 3 500+ ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Maurten, Beta Fuel</div>
-              </button>
+              ${tiersHtml}
             </div>
-
-            <!-- Custom Budget Input -->
-            <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
+            <div class="p-4 rounded-xl border ${budgetBoxActive} transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
               <div class="flex-1">
-                <label for="cycling-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
-                  <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
+                <label for="${sport}-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
+                  <span class="text-base" aria-hidden="true">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
                 </label>
-                <span class="text-xs text-[#4b5563] block mt-0.5">
-                  Введіть вашу бажану суму (наприклад: 2 500 грн) — алгоритм точно вкладеться у цей ліміт.
-                </span>
+                <span class="text-xs text-[#4b5563] block mt-0.5">${stepCfg.budgetHint}</span>
               </div>
               <div class="relative w-full sm:w-44 flex-shrink-0">
-                <input 
-                  type="number" 
-                  id="cycling-custom-budget-input" 
+                <input
+                  type="number"
+                  id="${sport}-custom-budget-input"
                   inputmode="numeric"
-                  min="300" 
-                  max="50000" 
-                  step="50" 
+                  min="300"
+                  max="50000"
+                  step="50"
                   value="${savedBudget}"
-                  placeholder="Напр. 2500" 
+                  placeholder="${stepCfg.budgetPlaceholder}"
                   class="sport-custom-budget-input w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
                 >
                 <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
               </div>
             </div>
           </div>
-
-          <div class="pt-4">
+          <div class="pt-2">
             <button id="other-sport-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>Зібрати мій Велобокс ➔</span>
+              <span>${stepCfg.submitText}</span>
             </button>
           </div>
         </div>
       `;
-    } else if (sport === 'triathlon') {
-      const triPrices = TRIATHLON_TIER_PRICES[state.sportAnswers.triathlon?.format || 'half'] || TRIATHLON_TIER_PRICES.half;
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
-              <span>🏊🚴🏃</span> <span>Конфігуратор для триатлону</span>
-            </div>
-            <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
-              Параметри вашої мультиспортивної гонки
-            </h2>
-            <p class="text-[14px] text-[#4b5563] mt-1">
-              Підбір харчування в транзитні зони T1/T2, захист від судом у воді та догляд TRISWIM від хлору.
-            </p>
-          </div>
 
-          <!-- Q1: Format -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Формат змагань:</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button type="button" data-field="format" data-val="sprint" class="${smOptCls('format', 'sprint')}">
-                <div class="font-semibold text-xs text-[#1a1a1a]">Спринт / Олімпійка</div>
-              </button>
-              <button type="button" data-field="format" data-val="half" class="${smOptCls('format', 'half')}">
-                <div class="font-semibold text-xs text-[#1a1a1a]">Half-Ironman 70.3</div>
-              </button>
-              <button type="button" data-field="format" data-val="full" class="${smOptCls('format', 'full')}">
-                <div class="font-semibold text-xs text-[#1a1a1a]">Full Ironman 140.6</div>
-              </button>
-              <button type="button" data-field="format" data-val="swim" class="${smOptCls('format', 'swim')}">
-                <div class="font-semibold text-xs text-[#1a1a1a]">Заплив Open Water</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q2: Wetsuit & Chlorine -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Захист від хлору та натертостей гідрокостюма:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="wetsuit_care" data-val="true" class="${optCls('wetsuit_care', true)}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🏊 Додати TRISWIM</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Нейтралізація хлору і солі</div>
-              </button>
-              <button type="button" data-field="wetsuit_care" data-val="false" class="${optCls('wetsuit_care', false)}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">❌ Не потрібно</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Тільки харчування</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q3: Caffeine -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Кофеїновий буст у наборі:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="caffeine_preference" data-val="boost" class="${optCls('caffeine_preference', 'boost')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">⚡ Додати кофеїн на фініш</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Для концентрації на фінальному етапі</div>
-              </button>
-              <button type="button" data-field="caffeine_preference" data-val="none" class="${optCls('caffeine_preference', 'none')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🚫 Суворо без кофеїну</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">0 мг кофеїну у всьому боксі</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q4: Price Tier & Custom Budget -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий сегмент або точний бюджет:</label>
-              <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="price_tier" data-val="economy" class="${tierCls('economy')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#008239] block">🟢 Економ</span>
-                  <span id="triathlon-price-badge-economy" class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">${triPrices.economy}</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Базовий стартовий набір</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="standard" class="${tierCls('standard')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#3960ff] block">🔵 Оптимальний</span>
-                  <span id="triathlon-price-badge-standard" class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]">${triPrices.standard}</span>
-                </div>
-                <div class="text-xs text-[#1a1a1a] mt-1">SiS, Precision, Sponser</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="premium" class="${tierCls('premium')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-purple-700 block">🟣 PRO / Maurten</span>
-                  <span id="triathlon-price-badge-premium" class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">${triPrices.premium}</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Maurten / PF&amp;H повний курс</div>
-              </button>
-            </div>
-
-            <!-- Custom Budget Input -->
-            <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
-              <div class="flex-1">
-                <label for="triathlon-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
-                  <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
-                </label>
-                <span class="text-xs text-[#4b5563] block mt-0.5">
-                  Введіть вашу бажану суму (наприклад: 4 500 грн) — алгоритм точно вкладеться у цей ліміт.
-                </span>
-              </div>
-              <div class="relative w-full sm:w-44 flex-shrink-0">
-                <input 
-                  type="number" 
-                  id="triathlon-custom-budget-input" 
-                  inputmode="numeric"
-                  min="300" 
-                  max="50000" 
-                  step="50" 
-                  value="${savedBudget}"
-                  placeholder="Напр. 4500" 
-                  class="sport-custom-budget-input w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
-                >
-                <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4">
-            <button id="other-sport-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>Зібрати бокс для триатлону ➔</span>
-            </button>
-          </div>
-        </div>
-      `;
-    } else if (sport === 'gym') {
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
-              <span>🏋️</span> <span>Конфігуратор силового боксу</span>
-            </div>
-            <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
-              Ваші цілі в тренажерному залі
-            </h2>
-            <p class="text-[14px] text-[#4b5563] mt-1">
-              Підбір передтренувального заряду, BCAA, протеїну, вітамінів та креатину.
-            </p>
-          </div>
-
-          <!-- Q1: Goal -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Головна ціль тренувань:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="goal" data-val="mass" class="${optCls('goal', 'mass')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">💪 М'язова маса та сила</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Протеїн, креатин, ZMA (1 місяць)</div>
-              </button>
-              <button type="button" data-field="goal" data-val="lean" class="${optCls('goal', 'lean')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🔥 Рельєф та сушка</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Ізолят / Diet Whey, L-карнітин</div>
-              </button>
-              <button type="button" data-field="goal" data-val="tone" class="${optCls('goal', 'tone')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">⚡ Тонус та здоров'я</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Протеїн, вітаміни D3/ZMA, глютамін</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q2: Pre-workout -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Передтренувальний буст:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="pre_workout_boost" data-val="caffeine" class="${optCls('pre_workout_boost', 'caffeine')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">⚡ З кофеїном</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Вибухова концентрація та памп</div>
-              </button>
-              <button type="button" data-field="pre_workout_boost" data-val="beta_alanine" class="${optCls('pre_workout_boost', 'beta_alanine')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">💪 Бета-аланін (без кофеїну)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Витривалість без стимуляторів</div>
-              </button>
-              <button type="button" data-field="pre_workout_boost" data-val="none" class="${optCls('pre_workout_boost', 'none')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🌿 Без передтренів</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Лише білкові перекуси, 0 мг кофеїну</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q3: Dietary -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Тип білка та харчування:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="dietary" data-val="standard" class="${optCls('dietary', 'standard')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🥛 Класичний (сироватковий)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Whey, Isolate та стандартний раціон</div>
-              </button>
-              <button type="button" data-field="dietary" data-val="vegan" class="${optCls('dietary', 'vegan')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🌱 100% Веган / рослинне</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Рослинний протеїн, без молочних білків</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q4: Price Tier & Custom Budget -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий сегмент або точний бюджет:</label>
-              <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="price_tier" data-val="economy" class="${tierCls('economy')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#008239] block">🟢 Економ</span>
-                  <span class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">до 3 200 ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">PureGold / OstroVit / Sporter</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="standard" class="${tierCls('standard')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#3960ff] block">🔵 Оптимальний</span>
-                  <span class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]">до 4 800 ₴</span>
-                </div>
-                <div class="text-xs text-[#1a1a1a] mt-1">Scitec / Myprotein / Bodyperson</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="premium" class="${tierCls('premium')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-purple-700 block">🟣 PRO / Gold</span>
-                  <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">від 6 500+ ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Optimum Nutrition / Sponser</div>
-              </button>
-            </div>
-
-            <!-- Custom Budget Input -->
-            <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
-              <div class="flex-1">
-                <label for="gym-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
-                  <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
-                </label>
-                <span class="text-xs text-[#4b5563] block mt-0.5">
-                  Введіть вашу бажану суму (наприклад: 3 500 грн) — курс збереться точно за вашим бюджетом.
-                </span>
-              </div>
-              <div class="relative w-full sm:w-44 flex-shrink-0">
-                <input 
-                  type="number" 
-                  id="gym-custom-budget-input" 
-                  inputmode="numeric"
-                  min="300" 
-                  max="50000" 
-                  step="50" 
-                  value="${savedBudget}"
-                  placeholder="Напр. 3500" 
-                  class="sport-custom-budget-input w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
-                >
-                <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4">
-            <button id="other-sport-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>Зібрати мій Фітнес-бокс ➔</span>
-            </button>
-          </div>
-        </div>
-      `;
-    } else if (sport === 'outdoor') {
-      const outPrices = OUTDOOR_TIER_PRICES[state.sportAnswers.outdoor?.duration || 'weekend'] || OUTDOOR_TIER_PRICES.weekend;
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
-              <span>🏕️</span> <span>Конфігуратор туристичного боксу (ЇDLO)</span>
-            </div>
-            <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
-              Параметри вашого походу
-            </h2>
-            <p class="text-[14px] text-[#4b5563] mt-1">
-              Підбір сублімованих гарячих страв ЇDLO, гідратації, спорядження та відновлювальних перекусів.
-            </p>
-          </div>
-
-          <!-- Q1: Duration -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Тривалість походу:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="duration" data-val="1day" class="${optCls('duration', '1day')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Одноденний хайкінг</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Легкий вихід на 1 день</div>
-              </button>
-              <button type="button" data-field="duration" data-val="weekend" class="${optCls('duration', 'weekend')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Вихідні (2–3 дні)</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">З ночівлею в наметі</div>
-              </button>
-              <button type="button" data-field="duration" data-val="expedition" class="${optCls('duration', 'expedition')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">Автономна експедиція</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">4+ днів у горах</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q2: Season / Weather -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Сезон та умови маршруту:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="weather" data-val="warm" class="${optCls('weather', 'warm')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">☀️ Теплий сезон / літо</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Акцент на флягу та електроліти без термошкарпеток</div>
-              </button>
-              <button type="button" data-field="weather" data-val="cold" class="${optCls('weather', 'cold')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">❄️ Прохолодно / міжсезоння / гори</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Додаткові термошкарпетки та зігріваючі напої</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q3: Dietary -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Тип раціону:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="dietary" data-val="standard" class="${optCls('dietary', 'standard')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🍖 Класичне меню ЇDLO</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">З м'ясними стравами та джерками</div>
-              </button>
-              <button type="button" data-field="dietary" data-val="vegan" class="${optCls('dietary', 'vegan')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🌱 100% Веган / рослинне</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Без м'яса, риби та молочних продуктів</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q4: Price Tier & Custom Budget -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий сегмент або точний бюджет:</label>
-              <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="price_tier" data-val="economy" class="${tierCls('economy')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#008239] block">🟢 Економ</span>
-                  <span id="outdoor-price-badge-economy" class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">${outPrices.economy}</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Базовий раціон ЇDLO</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="standard" class="${tierCls('standard')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#3960ff] block">🔵 Оптимальний</span>
-                  <span id="outdoor-price-badge-standard" class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]">${outPrices.standard}</span>
-                </div>
-                <div class="text-xs text-[#1a1a1a] mt-1">Повне меню + перекуси</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="premium" class="${tierCls('premium')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-purple-700 block">🟣 PRO Експедиція</span>
-                  <span id="outdoor-price-badge-premium" class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">${outPrices.premium}</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Преміум набір + спорядження</div>
-              </button>
-            </div>
-
-            <!-- Custom Budget Input -->
-            <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
-              <div class="flex-1">
-                <label for="outdoor-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
-                  <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
-                </label>
-                <span class="text-xs text-[#4b5563] block mt-0.5">
-                  Введіть вашу бажану суму (наприклад: 3 000 грн) — набір підбереться збалансовано.
-                </span>
-              </div>
-              <div class="relative w-full sm:w-44 flex-shrink-0">
-                <input 
-                  type="number" 
-                  id="outdoor-custom-budget-input" 
-                  inputmode="numeric"
-                  min="300" 
-                  max="50000" 
-                  step="50" 
-                  value="${savedBudget}"
-                  placeholder="Напр. 3000" 
-                  class="sport-custom-budget-input w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
-                >
-                <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4">
-            <button id="other-sport-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>Зібрати мій Туристичний бокс ➔</span>
-            </button>
-          </div>
-        </div>
-      `;
-    } else if (sport === 'sleep') {
-      container.innerHTML = `
-        <div class="space-y-6">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#edf5ff] text-[#3960ff] text-xs font-semibold mb-2.5">
-              <span>🌙</span> <span>Конфігуратор сну та відновлення</span>
-            </div>
-            <h2 class="text-[20px] md:text-[24px] font-semibold text-[#1a1a1a] tracking-tight">
-              Підбір комплексу для сну, антистресу та біоритмів
-            </h2>
-            <p class="text-[14px] text-[#4b5563] mt-1">
-              Біодоступні форми магнію, адаптогени та ранкова нутрієнтна підтримка — суворо 0 мг кофеїну та без зайвого спорядження.
-            </p>
-          </div>
-
-          <!-- Q1: Focus -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Головний запит:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="focus" data-val="deep_sleep" class="${optCls('focus', 'deep_sleep')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">😴 Глибокий сон</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Магній гліцинат / треонат + вечірній чай</div>
-              </button>
-              <button type="button" data-field="focus" data-val="antistress" class="${optCls('focus', 'antistress')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🧘 Антистрес і ЦНС</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Ашваганда KSM-66, гліцинат магнію</div>
-              </button>
-              <button type="button" data-field="focus" data-val="muscle_recovery" class="${optCls('focus', 'muscle_recovery')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">💪 Нічне відновлення</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">ZMA, глютамін, вітамін D3</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q2: Dietary -->
-          <div class="space-y-2.5">
-            <label class="text-[13px] font-semibold text-[#1a1a1a] block">Особливості раціону:</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-field="dietary" data-val="standard" class="${optCls('dietary', 'standard')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">👌 Стандартний раціон</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Повний спектр: магній, Омега-3, D3</div>
-              </button>
-              <button type="button" data-field="dietary" data-val="vegan" class="${optCls('dietary', 'vegan')}">
-                <div class="font-semibold text-sm text-[#1a1a1a]">🌱 100% Веган / рослинне</div>
-                <div class="text-xs text-[#4b5563] mt-0.5">Без риб'ячого жиру та желатину</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Q3: Price Tier & Custom Budget -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-[13px] font-semibold text-[#1a1a1a] block">Ціновий сегмент або точний бюджет:</label>
-              <span class="text-xs text-[#4b5563]">Оберіть категорію або вкажіть суму</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-field="price_tier" data-val="economy" class="${tierCls('economy')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#008239] block">🟢 Економ</span>
-                  <span class="text-[11px] font-semibold text-[#008239] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">до 1 200 ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">OstroVit / PureGold / ЇDLO</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="standard" class="${tierCls('standard')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-[#3960ff] block">🔵 Оптимальний</span>
-                  <span class="text-[11px] font-semibold text-[#3960ff] bg-white px-2 py-0.5 rounded-full border border-[#bfd3ff]">до 2 400 ₴</span>
-                </div>
-                <div class="text-xs text-[#1a1a1a] mt-1">NOW / KAL / PureGold KSM-66</div>
-              </button>
-              <button type="button" data-field="price_tier" data-val="premium" class="${tierCls('premium')}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-xs text-purple-700 block">🟣 PRO / Neuro-Mag</span>
-                  <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">від 2 600+ ₴</span>
-                </div>
-                <div class="text-xs text-[#4b5563] mt-1">Magtein L-Threonate / Ultra Omega</div>
-              </button>
-            </div>
-
-            <!-- Custom Budget Input -->
-            <div class="p-4 rounded-xl border border-[#b6b9c1] bg-[#eef0f5]/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sport-custom-budget-container">
-              <div class="flex-1">
-                <label for="sleep-custom-budget-input" class="text-[13px] font-semibold text-[#1a1a1a] flex items-center gap-2 cursor-pointer">
-                  <span class="text-base">💰</span> <span>Вказати точний максимальний бюджет (грн):</span>
-                </label>
-                <span class="text-xs text-[#4b5563] block mt-0.5">
-                  Введіть вашу бажану суму (наприклад: 1 500 грн) — комплекс підбереться під бюджет.
-                </span>
-              </div>
-              <div class="relative w-full sm:w-44 flex-shrink-0">
-                <input 
-                  type="number" 
-                  id="sleep-custom-budget-input" 
-                  inputmode="numeric"
-                  min="300" 
-                  max="50000" 
-                  step="50" 
-                  value="${savedBudget}"
-                  placeholder="Напр. 1500" 
-                  class="sport-custom-budget-input w-full min-h-[44px] pl-3.5 pr-10 py-2 rounded-[4px] border border-[#b6b9c1] focus:border-[#3960ff] focus:ring-2 focus:ring-[#3960ff]/20 font-semibold text-[#1a1a1a] text-base sm:text-sm outline-none bg-white transition-colors"
-                >
-                <span class="absolute right-3.5 top-3 text-xs font-medium text-[#4b5563] pointer-events-none">грн</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4">
-            <button id="other-sport-submit" type="button" class="w-full min-h-[48px] py-3.5 px-6 rounded-lg bg-[#3960ff] hover:bg-[#2f54e0] active:bg-[#152566] text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer">
-              <span>Зібрати комплекс для сну ➔</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // Attach click listeners for option buttons in dynamic form
-    container.querySelectorAll('.sport-opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const field = btn.dataset.field;
-        const val = btn.dataset.val === 'true' ? true : (btn.dataset.val === 'false' ? false : btn.dataset.val);
-        state.sportAnswers[sport][field] = val;
-
-        if (sport === 'triathlon' && field === 'format') {
-          const p = TRIATHLON_TIER_PRICES[val] || TRIATHLON_TIER_PRICES.half;
-          if (el('triathlon-price-badge-economy')) el('triathlon-price-badge-economy').textContent = p.economy;
-          if (el('triathlon-price-badge-standard')) el('triathlon-price-badge-standard').textContent = p.standard;
-          if (el('triathlon-price-badge-premium')) el('triathlon-price-badge-premium').textContent = p.premium;
-        }
-        if (sport === 'outdoor' && field === 'duration') {
-          const p = OUTDOOR_TIER_PRICES[val] || OUTDOOR_TIER_PRICES.weekend;
-          if (el('outdoor-price-badge-economy')) el('outdoor-price-badge-economy').textContent = p.economy;
-          if (el('outdoor-price-badge-standard')) el('outdoor-price-badge-standard').textContent = p.standard;
-          if (el('outdoor-price-badge-premium')) el('outdoor-price-badge-premium').textContent = p.premium;
-        }
-
-        // If clicking price_tier button, clear any custom budget input
-        if (field === 'price_tier') {
+      container.querySelectorAll('[data-field="price_tier"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sportAnswers[sport].price_tier = btn.dataset.val;
           delete state.sportAnswers[sport].custom_budget;
           const customInp = container.querySelector('.sport-custom-budget-input');
           if (customInp) customInp.value = '';
@@ -1057,55 +755,84 @@
             budgetBox.classList.remove('border-[#3960ff]', 'bg-[#edf5ff]');
             budgetBox.classList.add('border-[#b6b9c1]', 'bg-[#eef0f5]/70');
           }
-        }
-
-        // Visual toggle in group
-        const parent = btn.parentElement;
-        parent.querySelectorAll('.sport-opt-btn').forEach((b) => {
-          b.className = 'sport-opt-btn p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] hover:bg-[#edf5ff]/40 text-left transition-colors cursor-pointer';
+          container.querySelectorAll('[data-field="price_tier"]').forEach((b) => {
+            b.className = b === btn ? activeCls : inactiveCls;
+          });
         });
-        btn.className = 'sport-opt-btn p-3.5 rounded-xl border-2 border-[#3960ff] bg-[#edf5ff] text-[#1a1a1a] text-left transition-colors cursor-pointer';
+      });
+
+      const sportBudgetInput = container.querySelector('.sport-custom-budget-input');
+      if (sportBudgetInput) {
+        sportBudgetInput.addEventListener('input', () => {
+          const val = parseFloat(sportBudgetInput.value);
+          const budgetBox = container.querySelector('.sport-custom-budget-container');
+          if (!isNaN(val) && val > 0) {
+            state.sportAnswers[sport].custom_budget = val;
+            container.querySelectorAll('[data-field="price_tier"]').forEach((b) => {
+              b.className = inactiveCls;
+            });
+            if (budgetBox) {
+              budgetBox.classList.add('border-[#3960ff]', 'bg-[#edf5ff]');
+              budgetBox.classList.remove('border-[#b6b9c1]', 'bg-[#eef0f5]/70');
+            }
+          } else {
+            delete state.sportAnswers[sport].custom_budget;
+            if (budgetBox) {
+              budgetBox.classList.remove('border-[#3960ff]', 'bg-[#edf5ff]');
+              budgetBox.classList.add('border-[#b6b9c1]', 'bg-[#eef0f5]/70');
+            }
+          }
+        });
+      }
+
+      const submitBtn = el('other-sport-submit');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          generateBoxForSport(sport);
+        });
+      }
+      return;
+    }
+
+    const gridColsCls = stepCfg.cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+    const optionsHtml = stepCfg.options.map((opt) => {
+      const isSelected = ans[stepCfg.field] === opt.val;
+      const pillHtml = opt.pill
+        ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full flex-shrink-0 ${opt.pillCls}">${opt.pill}</span>`
+        : '';
+      return `
+        <button type="button" data-field="${stepCfg.field}" data-val="${opt.val}" class="${isSelected ? activeCls : inactiveCls}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-base font-semibold text-[#1a1a1a] ${isSelected ? '' : 'group-hover:text-[#3960ff]'} transition-colors">${opt.title}</span>
+            ${pillHtml}
+          </div>
+          <p class="text-[13px] text-[#4b5563]">${opt.desc}</p>
+        </button>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="flex flex-col space-y-6">
+        ${headerHtml}
+        <div class="grid ${gridColsCls} gap-3.5">
+          ${optionsHtml}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('.sport-opt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const field = btn.dataset.field;
+        const raw = btn.dataset.val;
+        const val = raw === 'true' ? true : (raw === 'false' ? false : raw);
+        state.sportAnswers[sport][field] = val;
+        advanceStep();
       });
     });
-
-    // Custom budget listener
-    const sportBudgetInput = container.querySelector('.sport-custom-budget-input');
-    if (sportBudgetInput) {
-      sportBudgetInput.addEventListener('input', () => {
-        const val = parseFloat(sportBudgetInput.value);
-        const budgetBox = container.querySelector('.sport-custom-budget-container');
-        if (!isNaN(val) && val > 0) {
-          state.sportAnswers[sport].custom_budget = val;
-          // Unhighlight preset tier buttons in this sport
-          container.querySelectorAll('[data-field="price_tier"]').forEach((b) => {
-            b.className = 'sport-opt-btn p-3.5 rounded-xl border border-[#d9dde6] bg-white hover:border-[#3960ff] text-left transition-colors cursor-pointer';
-          });
-          if (budgetBox) {
-            budgetBox.classList.add('border-[#3960ff]', 'bg-[#edf5ff]');
-            budgetBox.classList.remove('border-[#b6b9c1]', 'bg-[#eef0f5]/70');
-          }
-        } else {
-          delete state.sportAnswers[sport].custom_budget;
-          if (budgetBox) {
-            budgetBox.classList.remove('border-[#3960ff]', 'bg-[#edf5ff]');
-            budgetBox.classList.add('border-[#b6b9c1]', 'bg-[#eef0f5]/70');
-          }
-        }
-      });
-    }
-
-    // Attach submit listener
-    const submitBtn = el('other-sport-submit');
-    if (submitBtn) {
-      submitBtn.addEventListener('click', () => {
-        generateBoxForSport(sport);
-      });
-    }
   }
 
-  // Stepper UI Update (for Running)
+  // Unified Stepper UI Update (all 6 sports)
   function updateStepperUI() {
-    if (state.sport !== 'running') return;
     const stepEl = el('stepper-container');
     if (!stepEl) return;
 
@@ -1120,17 +847,21 @@
       stepCounter.textContent = `Крок ${state.currentStep} з ${state.totalSteps}`;
     }
 
-    for (let i = 1; i <= state.totalSteps; i++) {
-      const qCard = el(`step-${i}`);
-      if (qCard) {
-        if (i === state.currentStep) {
-          qCard.classList.remove('hidden');
-          qCard.classList.add('flex');
-        } else {
-          qCard.classList.add('hidden');
-          qCard.classList.remove('flex');
+    if (state.sport === 'running') {
+      for (let i = 1; i <= state.totalSteps; i++) {
+        const qCard = el(`step-${i}`);
+        if (qCard) {
+          if (i === state.currentStep) {
+            qCard.classList.remove('hidden');
+            qCard.classList.add('flex');
+          } else {
+            qCard.classList.add('hidden');
+            qCard.classList.remove('flex');
+          }
         }
       }
+    } else {
+      renderOtherSportStep(state.sport);
     }
 
     const backBtn = el('quiz-back-btn');
